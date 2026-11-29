@@ -1,0 +1,10 @@
+{
+  "name": "Champ",
+  "short_name": "Champ",
+  "description": "Run the tournament from your phone: the bracket, who’s on which table and who’s up next - live on every phone in the room.",
+  "start_url": "./", "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0000ff",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

@@ -1238,6 +1238,33 @@ const APPS = [
     audience: 'Main-street associations, market organizers and shop owners running a shop-local event',
     status: 'testing',
   },
+  {
+    // The 2026-11-29 drop: an everyday one (Stroll, the day before, was a
+    // business drop).
+    slug: 'champ',
+    name: 'Champ',
+    // The trophy (U+1F3C6), on no other card.
+    emoji: '\u{1F3C6}',
+    // Searched over the whole RGB cube against today's 74 cards, by
+    // Stroll's rule (nothing is 20+ in CIE Lab from every card any more):
+    // 20+ from every card whose own test demands 20 of every other card,
+    // and otherwise the colours FARTHEST from every card. A blue-ribbon
+    // blue, #0000ff: 18.1 from As Filed’s #8200fe, the
+    // nearest; 23.3 from Punch’s #003dff. A midnight
+    // aubergine, #18002a: 19.4 from Hike’s #4a1942, the nearest;
+    // 19.5 from Tieout’s #13294b. The two are
+    // 109.6 apart. White text holds 8.59:1 and 19.58:1. The app's one
+    // accent is the blue, softened to #1f3fd0 where it carries text on
+    // white.
+    color: '#0000ff',
+    color2: '#18002a',
+    dropped: '2026-11-29',
+    tagline: 'Run the tournament from your phone: the bracket, the tables and who’s up next.',
+    blurb: 'For whoever ends up running the ping-pong tournament in the garage, the cornhole in the yard, the pool night at the pub or the Mario Kart on the sofa. Name it, pick a knockout bracket or a round robin where everyone plays everyone, and add the players - or send one link and let people add themselves. Tap Start and the server shuffles the draw, works out the byes and puts the first matches on your tables. Anyone playing taps who won, with the score or without: the bracket moves on, the next match is called to the table that just came free, and each phone tells its own player “you’re on now, Table 2, v Leo” or how many matches are ahead. A round robin keeps the table, with the tie-breaks worked out. At the end there is a champion to share. Free, no sign-in, no app; first names only, and the tournament deletes itself a month after its last result.',
+    features: ['A knockout bracket or a round robin - any number of players, byes worked out', 'Matches called to each table as it comes free', 'Anyone playing taps who won; every phone moves on at once', 'Each phone tells its own player when they’re up, and who they play'],
+    audience: 'Families, friends, clubs and offices running a tournament for fun',
+    status: 'testing',
+  },
 ];
 
 function slugs() { return APPS.map((a) => a.slug); }
