@@ -157,6 +157,12 @@
         demoView(); after(); resolve(state.g);
       });
     }
+    // What the server would refuse for a plain reason is refused here first,
+    // by the same rule, so a typing slip costs no round trip. The server
+    // still decides.
+    var g = state.g, t = payload.action && payload.action.t;
+    if (kind === 'result') C.report(g, payload.m, payload, { role: g.role, name: g.you.name }, { now: 0 });
+    else if (kind === 'act' && (t === 'addplayers' || t === 'rename' || t === 'details')) C.act(g, payload.action, { now: 0, ids: Array.from({ length: C.LIMITS.batch }, function () { return C.newId(dice, 8, 'p'); }), rand: dice });
     return api('POST', 'api/c/' + encodeURIComponent(state.g.id) + '/' + kind, payload).then(function (r) { state.offline = false; adopt(r.g); after(); return r.g; });
   }
 
