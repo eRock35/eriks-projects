@@ -387,7 +387,7 @@ test('the report: every difference in units and money, biggest money first; stoc
   // Shrink: $13 lost of $156 on the books is 8.3%.
   let s = put(put(shop(null, 'A-1, Candle, 24, 6.50'), 'Candle', 22, SAM), 'Candle', 22, PRI);
   assert.strictEqual(C.report(s).shrinkPct, 8.3);
-  assert.strictEqual(C.verdict(C.report(s)), '1 item differ from the books · $13.00 short and $0.00 over at cost · shrink of 8.3%.'.replace('1 item differ', '1 item differ'));
+  assert.strictEqual(C.verdict(C.report(s)), '1 item differs from the books · $13.00 short and $0.00 over at cost · shrink of 8.3%.');
   assert.strictEqual(C.verdict(C.report(shop())), 'Nothing has been counted yet.');
   assert.strictEqual(C.verdict(C.report(put(shop(), 'Wrap roll', 45))), 'Everything counted so far matches the books.');
   assert.strictEqual(C.report(put(shop(), 'Ribbon', 3)).shrinkPct, null);

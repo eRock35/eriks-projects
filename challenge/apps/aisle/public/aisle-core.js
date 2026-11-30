@@ -644,7 +644,7 @@
   function verdict(r) {
     if (!r.counted) return 'Nothing has been counted yet.';
     var parts = [];
-    if (r.diffs.length) parts.push(plural(r.diffs.length, 'item') + ' differ from the books');
+    if (r.diffs.length) parts.push(plural(r.diffs.length, 'item') + (r.diffs.length === 1 ? ' differs' : ' differ') + ' from the books');
     else parts.push('everything counted so far matches the books');
     if (r.short || r.over) parts.push(money(r.short) + ' short and ' + money(r.over) + ' over at cost');
     if (r.shrinkPct !== null && r.shrinkPct > 0) parts.push('shrink of ' + r.shrinkPct.toFixed(1) + '%');
