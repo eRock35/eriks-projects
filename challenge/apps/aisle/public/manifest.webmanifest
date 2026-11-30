@@ -1,0 +1,10 @@
+{
+  "name": "Aisle",
+  "short_name": "Aisle",
+  "description": "Count the whole shop in an afternoon: every phone takes a section, and what doesn’t match the books is counted again.",
+  "start_url": "./", "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#008858",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

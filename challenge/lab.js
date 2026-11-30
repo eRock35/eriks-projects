@@ -1265,6 +1265,32 @@ const APPS = [
     audience: 'Families, friends, clubs and offices running a tournament for fun',
     status: 'testing',
   },
+  {
+    // The 2026-11-30 drop: a business one (Champ, the day before, was an
+    // everyday drop). December is when shops count their stock.
+    slug: 'aisle',
+    name: 'Aisle',
+    // The package (U+1F4E6), on no other card.
+    emoji: '\u{1F4E6}',
+    // Searched over the whole RGB cube against today's 75 cards, by
+    // Stroll's rule (nothing is 20+ in CIE Lab from every card any more):
+    // 20+ from every card whose own test demands 20 of every other card,
+    // and otherwise the colours FARTHEST from every card that still suit a
+    // stock room. A stock-room green, #008858: 16.3 from Shelflife's
+    // #2f6b3a, the nearest; 16.5 from Sprout's #2d6a3e. A cardboard brown
+    // gone dark, #4c0400: 18.9 from Tally's #72290c, the nearest; 19.2
+    // from Tipout's #6b1530. The two are 83.8 apart. White text holds
+    // 4.50:1 and 15.85:1. The app's one accent is the green, deepened to
+    // #00704a where it carries text on white.
+    color: '#008858',
+    color2: '#4c0400',
+    dropped: '2026-11-30',
+    tagline: 'Count the whole shop in an afternoon - and what’s off gets counted again.',
+    blurb: 'For the shop owner facing the year-end stock count - a gift shop, a bike shop, a bakery’s dry store, a market stall’s lock-up. Paste your stock list straight from a spreadsheet (the item, how many the books say, what one costs), split into sections like front shelves, counter and back room. Send one link: staff join with a first name, take a section and tap + as they count. It’s a blind count unless you say otherwise - counters don’t see what the books say, and never see a cost. A count that matches the books is done; one that doesn’t is flagged for a second count, and when two counts agree, that’s the number. Something on the shelf that isn’t on the list gets added in a tap. Numbers counted in a back room with no signal are kept on the phone and sent when it’s back. You see every difference, biggest money first, what’s on the shelves at cost, what’s short and over, and the shrink - then download it all as a CSV for the accountant. Free, no sign-in, no AI; first names only, and a count deletes itself a month after its last change.',
+    features: ['Paste your stock list; every phone takes a section and taps to count', 'A blind count: counters never see the books or a cost', 'What doesn’t match is counted again - two counts that agree are the number', 'Differences in units and money, stock at cost, shrink - and a CSV'],
+    audience: 'Small shop owners and their staff doing a year-end or monthly stock count',
+    status: 'testing',
+  },
 ];
 
 function slugs() { return APPS.map((a) => a.slug); }
