@@ -246,6 +246,7 @@ build session had no deploy key to read the usage records on 2026-11-20).
 | Doorbuster | one builder agent (the Black Friday holiday drop) | 14.0M | 13.2M | 247K | 1 | 44 min | exact |
 | Stroll | one builder agent (the Small Business Saturday holiday drop) | 23.8M | 23.4M | 163K | 1 | 38 min | exact up to the commit (the agent recorded its own run, so the shipping at the end is not in it) |
 | Champ | one builder agent (the daily run itself, in one session) | 14.6M | 14.3M | 166K | 1 | 31 min | exact up to the commit (the agent recorded its own run, so the last checks and the shipping are not in it) |
+| Aisle | one builder agent (the daily run itself, in one session) | 18.3M | 18.0M | 154K | 1 | 44 min | exact up to the commit (the agent recorded its own run, so the last checks and the shipping are not in it) |
 
 Rush's builder stopped twice at the account's usage limit (about 7 hours in
 all) and was resumed; the agent time leaves those hours out, so its row is

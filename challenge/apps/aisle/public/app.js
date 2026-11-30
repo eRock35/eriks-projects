@@ -385,7 +385,7 @@
     var live = !g.closed && (st !== 'done' || state.keep[iid] === 'first');
     var q = shown(iid), val = q === null ? '' : String(q);
     var name = '<span class="t">' + esc(it.n) + '</span>';
-    var left = '<span class="grow">' + (st === 'again' ? chip('s-late', 'Count again') + ' ' : '') + (isHost() || !live ? '<button class="rowname" type="button" data-act="item" data-id="' + iid + '">' + name + '</button>' : name) + '<br><span class="s">' + rowSub(iid, it, e) + '</span></span>';
+    var left = '<span class="grow">' + (st === 'again' ? '<span class="rowchip">' + chip('s-late', 'Count again') + '</span>' : '') + (isHost() || !live ? '<button class="rowname" type="button" data-act="item" data-id="' + iid + '">' + name + '</button>' : name) + '<br><span class="s">' + rowSub(iid, it, e) + '</span></span>';
     var right;
     if (live) {
       right = '<span class="step"><button type="button" class="stepbtn" data-act="dec" data-id="' + iid + '" aria-label="One fewer: ' + esc(it.n) + '">&minus;</button>' +

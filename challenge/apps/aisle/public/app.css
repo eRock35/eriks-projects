@@ -219,6 +219,7 @@ select.input { appearance: auto; }
 .row .grow { flex: 1 1 140px; min-width: 0; }
 .row .t { font-weight: 600; overflow-wrap: anywhere; }
 .row .s { color: var(--muted); font-size: var(--t5); overflow-wrap: anywhere; }
+.rowchip { display: block; margin-bottom: 4px; }
 .row .mark { color: var(--link); font-weight: 600; }
 .rowname { background: none; border: 0; padding: 0; margin: 0; text-align: left; color: inherit; min-height: 44px; display: inline; }
 .secrow .rowname { display: block; }
