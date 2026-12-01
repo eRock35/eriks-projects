@@ -1291,6 +1291,33 @@ const APPS = [
     audience: 'Small shop owners and their staff doing a year-end or monthly stock count',
     status: 'testing',
   },
+  {
+    // The 2026-12-01 drop: an everyday one (Aisle, the day before, was a
+    // business drop). December is white elephant season - the office
+    // party, the family, the cousins on a video call.
+    slug: 'yoink',
+    name: 'Yoink',
+    // The elephant (U+1F418), on no other card.
+    emoji: '\u{1F418}',
+    // Searched over the whole RGB cube against today's 76 cards, by
+    // Stroll's rule (nothing is 20+ in CIE Lab from every card any more):
+    // 20+ from every card whose own test demands 20 of every other card,
+    // and otherwise the colours FARTHEST from every card. A ribbon violet,
+    // #a844e4: 18.4 from Settle's #6d28d9, the nearest; 18.6 from Inside
+    // Joke's #a21caf. An elephant grey with a plum cast, #584060: 17.6
+    // from Rush's #8a6078, the nearest; 17.6 from Hike's #4a1942. The two
+    // are 71.7 apart. White text holds 4.55:1 and 9.06:1. The app's one
+    // accent is the violet, deepened to #7a2bc0 where it carries text on
+    // white.
+    color: '#a844e4',
+    color2: '#584060',
+    dropped: '2026-12-01',
+    tagline: 'Run the white elephant from your phone: whose turn, who has what, and what’s locked.',
+    blurb: 'For whoever is running the white elephant this December - the office party, the family, the cousins on a video call. It’s the gift swap where you open one or steal someone else’s, and by the fifth gift nobody remembers whose turn it is or how many times the waffle iron has been stolen. Name the swap, add the players - or send one link and let people add themselves - and tap Start: the server shuffles the order, so nobody can say you picked who goes last. Whoever is up opens a gift or steals one; steal from someone and they go straight away. Every phone shows who has what, how many steals each gift has left and which are locked for good, and each phone tells its own player “you’re up”. At the end the first player gets the one trade they never had. Playing apart? Everyone wraps a gift here first - nobody, the organizer included, sees what’s inside until it’s opened - and the end shows who posts what to whom. Free, no sign-in, no AI; first names only, and a swap deletes itself a month after its last move.',
+    features: ['Whose turn it is - and each phone tells its own player “you’re up”', 'Who has what, steals left on every gift, and what’s locked for good', 'The order drawn by the server; the rules enforced, so no arguments', 'In one room or apart: wrap gifts in secret, open by number'],
+    audience: 'Offices, families and friends running a white elephant gift swap - together or over a video call',
+    status: 'testing',
+  },
 ];
 
 function slugs() { return APPS.map((a) => a.slug); }

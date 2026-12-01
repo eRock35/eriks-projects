@@ -1,0 +1,10 @@
+{
+  "name": "Yoink",
+  "short_name": "Yoink",
+  "description": "Run the white elephant gift swap from everyone’s phones: whose turn it is, who holds what and which gifts are locked.",
+  "start_url": "./", "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#a844e4",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
