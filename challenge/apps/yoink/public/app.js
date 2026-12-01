@@ -325,7 +325,7 @@
     var wrapped = remote ? ids.filter(function (id) { return C.hasGift(g, id); }).length : 0;
     var ready = n >= C.LIMITS.minPlayers && (!remote || wrapped === n);
     var acts = '';
-    if (host) acts = '<div class="btn-row mt16"><button class="btn" type="button" data-act="start"' + (ready ? '' : ' disabled') + '>Start the swap</button><button class="btn ghost" type="button" data-act="addplayers">Add players</button>' + (me ? '' : '<button class="btn ghost" type="button" data-act="' + (n ? 'who' : 'signup') + '">' + (n ? 'Which one is me?' : 'Add me too') + '</button>') + '</div>';
+    if (host) acts = '<div class="btn-row mt16"><button class="btn" type="button" data-act="start"' + (ready ? '' : ' disabled') + '>Start the swap</button><button class="btn ghost" type="button" data-act="addplayers">Add players</button>' + (me ? '' : '<button class="btn ghost" type="button" data-act="signup">Add me too</button>' + (n ? '<button class="btn ghost" type="button" data-act="who">I’m on the list</button>' : '')) + '</div>';
     else if (me) acts = '<p class="mt16 okline">' + chip('s-ok', 'You’re in') + '<span>as ' + esc(me.name) + '.</span>' + (me.mine ? ' <button class="link-btn" type="button" data-act="withdraw">Take me out</button>' : '') + '</p>';
     else if (g.signup) acts = '<div class="btn-row mt16"><button class="btn" type="button" data-act="signup">Add me to the swap</button>' + (n ? '<button class="btn ghost" type="button" data-act="who">I’m already on the list</button>' : '') + '</div>';
     else if (n) acts = '<div class="btn-row mt16"><button class="btn ghost" type="button" data-act="who">Tell this phone who you are</button></div>';
