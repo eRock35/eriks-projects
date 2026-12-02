@@ -1318,6 +1318,30 @@ const APPS = [
     audience: 'Offices, families and friends running a white elephant gift swap - together or over a video call',
     status: 'testing',
   },
+  {
+    // The 2026-12-02 drop: a business one (Yoink, the day before, was an
+    // everyday drop). From Friction's rising problem "Company hardware
+    // assigned to employees never gets returned at offboarding".
+    slug: 'handback',
+    name: 'Handback',
+    // The laptop (U+1F4BB), on no other card.
+    emoji: '\u{1F4BB}',
+    // Searched over the RGB cube against today's 77 cards, by Stroll's
+    // rule: 20+ in CIE Lab from every card whose own test demands 20 of
+    // every other card, and otherwise the colours FARTHEST from every
+    // card. An ultramarine, #0000b0: 17.9 from Sieve's #5b21b6, the
+    // nearest. A signal pink, #e80064: 17.0 from Rave's #e11d48, the
+    // nearest. The two are 100.5 apart. White text holds 12.91:1 and
+    // 4.55:1. The app's one accent is the ultramarine.
+    color: '#0000b0',
+    color2: '#e80064',
+    dropped: '2026-12-02',
+    tagline: 'Every laptop, key and badge back when someone leaves - with a receipt for both of you.',
+    blurb: 'For the office manager or founder at a small company who finds out, three weeks after someone left, that the laptop went with them. Paste the kit list you already have - what it is, its tag, what it cost, who has it - and Handback sorts laptops from keys and builds the register. Everyone gets a link of their own that shows only their own things, to confirm what they hold or say “that one isn’t mine”. When someone gives notice, pick their last day: their link turns into a hand-back list where they say how each thing is coming - bringing it in, posting it (with the tracking reference), can’t find it. You check each one in as it arrives and note its condition; the board shows who is late, what is still out and what it’s worth. A reminder is written for you, firmer as the days pass and never a threat. When the last thing is home, both of you hold the same receipt with a reference to quote. Free, no sign-in, no AI; names and kit only - never an email, a phone number or a home address.',
+    features: ['Paste your kit list: laptops, keys and badges sorted, people made for you', 'Each person’s own link: confirm what they hold, or say how it’s coming back', 'Who is late, what is still out and what it’s worth - and the reminder, written', 'Check it in on arrival; both sides get the same receipt'],
+    audience: 'Office managers, founders and IT-of-one at small companies handing out laptops, phones, keys and badges',
+    status: 'testing',
+  },
 ];
 
 function slugs() { return APPS.map((a) => a.slug); }

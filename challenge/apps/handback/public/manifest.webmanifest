@@ -1,0 +1,10 @@
+{
+  "name": "Handback",
+  "short_name": "Handback",
+  "description": "A kit register for a small company: who has which laptop, key and badge - and everything back when someone leaves.",
+  "start_url": "./", "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0000b0",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
