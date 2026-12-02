@@ -150,6 +150,7 @@ body.sheet-open .tabbar { display: none; }
 .field > span { display: block; font-size: var(--t5); font-weight: 600; color: var(--muted); margin-bottom: 6px; }
 .input { display: block; width: 100%; min-height: 48px; padding: 10px 14px; border: 1px solid var(--line2); border-radius: var(--r-ctl); background: var(--bg); color: var(--text); }
 .sheet .input { background: var(--sheet); }
+.sheet .btn.quiet { border-color: var(--line2); }
 textarea.input { min-height: 132px; resize: vertical; }
 .sheet .seg button[aria-pressed="true"] { background: var(--sheet); }
 
