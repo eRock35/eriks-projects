@@ -791,16 +791,26 @@
       "wallMs": 2126700,
       "exact": true,
       "note": "One builder agent."
+    },
+    "shred": {
+      "in": 14644233,
+      "cached": 14240854,
+      "out": 153103,
+      "agents": 1,
+      "agentMs": 2151670,
+      "wallMs": 2151670,
+      "exact": true,
+      "note": "One builder agent."
     }
   },
   "totals": {
-    "in": 3365379743,
-    "cached": 3224962652,
-    "out": 19948362,
-    "agents": 208,
-    "agentMs": 230636584,
-    "wallMs": 227780288,
-    "apps": 79,
+    "in": 3380023976,
+    "cached": 3239203506,
+    "out": 20101465,
+    "agents": 209,
+    "agentMs": 232788254,
+    "wallMs": 229931958,
+    "apps": 80,
     "estimated": 35,
     "cachedShare": 0.9757
   }
