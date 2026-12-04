@@ -1,0 +1,10 @@
+{
+  "name": "Shred",
+  "short_name": "Shred",
+  "description": "A retention schedule for a small company: what personal data you keep, for how long, what is due to be deleted - and the proof that it was.",
+  "start_url": "./", "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#004400",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

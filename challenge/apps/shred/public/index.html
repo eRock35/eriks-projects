@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Shred — know what you keep, how long, and prove you deleted it</title>
+  <meta name="description" content="A retention schedule for a small company: every kind of personal data you hold, how long you keep it, who looks after it, which clear-outs are due - and a line of evidence each time one is done. Free, no sign-in, no app.">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Shred">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="app.css">
+  <!-- lab:og (written by scripts/og.js from lab.js; npm run og, never by hand) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="The Challenge Lab">
+  <meta property="og:title" content="Shred — Know what you keep, how long - and prove you deleted it.">
+  <meta property="og:description" content="For the office manager, ops lead or founder at a small company who has a data-retention policy in a drawer and no idea whether anyone follows it. Paste the kinds of personal data you hold - rejected CVs, payroll, CCTV, the newsletter list - with how long each is kept; leave a per">
+  <meta property="og:url" content="https://challenge.strongtechnicalconsulting.com/shred/">
+  <meta property="og:image" content="https://challenge.strongtechnicalconsulting.com/og/shred.png?v=7fbe69f77a">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Shred, drop #80 in the Challenge Lab: Know what you keep, how long - and prove you deleted it.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Shred — Know what you keep, how long - and prove you deleted it.">
+  <meta name="twitter:description" content="For the office manager, ops lead or founder at a small company who has a data-retention policy in a drawer and no idea whether anyone follows it. Paste the kinds of personal data you hold - rejected CVs, payroll, CCTV, the newsletter list - with how long each is kept; leave a per">
+  <meta name="twitter:image" content="https://challenge.strongtechnicalconsulting.com/og/shred.png?v=7fbe69f77a">
+  <meta name="twitter:image:alt" content="Shred, drop #80 in the Challenge Lab: Know what you keep, how long - and prove you deleted it.">
+  <!-- /lab:og -->
+</head>
+<body>
+  <a class="skip" href="#main" id="skip">Skip to the page</a>
+  <header class="top">
+    <div class="top-in">
+      <a class="brand" href="./" data-act="home"><span class="mark" aria-hidden="true"></span>Shred</a>
+      <nav class="topnav" id="topnav" aria-label="Shred" hidden>
+        <button type="button" data-act="tab" data-tab="now">Now</button>
+        <button type="button" data-act="tab" data-tab="plan">Schedule</button>
+        <button type="button" data-act="tab" data-tab="people">People</button>
+        <button type="button" data-act="tab" data-tab="more">More</button>
+      </nav>
+      <div class="top-end">
+        <a class="lablink" href="../">The Lab</a>
+        <button class="btn small ghost" id="acct" type="button" data-act="account">Sign in</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabbar" id="tabbar" aria-label="Shred" hidden>
+    <button type="button" data-act="tab" data-tab="now"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7.500V12l3 2"/></svg><span>Now</span></button>
+    <button type="button" data-act="tab" data-tab="plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.500h14M5 12h14M5 17.500h9"/></svg><span>Schedule</span></button>
+    <button type="button" data-act="tab" data-tab="people"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.500" r="3.500"/><path d="M2.500 19.500c.6-3.500 3.200-5.500 6.500-5.500s5.900 2 6.500 5.500M16 5.300a3.500 3.500 0 0 1 0 6.400M18.500 14.600c1.700.9 2.700 2.600 3 4.900"/></svg><span>People</span></button>
+    <button type="button" data-act="tab" data-tab="more"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.500" cy="12" r="1.200"/><circle cx="12" cy="12" r="1.200"/><circle cx="18.500" cy="12" r="1.200"/></svg><span>More</span></button>
+  </nav>
+
+  <main class="wrap" id="main" tabindex="-1"></main>
+
+  <div class="sheet-back" id="sheetBack" hidden></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Dialog" hidden></div>
+  <div class="vh" id="live" aria-live="polite"></div>
+
+  <script src="shred-core.js"></script>
+  <script src="demo.js"></script>
+  <script src="shred-store.js"></script>
+  <script src="qr.js"></script>
+  <script src="passkey-client.js"></script>
+  <script src="verify-banner.js" data-mount="api/auth" defer></script>
+  <script src="app.js"></script>
+</body>
+</html>

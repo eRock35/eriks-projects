@@ -1362,6 +1362,29 @@ const APPS = [
     audience: 'Anyone hosting a holiday dinner, a wedding table or a big family lunch',
     status: 'testing',
   },
+  {
+    slug: 'shred',
+    name: 'Shred',
+    // The wastebasket (U+1F5D1), on no other card.
+    emoji: '\u{1F5D1}\uFE0F',
+    // Stroll's rule again: 20+ in CIE Lab from every card whose own test
+    // demands 20 of every other card, and otherwise the colours FARTHEST
+    // from every card. A filing-cabinet green, #004400: 16.4 from
+    // Feedfix, the nearest. A midnight navy, #000068: 16.9 from Haul, the
+    // nearest. White text holds 11.50:1 and 17.50:1. The app's one accent
+    // is the green.
+    color: '#004400',
+    color2: '#000068',
+    // Built on 2026-12-04 by the run for 2026-12-03, which had been
+    // missed: it sits after Seated in this list (so it is drop #80) and
+    // carries the day it was for.
+    dropped: '2026-12-03',
+    tagline: 'Know what you keep, how long - and prove you deleted it.',
+    blurb: 'For the office manager, ops lead or founder at a small company who has a data-retention policy in a drawer and no idea whether anyone follows it. Paste the kinds of personal data you hold - rejected CVs, payroll, CCTV, the newsletter list - with how long each is kept; leave a period out and Shred offers a starting point, marked as a suggestion until someone checks it. One link goes to whoever signs the schedule off: they approve it as it stands or ask for changes, and if a period changes later the page says that row is no longer approved. Each owner gets a link of their own showing only their rows and exactly what is due - “Delete what was collected before June 3” - and one tap records it: who, when, how many, with a reference. Put a row on hold when a dispute means nothing may be deleted. The schedule and the evidence download as CSV for the auditor, the insurer or the customer’s questionnaire. Free, no sign-in, no AI. It names kinds of data, never a record; it deletes nothing itself; and its suggestions are not legal advice.',
+    features: ['Paste what you hold: categories sorted, a starting period offered and marked', 'An approver’s link: approve it as it stands - a later change shows as not approved', 'Each owner’s own link: what to delete, to the date, and one tap to record it', 'Legal holds, late chips, and evidence with a reference - as CSV'],
+    audience: 'Office managers, ops leads and founders at small companies who hold customer and staff data and get asked how long they keep it',
+    status: 'testing',
+  },
 ];
 
 function slugs() { return APPS.map((a) => a.slug); }
