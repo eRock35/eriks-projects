@@ -244,6 +244,9 @@ textarea.input.tall { min-height: 220px; }
 .seat:focus-visible .dot { stroke: var(--accent); stroke-width: 3; }
 .ro .seat { cursor: default; }
 .tables { display: grid; gap: 12px; margin-top: 16px; }
+.tables .card { margin-top: 0; }
+.field.mt24 { margin-top: 24px; }
+.field.mt16 { margin-top: 16px; }
 
 /* ---- the guest in hand: a bar above the phone navigation ---- */
 .pick { position: fixed; left: 50%; bottom: calc(76px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 35; display: flex; align-items: center; gap: 4px; width: max-content; max-width: calc(100vw - 16px); padding: 4px 4px 4px 18px; border-radius: 999px; background: var(--text); color: var(--bg); box-shadow: var(--shadow-float); font-size: var(--t4); }

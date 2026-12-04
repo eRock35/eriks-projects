@@ -178,8 +178,8 @@
     var s = sides(shape, n), rows = Math.max(s.a, s.b, 1), top = s.head ? 86 : 34, row = 56;
     var h = top + rows * row + (s.head ? 62 : 6);
     if (s.head) seats.push({ x: 180, y: 30, lx: 214, ly: 35, anchor: 'start', max: 20 });
-    for (i = 0; i < s.a; i++) seats.push({ x: 124, y: top + i * row + 22, lx: 94, ly: top + i * row + 27, anchor: 'end', max: 13 });
-    for (i = 0; i < s.b; i++) seats.push({ x: 236, y: top + i * row + 22, lx: 266, ly: top + i * row + 27, anchor: 'start', max: 13 });
+    for (i = 0; i < s.a; i++) seats.push({ x: 124, y: top + i * row + 22, lx: 94, ly: top + i * row + 27, anchor: 'end', max: 14 });
+    for (i = 0; i < s.b; i++) seats.push({ x: 236, y: top + i * row + 22, lx: 266, ly: top + i * row + 27, anchor: 'start', max: 14 });
     if (s.head) seats.push({ x: 180, y: h - 30, lx: 214, ly: h - 25, anchor: 'start', max: 20 });
     return { w: 360, h: h, table: { kind: 'rect', x: 154, y: top - 6, w: 52, h: rows * row }, seats: seats };
   }
