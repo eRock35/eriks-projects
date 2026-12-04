@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Seated — who sits where, sorted</title>
+  <meta name="description" content="A seating chart for the big dinner: draw your tables, paste your guest list, say who should sit together and who should not - and tap once to seat everyone. Share the chart so each guest can find their seat. Free, no sign-in, no app.">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Seated">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <a class="skip" href="#main" id="skip">Skip to the page</a>
+  <header class="top">
+    <div class="top-in">
+      <a class="brand" href="./" data-act="home"><span class="mark" aria-hidden="true"></span>Seated</a>
+      <nav class="topnav" id="topnav" aria-label="Seated" hidden>
+        <button type="button" data-act="tab" data-tab="chart">Chart</button>
+        <button type="button" data-act="tab" data-tab="guests">Guests</button>
+        <button type="button" data-act="tab" data-tab="wishes">Wishes</button>
+        <button type="button" data-act="tab" data-tab="more">More</button>
+      </nav>
+      <div class="top-end">
+        <a class="lablink" href="../">The Lab</a>
+        <button class="btn small ghost" id="acct" type="button" data-act="account">Sign in</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabbar" id="tabbar" aria-label="Seated" hidden>
+    <button type="button" data-act="tab" data-tab="chart"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.500"/><circle cx="12" cy="3.500" r="1.200"/><circle cx="12" cy="20.500" r="1.200"/><circle cx="3.500" cy="12" r="1.200"/><circle cx="20.500" cy="12" r="1.200"/></svg><span>Chart</span></button>
+    <button type="button" data-act="tab" data-tab="guests"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.500" r="3.500"/><path d="M2.500 19.500c.6-3.500 3.200-5.500 6.500-5.500s5.900 2 6.500 5.500M16 5.300a3.500 3.500 0 0 1 0 6.400M18.500 14.600c1.700.9 2.700 2.600 3 4.900"/></svg><span>Guests</span></button>
+    <button type="button" data-act="tab" data-tab="wishes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.300-7-9.500A4 4 0 0 1 12 8a4 4 0 0 1 7 2.500C19 15.700 12 20 12 20z"/></svg><span>Wishes</span></button>
+    <button type="button" data-act="tab" data-tab="more"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.500" cy="12" r="1.200"/><circle cx="12" cy="12" r="1.200"/><circle cx="18.500" cy="12" r="1.200"/></svg><span>More</span></button>
+  </nav>
+
+  <main class="wrap" id="main" tabindex="-1"></main>
+
+  <div class="pick" id="pick" role="status" hidden></div>
+  <div class="sheet-back" id="sheetBack" hidden></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Dialog" hidden></div>
+  <div class="vh" id="live" aria-live="polite"></div>
+
+  <script src="seated-core.js"></script>
+  <script src="demo.js"></script>
+  <script src="seated-store.js"></script>
+  <script src="qr.js"></script>
+  <script src="passkey-client.js"></script>
+  <script src="verify-banner.js" data-mount="api/auth" defer></script>
+  <script src="app.js"></script>
+</body>
+</html>

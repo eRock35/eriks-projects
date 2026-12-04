@@ -1,0 +1,10 @@
+{
+  "name": "Seated",
+  "short_name": "Seated",
+  "description": "A seating chart for the big dinner: who sits where, with the couples together and the feud apart.",
+  "start_url": "./", "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#780444",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

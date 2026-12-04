@@ -1342,6 +1342,26 @@ const APPS = [
     audience: 'Office managers, founders and IT-of-one at small companies handing out laptops, phones, keys and badges',
     status: 'testing',
   },
+  {
+    slug: 'seated',
+    name: 'Seated',
+    // The chair (U+1FA91), on no other card.
+    emoji: '\u{1FA91}',
+    // A dinner table's own pair: a wine red, #780444, and candle amber,
+    // #b4600c - each the farthest free colour in its hue from today's 78
+    // cards (14.1 from Jars' #a3215e and 14.5 from Zoned's #a3420c, the
+    // nearest), 20+ in CIE Lab from every card whose own test demands 20
+    // of every other card. White text holds 11.06:1 and 4.55:1. The app's
+    // one accent is the wine red.
+    color: '#780444',
+    color2: '#b4600c',
+    dropped: '2026-12-04',
+    tagline: 'Who sits where - sorted. The couples together, the feud apart, Grandma at the head.',
+    blurb: 'For whoever is hosting the big dinner and has been rearranging the same thirteen names on the back of an envelope. Draw your tables - round, long, or long with a seat at each end - and paste the guest list a household to a line. Say who should sit together and who really shouldn\u2019t, put Grandma at the head and lock her there, lock the kids at their own table. Then tap \u201cSeat everyone\u201d: everyone is dealt in so that as few wishes as possible are broken, and the page says plainly which ones are. Move anyone by hand - tap them, tap a seat, two people swap. Send one link and each guest types their name to find their table and who is beside them; they see who sits where and never your wishes. Place cards print from the same page. Free, no sign-in, no AI; first names only - never an email, a phone number or an address.',
+    features: ['Round or long tables, drawn - tap a guest, tap a seat', 'Wishes: these two together, those two apart; lock anyone in place', '\u201cSeat everyone\u201d in one tap - and it says which wishes it couldn\u2019t keep', 'One link: each guest finds their seat - and never sees a wish'],
+    audience: 'Anyone hosting a holiday dinner, a wedding table or a big family lunch',
+    status: 'testing',
+  },
 ];
 
 function slugs() { return APPS.map((a) => a.slug); }
