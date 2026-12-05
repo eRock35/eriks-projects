@@ -1,0 +1,134 @@
+{
+ "asc": {
+  "ok": false,
+  "reason": "auth"
+ },
+ "ci": {
+  "at": "2026-12-05T07:32:36Z",
+  "branch": "main",
+  "conclusion": "success",
+  "jobs": [
+   {
+    "conclusion": "success",
+    "failedStep": null,
+    "name": "test"
+   }
+  ],
+  "run": 483,
+  "url": "https://github.com/eRock35/eriks-projects/actions/runs/47494437377",
+  "workflow": "ci.yml"
+ },
+ "generatedAt": "2026-12-05T08:22:18Z",
+ "github": {
+  "ok": true
+ },
+ "iphone": {
+  "apps": [
+   {
+    "asc": {
+     "ok": false,
+     "reason": "auth"
+    },
+    "bundleId": "com.strongtechnicalconsulting.trip",
+    "expiresBeforeNextBuild": false,
+    "lastUpload": null,
+    "latest": {
+     "at": "2026-12-02T07:06:12Z",
+     "conclusion": "failure",
+     "failedStep": "App Store Connect answers (read-only)",
+     "failure": "secrets",
+     "run": 149,
+     "stoppedInPlan": true,
+     "url": "https://github.com/eRock35/eriks-projects/actions/runs/46829882750/job/143284016117"
+    },
+    "slug": "trip"
+   },
+   {
+    "asc": {
+     "ok": false,
+     "reason": "auth"
+    },
+    "bundleId": "com.strongtechnicalconsulting.hopscotch",
+    "expiresBeforeNextBuild": false,
+    "lastUpload": null,
+    "latest": {
+     "at": "2026-12-02T07:06:12Z",
+     "conclusion": "failure",
+     "failedStep": "App Store Connect answers (read-only)",
+     "failure": "secrets",
+     "run": 149,
+     "stoppedInPlan": true,
+     "url": "https://github.com/eRock35/eriks-projects/actions/runs/46829882750/job/143284016117"
+    },
+    "slug": "hopscotch"
+   },
+   {
+    "asc": {
+     "ok": false,
+     "reason": "auth"
+    },
+    "bundleId": "com.strongtechnicalconsulting.flight",
+    "expiresBeforeNextBuild": false,
+    "lastUpload": null,
+    "latest": {
+     "at": "2026-12-02T07:06:12Z",
+     "conclusion": "failure",
+     "failedStep": "App Store Connect answers (read-only)",
+     "failure": "secrets",
+     "run": 149,
+     "stoppedInPlan": true,
+     "url": "https://github.com/eRock35/eriks-projects/actions/runs/46829882750/job/143284016117"
+    },
+    "slug": "flight"
+   },
+   {
+    "asc": {
+     "ok": false,
+     "reason": "auth"
+    },
+    "bundleId": "com.strongtechnicalconsulting.football",
+    "expiresBeforeNextBuild": false,
+    "lastUpload": null,
+    "latest": {
+     "at": "2026-12-02T07:06:12Z",
+     "conclusion": "failure",
+     "failedStep": "App Store Connect answers (read-only)",
+     "failure": "secrets",
+     "run": 149,
+     "stoppedInPlan": true,
+     "url": "https://github.com/eRock35/eriks-projects/actions/runs/46829882750/job/143284016117"
+    },
+    "slug": "football"
+   },
+   {
+    "asc": {
+     "ok": false,
+     "reason": "auth"
+    },
+    "bundleId": "com.strongtechnicalconsulting.insidejoke",
+    "expiresBeforeNextBuild": false,
+    "lastUpload": null,
+    "latest": {
+     "at": "2026-12-02T07:06:12Z",
+     "conclusion": "failure",
+     "failedStep": "App Store Connect answers (read-only)",
+     "failure": "secrets",
+     "run": 149,
+     "stoppedInPlan": true,
+     "url": "https://github.com/eRock35/eriks-projects/actions/runs/46829882750/job/143284016117"
+    },
+    "slug": "insidejoke"
+   }
+  ],
+  "lastRun": {
+   "at": "2026-12-02T07:05:57Z",
+   "checkOnly": false,
+   "conclusion": "failure",
+   "event": "schedule",
+   "number": 149,
+   "url": "https://github.com/eRock35/eriks-projects/actions/runs/46829882750"
+  },
+  "nextScheduled": "2027-01-01T09:23:00Z"
+ },
+ "schema": 1
+}
