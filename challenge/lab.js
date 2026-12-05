@@ -1385,6 +1385,25 @@ const APPS = [
     audience: 'Office managers, ops leads and founders at small companies who hold customer and staff data and get asked how long they keep it',
     status: 'testing',
   },
+  {
+    slug: 'envelope',
+    name: 'Envelope',
+    // The envelope (U+2709), on no other card.
+    emoji: '\u2709\uFE0F',
+    // Stroll's rule again: 20+ in CIE Lab from every card whose own test
+    // demands 20 of every other card, and otherwise the colours FARTHEST
+    // from every card. A stamp red, #d04058: 15.8 from Pencil, the
+    // nearest. A plum, #7c0064: 14.9 from Glowup, the nearest. White
+    // text holds 4.61:1 and 10.29:1. The app's one accent is the plum.
+    color: '#d04058',
+    color2: '#7c0064',
+    dropped: '2026-12-05',
+    tagline: 'Holiday tips, sorted: who to thank, how much, and what to ask the bank for.',
+    blurb: 'For anyone who stands at the cash machine every December wondering what you are supposed to give the cleaner, the sitter, the dog walker, the door staff and the mail carrier. Tap everyone who helps you through the year and Envelope shows the custom for each - \u201cone visit\u2019s worth\u201d, \u201c$20 to $80\u201d - and the rules that are not customs, like the mail carrier\u2019s: a gift worth $20 or less, never cash. Set a budget and \u201cTrim to fit\u201d brings everyone down by the same share, while whoever you lock keeps their amount. Then one trip to the bank: \u201cAsk for 11 \u00d7 $20, 1 \u00d7 $10, 2 \u00d7 $5\u201d, and which notes go in whose envelope. A line for each card is written for you to copy out by hand. Send one link to your other half and you both tick envelopes off as they are handed over - nobody thanked twice, nobody missed. Next December the list is still there, with what you gave last year. Free, no sign-in, no AI; first names and amounts only - never an email, a phone number or an address. The amounts are customs, not rules.',
+    features: ['The custom for 21 kinds of helper - and the rules that aren\u2019t customs', 'A budget and \u201cTrim to fit\u201d: the same share off everyone you haven\u2019t locked', 'The bank run: exactly which notes, envelope by envelope', 'One link for your household - tick each off, and keep it for next year'],
+    audience: 'Anyone who tips the people who help them through the year - and never knows how much',
+    status: 'testing',
+  },
 ];
 
 function slugs() { return APPS.map((a) => a.slug); }

@@ -1,0 +1,10 @@
+{
+  "name": "Envelope",
+  "short_name": "Envelope",
+  "description": "The year-end thank-you list: who to tip, the custom for each, and which notes to ask the bank for.",
+  "start_url": "./", "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#7c0064",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
