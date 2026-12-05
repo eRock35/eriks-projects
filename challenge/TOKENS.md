@@ -251,6 +251,7 @@ build session had no deploy key to read the usage records on 2026-11-20).
 | Handback | one builder agent (the daily run itself, in one session) | 9.8M | 9.4M | 158K | 1 | 25 min | exact up to the commit (the agent recorded its own run, so the last checks and the shipping are not in it) |
 | Seated | one builder agent (the daily run itself, in one session) | 18.3M | 17.9M | 154K | 1 | 35 min | exact up to the commit (the agent recorded its own run, so the shipping at the end is not in it) |
 | Shred | one builder agent (the daily run itself, in one session) | 14.6M | 14.2M | 153K | 1 | 36 min | exact up to the commit (the agent recorded its own run, so the shipping at the end is not in it) |
+| Envelope | one builder agent (the daily run itself, in one session) | 11.5M | 11.2M | 137K | 1 | 30 min | exact up to the commit (the agent recorded its own run, so the shipping at the end is not in it) |
 
 Rush's builder stopped twice at the account's usage limit (about 7 hours in
 all) and was resumed; the agent time leaves those hours out, so its row is

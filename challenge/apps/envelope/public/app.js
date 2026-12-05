@@ -314,7 +314,8 @@
     if (s.over) html += '<p class="s over" role="status">' + usd(s.over) + ' over your budget.</p>';
     else if (s.budget && t.all) html += '<p class="s">' + (s.under ? usd(s.under) + ' under your budget.' : 'Right on your budget.') + '</p>';
     html += '<p class="s">' + t.nGiven + ' of ' + t.n + ' given' + (t.given ? ' · ' + usd(t.given) : '') + (t.left && t.nGiven ? ' · ' + usd(t.left) + ' to go' : '') + (t.zero ? ' · ' + plural(t.zero, 'amount') + ' still to set' : '') + '</p>';
-    if (s.over) html += '<div class="btn-row"><button class="btn" type="button" data-act="trim">Trim to fit</button></div><p class="s small">Everyone comes down by the same share, to the nearest $5. Whoever is locked or already given keeps their amount.</p>';
+    // Offered only while there is something left that could come down.
+    if (s.over && t.free) html += '<div class="btn-row"><button class="btn" type="button" data-act="trim">Trim to fit</button></div><p class="s small">Everyone comes down by the same share, to the nearest $5. Whoever is locked or already given keeps their amount.</p>';
     return html + '</section>';
   }
   function subLine(p) {

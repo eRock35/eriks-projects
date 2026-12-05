@@ -555,6 +555,8 @@ test('the page’s promises: no inline script, handler or style attribute anywhe
   // Every class the page writes for this app exists in the stylesheet.
   const css = read('public/app.css');
   for (const c of ['sum', 'meter', 'track', 'fill', 'over', 'done', 'tick', 'mk', 'who', 'amt', 'none', 'row', 'given', 'flag', 'picks', 'gbtn', 'custom', 'also', 'caution', 'ask', 'say', 'bills', 'bill', 'cardline', 'fin', 'bow', 'qrbox', 'addbar', 'empty', 'big', 'ribbon', 'steps']) assert.ok(new RegExp(`\\.${c}[ .{:,\\[]`).test(css), `.${c} has no style`);
+  // "Trim to fit" is offered only while something could still come down.
+  assert.ok(js.includes('if (s.over && t.free) html +='));
   // The tick is a real button that says what it will do.
   assert.ok(js.includes('class="tick" type="button" data-act="give"') && js.includes("'given - tap to undo' : 'mark as given'"));
   assert.strictEqual(typeof QR.svg, 'function');
