@@ -8,6 +8,7 @@ Four of the web apps as iPhone apps, built in the cloud and sent to TestFlight:
 | Hopscotch | beer.strongtechnicalconsulting.com | `com.strongtechnicalconsulting.hopscotch` |
 | Flight | challenge.strongtechnicalconsulting.com/flight/ | `com.strongtechnicalconsulting.flight` |
 | Inside Joke | challenge.strongtechnicalconsulting.com/insidejoke/ | `com.strongtechnicalconsulting.insidejoke` |
+| HOA Desk | hoa-desk-demo-u4h4ftn3fa-uc.a.run.app (a neighbourhood preview, passcode first) | `com.strongtechnicalconsulting.hoadesk` |
 
 ## What was built (phase 1)
 
@@ -83,6 +84,13 @@ Associated Domains, and its App Store Connect record (any name, e.g.
 "College Football Board", since the store name must be unique; the home
 screen says "Football"). Its age rating needs the gambling references
 answered: it shows picks and links to DraftKings, though it takes no bets.
+
+**HOA Desk (added 2026-12-05).** The same (b) and (c) once more: bundle ID
+`com.strongtechnicalconsulting.hoadesk` with Associated Domains, and its App
+Store Connect record (store name e.g. "HOA Desk: Neighborhood" if "HOA Desk"
+is taken; SKU `stc-hoadesk`). It opens HOA Desk's own Cloud Run address, not a
+subdomain here, so links to it open in Safari rather than the app and no
+apple-app-site-association is needed. The passcode is typed once in the app.
 
 **(c) Create the four apps in App Store Connect.** Apple offers no API for
 this step. In appstoreconnect.apple.com, go to **Apps**, click **+**, then

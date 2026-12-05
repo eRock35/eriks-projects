@@ -574,7 +574,7 @@ class Schema(unittest.TestCase):
         self.assertEqual(pulse.classify_log('xcodebuild: error: compile failed'), 'other')
 
     def test_apps_come_from_generate_mjs(self):
-        self.assertEqual([s for s, _, _ in pulse.iphone_apps()], ['trip', 'hopscotch', 'flight', 'football', 'insidejoke'])
+        self.assertEqual([s for s, _, _ in pulse.iphone_apps()], ['trip', 'hopscotch', 'flight', 'football', 'insidejoke', 'hoadesk'])
         self.assertTrue(all(b == 'com.strongtechnicalconsulting.' + s for s, _, b in pulse.iphone_apps()))
 
     def test_next_scheduled(self):

@@ -39,7 +39,7 @@ on:
       app:
         description: Which app to build
         type: choice
-        options: [all, trip, hopscotch, flight, insidejoke, football]
+        options: [all, trip, hopscotch, flight, insidejoke, football, hoadesk]
         default: all
       check_only:
         description: Only check the secrets and App Store Connect, build nothing
@@ -123,7 +123,7 @@ jobs:
           APP: ${{ inputs.app || 'all' }}
         run: |
           if [ "$APP" = "all" ]; then
-            echo 'apps=["trip","hopscotch","flight","insidejoke","football"]' >> "$GITHUB_OUTPUT"
+            echo 'apps=["trip","hopscotch","flight","insidejoke","football","hoadesk"]' >> "$GITHUB_OUTPUT"
           else
             echo "apps=[\"$APP\"]" >> "$GITHUB_OUTPUT"
           fi

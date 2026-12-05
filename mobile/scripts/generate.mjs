@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Builds the four iPhone app projects from one template.
+// Builds the iPhone app projects from one template.
 //
 //   cd mobile && npm install && npm run generate          # all four
 //   cd mobile && npm run generate -- trip                  # one
@@ -88,6 +88,21 @@ const APPS = {
       camera: 'Inside Joke uses the camera when you take a photo to turn into trivia questions for your group.',
       photos: 'Inside Joke opens your photo library when you choose photos to turn into trivia questions for your group.',
       photosAdd: 'Inside Joke saves an image to your photo library only when you ask it to.',
+    },
+  },
+  // HOA Desk (its own private repo), on its own Cloud Run host:
+  // not a subdomain, so no apple-app-site-association there yet and links to
+  // it open in the browser, not the app. Residents add up to three photos to
+  // an ARC request and the board photographs a violation.
+  hoadesk: {
+    name: 'HOA Desk',
+    bundleId: 'com.strongtechnicalconsulting.hoadesk',
+    url: 'https://hoa-desk-demo-u4h4ftn3fa-uc.a.run.app/',
+    brand: '#0F6B4B',
+    usage: {
+      camera: 'HOA Desk uses the camera when you take a photo for an ARC request or a violation.',
+      photos: 'HOA Desk opens your photo library when you choose photos for an ARC request or a violation.',
+      photosAdd: 'HOA Desk saves an image to your photo library only when you ask it to.',
     },
   },
 };

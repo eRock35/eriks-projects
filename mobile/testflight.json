@@ -31,6 +31,12 @@
       "description": "Football is a college football board for Saturday. The week's slate, best bets and the AP Top 25, live scores with a ticker, and your own slip that tells you while a game is on whether each pick is covering. Follow any FBS team for its record, schedule and next game, call who covers each game and see what other readers think, and build a season record with badges. Picks are for fun: nothing in the app takes a bet.",
       "whatsNew": "First beta. Pick your team, put a few plays on your slip, and watch them during a live game. Tell us anything that feels slow, confusing or broken.",
       "reviewNotes": "No sign-in is needed: the board, live scores, team pages and the crowd's calls are open to everyone, and a slip works signed out. The app does not take bets, hold money or offer real-money gaming. Some cards link out to the DraftKings sportsbook website, marked 21+ where legal, which opens in Safari. A free account (email and password, in the app) syncs a slip across devices. The app shows the live site footballapp.strongtechnicalconsulting.com in a native shell with universal links and passkeys."
+    },
+    "hoadesk": {
+      "bundleId": "com.strongtechnicalconsulting.hoadesk",
+      "description": "HOA Desk is a free neighbourhood app, built by a neighbour for their own community. Ask a question and get the answer quoted from the community's own documents with the page cited, send an ARC request with photos and follow its status, see announcements and meetings, and search the document library. The board reviews requests and votes in the same app. This beta runs on sample data.",
+      "whatsNew": "First beta. Ask a question about the covenants, start an ARC request, and look through the library. Tell us anything that feels slow, confusing or broken.",
+      "reviewNotes": "The app is a private preview for one neighbourhood and runs on made-up sample data: no real people, addresses or payments. It opens on a passcode page; the passcode is typed into App Store Connect's review contact notes, not here. After it, demo sign-ins on the first screen show the resident and board views. Nothing is charged or sold. The app shows the live site in a native shell with the camera and the photo library."
     }
   }
 }

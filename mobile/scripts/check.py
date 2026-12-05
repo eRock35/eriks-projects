@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks the five iPhone projects and their workflows without Xcode.
+"""Checks the six iPhone projects and their workflows without Xcode.
 
     cd mobile && npm run check        (or: python3 scripts/check.py)
 
@@ -37,6 +37,7 @@ APPS = {
     "flight": ("Flight", "com.strongtechnicalconsulting.flight", "https://challenge.%s/flight/" % DOMAIN),
     "football": ("Football", "com.strongtechnicalconsulting.football", "https://footballapp.%s/" % DOMAIN),
     "insidejoke": ("Inside Joke", "com.strongtechnicalconsulting.insidejoke", "https://challenge.%s/insidejoke/" % DOMAIN),
+    "hoadesk": ("HOA Desk", "com.strongtechnicalconsulting.hoadesk", "https://hoa-desk-demo-u4h4ftn3fa-uc.a.run.app/"),
 }
 SWIFT = ["AppViewController.swift", "ShellPlugin.swift", "SceneDelegate.swift"]
 

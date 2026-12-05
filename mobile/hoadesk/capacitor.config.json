@@ -1,0 +1,32 @@
+{
+  "appId": "com.strongtechnicalconsulting.hoadesk",
+  "appName": "HOA Desk",
+  "webDir": "www",
+  "backgroundColor": "#0F6B4B",
+  "appendUserAgent": "StrongTechApp/hoadesk",
+  "server": {
+    "url": "https://hoa-desk-demo-u4h4ftn3fa-uc.a.run.app/",
+    "allowNavigation": [
+      "hoa-desk-demo-u4h4ftn3fa-uc.a.run.app",
+      "*.strongtechnicalconsulting.com"
+    ],
+    "errorPath": "index.html"
+  },
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#0F6B4B"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1200,
+      "launchAutoHide": true,
+      "launchFadeOutDuration": 300,
+      "backgroundColor": "#0F6B4B",
+      "showSpinner": false
+    },
+    "StatusBar": {
+      "style": "DEFAULT",
+      "overlaysWebView": true
+    }
+  }
+}
