@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Chit — gift cards without the system</title>
+  <meta name="description" content="Gift cards for a shop with no gift card system: sell one from your phone, find it by its code, take a bit off it at a time, and always know what you still owe. Free, no sign-in, no app.">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Chit">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="app.css">
+  <!-- lab:og (written by scripts/og.js from lab.js; npm run og, never by hand) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="The Challenge Lab">
+  <meta property="og:title" content="Chit — Gift cards without the system: sell one from your phone, and know what every one has left.">
+  <meta property="og:description" content="For the café, bookshop, salon or market stall whose gift cards are a pad of paper certificates and a notebook nobody trusts - in the month most of them are sold. Start a book with the shop’s name and sell a card in a few taps: any amount from $1 to $500, a first name and a messag">
+  <meta property="og:url" content="https://challenge.strongtechnicalconsulting.com/chit/">
+  <meta property="og:image" content="https://challenge.strongtechnicalconsulting.com/og/chit.png?v=4be3ac09f1">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Chit, drop #82 in the Challenge Lab: Gift cards without the system: sell one from your phone, and know what every one has left.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Chit — Gift cards without the system: sell one from your phone, and know what every one has left.">
+  <meta name="twitter:description" content="For the café, bookshop, salon or market stall whose gift cards are a pad of paper certificates and a notebook nobody trusts - in the month most of them are sold. Start a book with the shop’s name and sell a card in a few taps: any amount from $1 to $500, a first name and a messag">
+  <meta name="twitter:image" content="https://challenge.strongtechnicalconsulting.com/og/chit.png?v=4be3ac09f1">
+  <meta name="twitter:image:alt" content="Chit, drop #82 in the Challenge Lab: Gift cards without the system: sell one from your phone, and know what every one has left.">
+  <!-- /lab:og -->
+</head>
+<body>
+  <a class="skip" href="#main" id="skip">Skip to the page</a>
+  <header class="top">
+    <div class="top-in">
+      <a class="brand" href="./" data-act="home"><span class="mark" aria-hidden="true"></span>Chit</a>
+      <nav class="topnav" id="topnav" aria-label="Chit" hidden>
+        <button type="button" data-act="tab" data-tab="till">Till</button>
+        <button type="button" data-act="tab" data-tab="cards">Cards</button>
+        <button type="button" data-act="tab" data-tab="owed">Owed</button>
+        <button type="button" data-act="tab" data-tab="more">More</button>
+      </nav>
+      <div class="top-end">
+        <a class="lablink" href="../">The Lab</a>
+        <button class="btn small ghost" id="acct" type="button" data-act="account">Sign in</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabbar" id="tabbar" aria-label="Chit" hidden>
+    <button type="button" data-act="tab" data-tab="till"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2.500"/><path d="M3 10.500h18M7 14.500h4"/></svg><span>Till</span></button>
+    <button type="button" data-act="tab" data-tab="cards"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.500h11M9 12h11M9 17.500h11"/><circle cx="4.500" cy="6.500" r="1.200"/><circle cx="4.500" cy="12" r="1.200"/><circle cx="4.500" cy="17.500" r="1.200"/></svg><span>Cards</span></button>
+    <button type="button" data-act="tab" data-tab="owed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19.500V10M12 19.500v-15M19 19.500v-7"/></svg><span>Owed</span></button>
+    <button type="button" data-act="tab" data-tab="more"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.500" cy="12" r="1.200"/><circle cx="12" cy="12" r="1.200"/><circle cx="18.500" cy="12" r="1.200"/></svg><span>More</span></button>
+  </nav>
+
+  <main class="wrap" id="main" tabindex="-1"></main>
+
+  <div class="sheet-back" id="sheetBack" hidden></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Dialog" hidden></div>
+  <div class="vh" id="live" aria-live="polite"></div>
+  <div class="print-only" id="print"></div>
+
+  <script src="chit-core.js"></script>
+  <script src="demo.js"></script>
+  <script src="chit-store.js"></script>
+  <script src="qr.js"></script>
+  <script src="passkey-client.js"></script>
+  <script src="verify-banner.js" data-mount="api/auth" defer></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1404,6 +1404,26 @@ const APPS = [
     audience: 'Anyone who tips the people who help them through the year - and never knows how much',
     status: 'testing',
   },
+  {
+    slug: 'chit',
+    name: 'Chit',
+    // The credit card (U+1F4B3), on no other card.
+    emoji: '\u{1F4B3}',
+    // Stroll's rule again: 20+ in CIE Lab from every card whose own test
+    // demands 20 of every other card, and otherwise the colours FARTHEST
+    // from every card. A holly-berry claret, #700014: 15.3 from Aisle,
+    // the nearest. A holly-leaf green gone dark, #1c3400: 15.6 from
+    // Tally, the nearest. White text holds 12.36:1 and 13.63:1. The
+    // app's one accent is the claret.
+    color: '#700014',
+    color2: '#1c3400',
+    dropped: '2026-12-06',
+    tagline: 'Gift cards without the system: sell one from your phone, and know what every one has left.',
+    blurb: 'For the caf\u00e9, bookshop, salon or market stall whose gift cards are a pad of paper certificates and a notebook nobody trusts - in the month most of them are sold. Start a book with the shop\u2019s name and sell a card in a few taps: any amount from $1 to $500, a first name and a message if they like. Every card gets a code like K7QF-M2XD and a link of its own - print it, or let the buyer send it on, and whoever holds it sees what is left. At the counter, type the code or scan the card, take what they are spending, and the balance is right on every phone: two tills can never spend the same money, and a tap sent twice takes once. Staff get one link that sells and redeems under their own first name and never shows the list of cards or the totals. You see what you owe to the cent - sold = spent + cancelled + still owed, always - what today\u2019s till should show (\u201c2 cards sold for $75 ($50 cash, $25 card). $9.99 paid with gift cards.\u201d), and a spreadsheet for the accountant. Free, no sign-in, no AI. It records the card and never takes the payment; first names only - never an email, a phone number or a card number. Cards never expire.',
+    features: ['Sell a card in a few taps: a code, a link of its own, a card to print', 'Type the code or scan it: take a bit at a time, the balance right on every phone', 'A till link for staff: sell and redeem under their name - never the list or the totals', 'What you owe to the cent, what today\u2019s till should show - and a CSV'],
+    audience: 'Small shops, caf\u00e9s, salons and market stalls that sell gift cards on paper',
+    status: 'testing',
+  },
 ];
 
 function slugs() { return APPS.map((a) => a.slug); }

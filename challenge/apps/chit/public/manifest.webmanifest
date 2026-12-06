@@ -1,0 +1,10 @@
+{
+  "name": "Chit",
+  "short_name": "Chit",
+  "description": "Gift cards for a shop with no gift card system: sell one from your phone, take a bit off it at a time, and know what you still owe.",
+  "start_url": "./", "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#700014",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
