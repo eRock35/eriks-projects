@@ -38,7 +38,7 @@
       "whatsNew": "First beta. Ask a question about the covenants, start an ARC request, and look through the library. Tell us anything that feels slow, confusing or broken.",
       "reviewNotes": "The app is a private preview for one neighbourhood and runs on made-up sample data: no real people, addresses or payments. It opens on a passcode page; the passcode is in the sign-in information below. After it, demo sign-ins on the first screen show the resident and board views. Nothing is charged or sold. The app shows the live site in a native shell with the camera and the photo library.",
       "group": "Board",
-      "publicLink": false,
+      "publicLink": true,
       "demoAccount": true
     }
   }

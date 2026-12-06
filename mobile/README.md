@@ -91,9 +91,8 @@ Store Connect record (store name e.g. "HOA Desk: Neighborhood" if "HOA Desk"
 is taken; SKU `stc-hoadesk`). It opens HOA Desk's own Cloud Run address, not a
 subdomain here, so links to it open in Safari rather than the app and no
 apple-app-site-association is needed. The passcode is typed once in the app.
-HOA Desk has no TestFlight public link: the "TestFlight public links" job
-gives it a "Board" tester group instead, and testers are added there by
-email. Its Beta App Review sign-in information (the passcode) is typed by
+HOA Desk's TestFlight group is "Board", not "Public": testers join by its
+public link or are added there by email. Its Beta App Review sign-in information (the passcode) is typed by
 hand under TestFlight > Test Information, with "Sign-in required" ticked.
 
 **(c) Create the four apps in App Store Connect.** Apple offers no API for

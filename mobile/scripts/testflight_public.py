@@ -10,9 +10,9 @@ line), through the App Store Connect API:
      typed into App Store Connect by hand and never written in this public
      repo. Until they are there, the build is not sent for review.
   2. A "Public" external group, with its public link switched on once Apple
-     allows it (it may wait for the first approved build). An app whose entry
-     says "publicLink": false gets a group named by its "group" instead, with
-     no link: Erik adds its testers by email in App Store Connect.
+     allows it (it may wait for the first approved build). An entry's "group"
+     names the group instead, and "publicLink": false leaves its link off,
+     for testers added by email in App Store Connect.
   3. The newest build (waiting while Apple processes it), with "What to Test",
      added to that group and sent to Beta App Review when it needs it.
   4. The public link, printed and written to the job summary. The websites
@@ -204,7 +204,7 @@ def one(slug, cfg):
              'Test Information. The build is not sent for review until then.')
 
     public = cfg.get('publicLink', True)
-    g = public_group(app_id, GROUP if public else cfg.get('group', 'Testers'))
+    g = public_group(app_id, cfg.get('group', GROUP))
     b, version, ext = newest_build(app_id)
     if not b:
         warn(slug, 'No build uploaded yet. Run the "iPhone apps to TestFlight" workflow first.')
