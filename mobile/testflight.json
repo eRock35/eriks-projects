@@ -36,7 +36,10 @@
       "bundleId": "com.strongtechnicalconsulting.hoadesk",
       "description": "HOA Desk is a free neighbourhood app, built by a neighbour for their own community. Ask a question and get the answer quoted from the community's own documents with the page cited, send an ARC request with photos and follow its status, see announcements and meetings, and search the document library. The board reviews requests and votes in the same app. This beta runs on sample data.",
       "whatsNew": "First beta. Ask a question about the covenants, start an ARC request, and look through the library. Tell us anything that feels slow, confusing or broken.",
-      "reviewNotes": "The app is a private preview for one neighbourhood and runs on made-up sample data: no real people, addresses or payments. It opens on a passcode page; the passcode is typed into App Store Connect's review contact notes, not here. After it, demo sign-ins on the first screen show the resident and board views. Nothing is charged or sold. The app shows the live site in a native shell with the camera and the photo library."
+      "reviewNotes": "The app is a private preview for one neighbourhood and runs on made-up sample data: no real people, addresses or payments. It opens on a passcode page; the passcode is in the sign-in information below. After it, demo sign-ins on the first screen show the resident and board views. Nothing is charged or sold. The app shows the live site in a native shell with the camera and the photo library.",
+      "group": "Board",
+      "publicLink": false,
+      "demoAccount": true
     }
   }
 }

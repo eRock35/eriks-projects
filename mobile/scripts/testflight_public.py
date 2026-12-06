@@ -10,7 +10,9 @@ line), through the App Store Connect API:
      typed into App Store Connect by hand and never written in this public
      repo. Until they are there, the build is not sent for review.
   2. A "Public" external group, with its public link switched on once Apple
-     allows it (it may wait for the first approved build).
+     allows it (it may wait for the first approved build). An app whose entry
+     says "publicLink": false gets a group named by its "group" instead, with
+     no link: Erik adds its testers by email in App Store Connect.
   3. The newest build (waiting while Apple processes it), with "What to Test",
      added to that group and sent to Beta App Review when it needs it.
   4. The public link, printed and written to the job summary. The websites
@@ -90,7 +92,9 @@ def review_details(app_id, cfg):
         # Apple refuses any change to this record until the contact is on it,
         # so the notes wait for the run after Erik fills that in.
         return missing
-    want = {'notes': cfg['reviewNotes'], 'demoAccountRequired': False}
+    # An app behind a passcode keeps "sign-in required" on: Erik types the
+    # passcode into the demo account fields by hand, and this leaves them alone.
+    want = {'notes': cfg['reviewNotes'], 'demoAccountRequired': bool(cfg.get('demoAccount'))}
     change = {k: v for k, v in want.items() if d['attributes'].get(k) != v}
     if change:
         # Apple wants the contact sent back with every change.
@@ -101,16 +105,16 @@ def review_details(app_id, cfg):
     return []
 
 
-def public_group(app_id):
+def public_group(app_id, name=GROUP):
     groups = api('GET', f'/apps/{app_id}/betaGroups?limit=200').get('data', [])
-    g = next((x for x in groups if x['attributes'].get('name') == GROUP
+    g = next((x for x in groups if x['attributes'].get('name') == name
               and not x['attributes'].get('isInternalGroup')), None)
     if g is None:
         g = api('POST', '/betaGroups', {'data': {
             'type': 'betaGroups',
-            'attributes': {'name': GROUP, 'feedbackEnabled': True},
+            'attributes': {'name': name, 'feedbackEnabled': True},
             'relationships': {'app': {'data': {'type': 'apps', 'id': app_id}}}}})['data']
-        say(f'- Made the "{GROUP}" tester group.')
+        say(f'- Made the "{name}" tester group.')
     return g
 
 
@@ -199,7 +203,8 @@ def one(slug, cfg):
              'Fill in ' + ' and '.join(todo) + ' at App Store Connect > the app > TestFlight > '
              'Test Information. The build is not sent for review until then.')
 
-    g = public_group(app_id)
+    public = cfg.get('publicLink', True)
+    g = public_group(app_id, GROUP if public else cfg.get('group', 'Testers'))
     b, version, ext = newest_build(app_id)
     if not b:
         warn(slug, 'No build uploaded yet. Run the "iPhone apps to TestFlight" workflow first.')
@@ -230,6 +235,9 @@ def one(slug, cfg):
             else:
                 say(f'- Nothing to do while the build is {ext}.')
 
+    if not public:
+        say(f'- No public link: testers are added by email to the "{g["attributes"]["name"]}" group.')
+        return None
     link = enable_link(api('GET', f"/betaGroups/{g['id']}")['data'])
     if link:
         say(f'- Public link: {link}')
