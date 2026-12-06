@@ -1,0 +1,242 @@
+{
+ "asc": {
+  "ok": true
+ },
+ "ci": {
+  "at": "2026-12-06T07:40:46Z",
+  "branch": "main",
+  "conclusion": "success",
+  "jobs": [
+   {
+    "conclusion": "success",
+    "failedStep": null,
+    "name": "test"
+   }
+  ],
+  "run": 489,
+  "url": "https://github.com/eRock35/eriks-projects/actions/runs/47623922533",
+  "workflow": "ci.yml"
+ },
+ "generatedAt": "2026-12-06T08:05:39Z",
+ "github": {
+  "ok": true
+ },
+ "iphone": {
+  "apps": [
+   {
+    "asc": {
+     "build": {
+      "daysToExpiry": 89,
+      "expired": false,
+      "expiresAt": "2027-03-05T16:58:01Z",
+      "external": "READY_FOR_BETA_SUBMISSION",
+      "internal": "READY_FOR_BETA_TESTING",
+      "number": "151",
+      "processingState": "VALID",
+      "uploadedAt": "2026-12-05T16:58:01Z",
+      "version": "1.0.0"
+     },
+     "found": true,
+     "ok": true
+    },
+    "bundleId": "com.strongtechnicalconsulting.trip",
+    "expiresBeforeNextBuild": false,
+    "lastUpload": {
+     "at": "2026-12-05T16:57:13Z",
+     "run": 151,
+     "url": "https://github.com/eRock35/eriks-projects/actions/runs/47544678669/job/145750594119"
+    },
+    "latest": {
+     "at": "2026-12-05T16:57:13Z",
+     "conclusion": "success",
+     "failedStep": null,
+     "failure": null,
+     "run": 151,
+     "stoppedInPlan": false,
+     "url": "https://github.com/eRock35/eriks-projects/actions/runs/47544678669/job/145750594119"
+    },
+    "slug": "trip"
+   },
+   {
+    "asc": {
+     "build": {
+      "daysToExpiry": 89,
+      "expired": false,
+      "expiresAt": "2027-03-05T16:59:58Z",
+      "external": "READY_FOR_BETA_SUBMISSION",
+      "internal": "READY_FOR_BETA_TESTING",
+      "number": "151",
+      "processingState": "VALID",
+      "uploadedAt": "2026-12-05T16:59:58Z",
+      "version": "1.0.0"
+     },
+     "found": true,
+     "ok": true
+    },
+    "bundleId": "com.strongtechnicalconsulting.hopscotch",
+    "expiresBeforeNextBuild": false,
+    "lastUpload": {
+     "at": "2026-12-05T16:59:20Z",
+     "run": 151,
+     "url": "https://github.com/eRock35/eriks-projects/actions/runs/47544678669/job/145751443470"
+    },
+    "latest": {
+     "at": "2026-12-05T16:59:20Z",
+     "conclusion": "success",
+     "failedStep": null,
+     "failure": null,
+     "run": 151,
+     "stoppedInPlan": false,
+     "url": "https://github.com/eRock35/eriks-projects/actions/runs/47544678669/job/145751443470"
+    },
+    "slug": "hopscotch"
+   },
+   {
+    "asc": {
+     "build": {
+      "daysToExpiry": 89,
+      "expired": false,
+      "expiresAt": "2027-03-05T17:02:21Z",
+      "external": "READY_FOR_BETA_SUBMISSION",
+      "internal": "READY_FOR_BETA_TESTING",
+      "number": "151",
+      "processingState": "VALID",
+      "uploadedAt": "2026-12-05T17:02:21Z",
+      "version": "1.0.0"
+     },
+     "found": true,
+     "ok": true
+    },
+    "bundleId": "com.strongtechnicalconsulting.flight",
+    "expiresBeforeNextBuild": false,
+    "lastUpload": {
+     "at": "2026-12-05T17:01:16Z",
+     "run": 151,
+     "url": "https://github.com/eRock35/eriks-projects/actions/runs/47544678669/job/145752046537"
+    },
+    "latest": {
+     "at": "2026-12-05T17:01:16Z",
+     "conclusion": "success",
+     "failedStep": null,
+     "failure": null,
+     "run": 151,
+     "stoppedInPlan": false,
+     "url": "https://github.com/eRock35/eriks-projects/actions/runs/47544678669/job/145752046537"
+    },
+    "slug": "flight"
+   },
+   {
+    "asc": {
+     "build": {
+      "daysToExpiry": 89,
+      "expired": false,
+      "expiresAt": "2027-03-05T17:07:09Z",
+      "external": "READY_FOR_BETA_SUBMISSION",
+      "internal": "READY_FOR_BETA_TESTING",
+      "number": "151",
+      "processingState": "VALID",
+      "uploadedAt": "2026-12-05T17:07:09Z",
+      "version": "1.0.0"
+     },
+     "found": true,
+     "ok": true
+    },
+    "bundleId": "com.strongtechnicalconsulting.football",
+    "expiresBeforeNextBuild": false,
+    "lastUpload": {
+     "at": "2026-12-05T17:06:36Z",
+     "run": 151,
+     "url": "https://github.com/eRock35/eriks-projects/actions/runs/47544678669/job/145753273426"
+    },
+    "latest": {
+     "at": "2026-12-05T17:06:36Z",
+     "conclusion": "success",
+     "failedStep": null,
+     "failure": null,
+     "run": 151,
+     "stoppedInPlan": false,
+     "url": "https://github.com/eRock35/eriks-projects/actions/runs/47544678669/job/145753273426"
+    },
+    "slug": "football"
+   },
+   {
+    "asc": {
+     "build": {
+      "daysToExpiry": 89,
+      "expired": false,
+      "expiresAt": "2027-03-05T17:03:56Z",
+      "external": "READY_FOR_BETA_SUBMISSION",
+      "internal": "READY_FOR_BETA_TESTING",
+      "number": "151",
+      "processingState": "VALID",
+      "uploadedAt": "2026-12-05T17:03:56Z",
+      "version": "1.0.0"
+     },
+     "found": true,
+     "ok": true
+    },
+    "bundleId": "com.strongtechnicalconsulting.insidejoke",
+    "expiresBeforeNextBuild": false,
+    "lastUpload": {
+     "at": "2026-12-05T17:03:19Z",
+     "run": 151,
+     "url": "https://github.com/eRock35/eriks-projects/actions/runs/47544678669/job/145752646140"
+    },
+    "latest": {
+     "at": "2026-12-05T17:03:19Z",
+     "conclusion": "success",
+     "failedStep": null,
+     "failure": null,
+     "run": 151,
+     "stoppedInPlan": false,
+     "url": "https://github.com/eRock35/eriks-projects/actions/runs/47544678669/job/145752646140"
+    },
+    "slug": "insidejoke"
+   },
+   {
+    "asc": {
+     "build": {
+      "daysToExpiry": 89,
+      "expired": false,
+      "expiresAt": "2027-03-06T01:58:54Z",
+      "external": "READY_FOR_BETA_SUBMISSION",
+      "internal": "IN_BETA_TESTING",
+      "number": "152",
+      "processingState": "VALID",
+      "uploadedAt": "2026-12-06T01:58:54Z",
+      "version": "1.0.0"
+     },
+     "found": true,
+     "ok": true
+    },
+    "bundleId": "com.strongtechnicalconsulting.hoadesk",
+    "expiresBeforeNextBuild": false,
+    "lastUpload": {
+     "at": "2026-12-06T01:58:08Z",
+     "run": 152,
+     "url": "https://github.com/eRock35/eriks-projects/actions/runs/47595531038/job/145911579348"
+    },
+    "latest": {
+     "at": "2026-12-06T01:58:08Z",
+     "conclusion": "success",
+     "failedStep": null,
+     "failure": null,
+     "run": 152,
+     "stoppedInPlan": false,
+     "url": "https://github.com/eRock35/eriks-projects/actions/runs/47595531038/job/145911579348"
+    },
+    "slug": "hoadesk"
+   }
+  ],
+  "lastRun": {
+   "at": "2026-12-06T01:55:14Z",
+   "checkOnly": false,
+   "conclusion": "success",
+   "event": "workflow_dispatch",
+   "number": 152,
+   "url": "https://github.com/eRock35/eriks-projects/actions/runs/47595531038"
+  },
+  "nextScheduled": "2027-01-01T09:23:00Z"
+ },
+ "schema": 1
+}
