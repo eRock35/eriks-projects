@@ -182,6 +182,25 @@ def submit(build_id):
         'relationships': {'build': {'data': {'type': 'builds', 'id': build_id}}}}})
 
 
+def app_information(app):
+    """Names what App Information still lacks: Apple can refuse Beta App Review
+    without an age rating or content rights, with no reason given."""
+    lacking = []
+    if not app['attributes'].get('contentRightsDeclaration'):
+        lacking.append('content rights')
+    try:
+        infos = api('GET', f"/apps/{app['id']}/appInfos").get('data', [])
+        if infos and not infos[0]['attributes'].get('appStoreAgeRating'):
+            lacking.append('age rating')
+    except RuntimeError as e:
+        say(f'- Could not read App Information: {e}')
+    if lacking:
+        say('- App Information still needs: ' + ', '.join(lacking) + '.')
+    else:
+        say('- App Information: age rating and content rights are set.')
+    return lacking
+
+
 def one(slug, cfg):
     bundle = cfg['bundleId']
     say(f'### {slug} ({bundle})')
@@ -190,6 +209,7 @@ def one(slug, cfg):
         warn(slug, f'No app in App Store Connect with bundle ID {bundle}. Make it under Apps > + > New App.')
         return None
     app_id = app['id']
+    app_information(app)
 
     feedback = test_information(app_id, cfg)
     missing = review_details(app_id, cfg)
