@@ -1424,6 +1424,26 @@ const APPS = [
     audience: 'Small shops, caf\u00e9s, salons and market stalls that sell gift cards on paper',
     status: 'testing',
   },
+  {
+    slug: 'perch',
+    name: 'Perch',
+    // The elf (U+1F9DD), on no other card.
+    emoji: '\u{1F9DD}',
+    // Stroll's rule again: 20+ in CIE Lab from every card whose own test
+    // demands 20 of every other card, and otherwise the colours FARTHEST
+    // from every card. A felt-hat red, #e0002c: 14.7 from Rave, the
+    // nearest. A moss green, #608040: 14.7 from Dibs, the nearest. White
+    // text holds 4.99:1 and 4.51:1. The app's one accent is the red,
+    // deepened to #b00020 where it carries text.
+    color: '#e0002c',
+    color2: '#608040',
+    dropped: '2026-12-08',
+    tagline: 'Where does the elf go tonight? An idea for every night to Christmas Eve - and a tick so you both know it moved.',
+    blurb: 'For every parent who has sat bolt upright at 11pm because the elf is exactly where it was this morning. Tick what is in the house - toilet roll, tape, toy cars, a tree - and Perch deals an idea to every night up to Christmas Eve: 30 seconds on a school night, something bigger on a Saturday, nothing twice, and nothing that needs flour you don\u2019t have. Tonight\u2019s is on the first screen with a little note from the elf to copy out by hand; \u201cAnother idea\u201d or \u201cSomething quicker\u201d swaps it. Send one link to the other grown-up and whoever moves it taps \u201cMoved it\u201d - the other phone says so. Forgot? The morning after has a line to say (\u201cit was too foggy to fly\u201d) and a ten-second save. Small feet on the stairs: \u201cHide\u201d turns the screen into a shopping list, and the tab only ever says Perch. Christmas Eve is a goodbye. Free, no sign-in, no AI; two first names - yours and the elf\u2019s - and never a word about your children.',
+    features: ['63 hand-written ideas, dealt from what\u2019s in the house: quick on school nights, bigger at weekends', '\u201cMoved it\u201d: one link for both grown-ups, so nobody wonders who did', 'Forgot? A line to say in the morning - and a ten-second save', '\u201cHide\u201d: small feet on the stairs and the screen is a shopping list'],
+    audience: 'Parents with an elf to move every night of December - and no ideas left by the 8th',
+    status: 'testing',
+  },
 ];
 
 function slugs() { return APPS.map((a) => a.slug); }

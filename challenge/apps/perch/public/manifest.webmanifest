@@ -1,0 +1,10 @@
+{
+  "name": "Perch",
+  "short_name": "Perch",
+  "description": "A plan for every night, and a tick when it is done.",
+  "start_url": "./", "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#e0002c",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
