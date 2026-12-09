@@ -1444,6 +1444,30 @@ const APPS = [
     audience: 'Parents with an elf to move every night of December - and no ideas left by the 8th',
     status: 'testing',
   },
+  {
+    // The 2026-12-09 drop: a business one (Perch, the day before, was an
+    // everyday drop). From Friction's rising problem "Payment file
+    // validation (NACHA/ISO 20022 pain.001) handed off with unclear
+    // results".
+    slug: 'preflight',
+    name: 'Preflight',
+    // The check mark (U+2705), on no other card.
+    emoji: '\u2705',
+    // Stroll's rule again: 20+ in CIE Lab from every card whose own test
+    // demands 20 of every other card, and otherwise the colours FARTHEST
+    // from every card. A stamp red, #c45044: 14.9 from Drill, the
+    // nearest. A printer's ink, #140400: 16.5 from Lanes, the nearest.
+    // White text holds 4.59:1 and 20.06:1. The app's one accent is the
+    // red, deepened to #a83a2e where it carries text.
+    color: '#c45044',
+    color2: '#140400',
+    dropped: '2026-12-09',
+    tagline: 'Check a payment file before the bank does - and hand it off with a clear yes or no.',
+    blurb: 'For whoever builds the ACH or wire file at a small company or in a lender\u2019s back office - and whoever has to approve it without really being able to read it. Drop in a NACHA ACH file or an ISO 20022 pain.001 XML file and Preflight checks every record and every total on your own device: line lengths, routing check digits, batch and file totals, the entry hash, dates that fall on a weekend or a Federal Reserve holiday, payments that look like doubles. It says what is wrong in plain words, with the line it is on - \u201cbatch 1\u2019s control record says $16,441.50 in credits; its entries add to $16,541.50\u201d - and never changes the file. Then hand it off: one link shows the approver what was checked. They drop in their own copy, Preflight confirms it is the same file byte for byte by its fingerprint, and they approve it or send it back with a line saying why - you see the answer, and whether they checked a copy. Free, no sign-in, no AI. The file never leaves your device: a hand-off carries counts, totals and which checks failed - never an account number or the name of anyone being paid. A clean result is not the bank\u2019s approval.',
+    features: ['77 checks on NACHA and pain.001 files - run on your device, the file never sent', 'What is wrong in plain words, with the line and the field marked', 'One link for the approver: their copy confirmed the same file, byte for byte', 'Approved or sent back, by name - and whether they checked a copy'],
+    audience: 'Finance and payment-ops people at small companies, lenders and servicers who build or approve ACH and wire files',
+    status: 'testing',
+  },
 ];
 
 function slugs() { return APPS.map((a) => a.slug); }

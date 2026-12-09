@@ -1,0 +1,10 @@
+{
+  "name": "Preflight",
+  "short_name": "Preflight",
+  "description": "Check a payment file before the bank does: every record, every total, in plain words - on your own device.",
+  "start_url": "./", "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#c45044",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
