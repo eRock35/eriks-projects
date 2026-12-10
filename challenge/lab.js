@@ -1468,6 +1468,29 @@ const APPS = [
     audience: 'Finance and payment-ops people at small companies, lenders and servicers who build or approve ACH and wire files',
     status: 'testing',
   },
+  {
+    // The 2026-12-10 drop: an everyday one (Preflight, the day before, was
+    // a business drop). No holiday in the table and an empty ideas inbox;
+    // mid-December is cookie-swap season.
+    slug: 'dozen',
+    name: 'Dozen',
+    // The cookie (U+1F36A), on no other card.
+    emoji: '\u{1F36A}',
+    // Stroll's rule again: 20+ in CIE Lab from every card whose own test
+    // demands 20 of every other card, and otherwise the colours FARTHEST
+    // from every card. A dark cocoa, #4c1820: 15.1 from Tipout, the
+    // nearest. A milk-carton blue, #0058fc: 14.3 from Rep, the nearest.
+    // White text holds 14.40:1 and 5.52:1. The app's one accent is the
+    // cocoa, dark enough to carry text as it is.
+    color: '#4c1820',
+    color2: '#0058fc',
+    dropped: '2026-12-10',
+    tagline: 'The cookie swap, sorted: who’s baking what, how many - and what’s in it.',
+    blurb: 'For whoever is running the cookie swap this December, and the group chat that still hasn’t settled who is making the snickerdoodles. Start a swap, say how many of each cookie everyone takes home, and send one link. Dozen does the sum - eight bakers, half a dozen each, a few to taste: bake 48 - and keeps it right as people join; tell it your recipe makes 24 and it says two batches. Everyone picks a cookie under a first name, and no two are the same: the second person to type “snickerdoodle cookies” is told Chidi already has them. Stuck? There are 40 ideas, and the ones already taken drop off the list. Each baker ticks what is in theirs - milk, egg, wheat, peanuts, tree nuts, soy, sesame - so anyone can tap what they must avoid and see which plates are fine, which are not, and which to ask about. On the day, print a card for every plate and vote for the favourite: one vote each, never your own, and nobody sees a count until the host announces it. The recipes are there afterwards. Free, no sign-in, no AI; first names only - never an email or a phone number. What is in a cookie is the baker’s word, not a promise.',
+    features: ['One link: everyone picks a cookie, and no two are the same', 'How many to bake, worked out as people join - and in batches of your recipe', 'What’s in each one: tap what you avoid, see what you can eat', 'A card for every plate, a secret vote for the favourite, the recipes after'],
+    audience: 'Anyone hosting or baking for a cookie swap - friends, neighbours, the office, the school',
+    status: 'testing',
+  },
 ];
 
 function slugs() { return APPS.map((a) => a.slug); }

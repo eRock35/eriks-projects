@@ -1,0 +1,10 @@
+{
+  "name": "Dozen",
+  "short_name": "Dozen",
+  "description": "The cookie swap, sorted: who is baking what, how many, and what is in it.",
+  "start_url": "./", "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#4c1820",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
