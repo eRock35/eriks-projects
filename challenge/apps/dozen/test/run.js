@@ -572,6 +572,9 @@ test('the page’s promises: no inline script, handler or style attribute anywhe
   // The link's key and the baker's own key go in headers; the link comes out of the address bar.
   assert.ok(js.includes("var h = { 'X-Dozen-Link': link.k }; if (link.me) h['X-Dozen-Me'] = link.me; return h;") && js.includes("history.replaceState(null, '', BASE + '#swap');"));
   assert.ok(!/api\/s\/[^'"]*\+[^;]*\.(k|me)\b/.test(js), 'a key is never put in a URL');
+  // A link opened in a tab that already has the page open fires popstate and then hashchange; the second must not drop the link's key while the swap is loading (found in the browser, 2026-12-10).
+  assert.ok(js.includes("state.opening = link.id;") && js.includes("if (state.opening) return;") && js.includes("state.opening = ''; state.link = link;"));
+  assert.ok(js.indexOf('if (state.opening) return;') > js.indexOf('if (link) { enterJoin(link); return; }') && js.indexOf('if (state.opening) return;') < js.indexOf('state.g = null; state.demo = null; state.link = null;'));
   const sw = read('public/sw.js');
   const shell = JSON.parse(/var SHELL = (\[[^\]]+\]);/.exec(sw)[1].replace(/'/g, '"'));
   for (const f of [...srcs, 'app.css', 'icon.svg', 'manifest.webmanifest']) assert.ok(shell.includes(f), `${f} is not kept for offline`);

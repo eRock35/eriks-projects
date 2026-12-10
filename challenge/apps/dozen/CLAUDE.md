@@ -168,6 +168,17 @@ minutes; bodies 32 KB; 40 bakers a swap; a recipe 3,000 characters.
 account id AND the swap id ("dozen host v1") and adds the swap to
 `mine/<tag>` (an HMAC of the account id, "dozen owner v1"; 30 kept).
 
+## A link opened in a tab that is already open
+
+Found in the browser on build day: setting the address to a `#join=` link
+in a tab that already has Dozen open fires `popstate` and then
+`hashchange`. The first starts loading the swap and tidies the address to
+`#swap`; the second then found no swap on screen and cleared `state.link`,
+so the sheet appeared but every change went out with no key (a 404).
+`state.opening` makes `route()` wait until the link has loaded, and the
+loaded link is put back before the sheet is shown (tested by reading the
+source; `11-real-join-by-link` in the build's browser run drove it).
+
 ## Offline
 
 `public/sw.js` (network first, this app's own files only, never `api/`)

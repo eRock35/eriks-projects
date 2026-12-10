@@ -42,7 +42,7 @@
   var state = {
     me: null, view: 'home', g: null, demo: null, link: null,
     list: real.getList(), join: real.getJoin(), prefs: real.getPrefs(),
-    offline: false, stale: false, just: false, tick: 0, ideas: 0,
+    offline: false, stale: false, just: false, tick: 0, ideas: 0, opening: '',
   };
 
   /* ---------------- plumbing ---------------- */
@@ -84,7 +84,7 @@
   function nowMs() { return state.demo ? D.NOW + (++state.tick) * 1000 : Date.now(); }
   /** Today on this phone's own calendar; the example stands on its own day. */
   function today() {
-    if (state.demo) return D.TODAY;
+    if (state.demo) return state.demo.party ? state.demo.doc.when : D.TODAY;
     var d = new Date();
     return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   }
@@ -168,8 +168,13 @@
     var known = state.join.filter(function (x) { return x.id === link.id && x.k === link.k; })[0];
     link = { id: link.id, k: link.k, me: link.me || (known ? known.me : '') };
     state.demo = null; state.link = link; state.g = null;
+    // A link opened in a tab that already has Dozen open fires two events
+    // (popstate, then hashchange). The second finds '#swap' and no swap yet:
+    // `opening` tells route() to leave the link alone until it has loaded.
+    state.opening = link.id;
     history.replaceState(null, '', BASE + '#swap');
-    return api('GET', 'api/s/' + encodeURIComponent(link.id), null, keysOf(link)).then(function (r) { state.offline = false; show(r.g, tab); }).catch(function (err) {
+    return api('GET', 'api/s/' + encodeURIComponent(link.id), null, keysOf(link)).then(function (r) { state.opening = ''; state.link = link; state.offline = false; show(r.g, tab); }).catch(function (err) {
+      state.opening = '';
       if (err && err.status === 404) { forgetLocal(link.id, true); state.link = null; state.view = 'home'; history.replaceState(null, '', BASE + '#home'); draw(); toast('That link doesn’t open a swap any more - ask for a new one.', 6000); return; }
       var last = real.getLast();
       if (err instanceof TypeError && last && last.g.id === link.id && last.g.role === 'guest') { state.offline = true; show(last.g, tab); return; }
@@ -211,6 +216,7 @@
     var h = location.hash.replace(/^#/, '');
     var link = C.parseJoin(h);
     if (link) { enterJoin(link); return; }
+    if (state.opening) return;
     if (h === 'try') { if (!state.demo) startDemo(); else { state.view = 'swap'; draw(); } return; }
     if (state.g && TABS.indexOf(h) >= 0) { state.view = h; if (!state.demo) { state.prefs.tab = h; savePrefs(); } draw(); schedulePoll(); return; }
     clearTimeout(pollTimer);
@@ -286,7 +292,7 @@
       '<section class="section"><h2>How it works</h2><ol class="steps">' +
       '<li><span class="n">1</span><div><h3>Start it, send one link</h3><p class="muted mb0">Say how many of each cookie everyone takes home. Dozen does the sum - eight bakers, half a dozen each: bake 48 - and keeps it right as people join.</p></div></li>' +
       '<li><span class="n">2</span><div><h3>Everyone picks a cookie</h3><p class="muted mb0">No two the same: the second person to type “snickerdoodles” is told who got there first. Stuck? There are ' + C.IDEAS.length + ' ideas nobody has taken yet. Each baker ticks what is in theirs - milk, egg, wheat, nuts.</p></div></li>' +
-      '<li><span class="n">3</span><div><h3>On the day</h3><p class="muted mb0">Print a card for every plate, check what someone with an allergy can eat, and vote for the favourite - one vote each, nobody sees the count until it is announced. The recipes are there afterwards.</p></div></li>' +
+      '<li><span class="n">3</span><div><h3>On the day</h3><p class="muted mb0">Print a card for every plate, tap what someone must avoid to see which plates to skip or ask about, and vote for the favourite - one vote each, nobody sees the count until it is announced. The recipes are there afterwards.</p></div></li>' +
       '</ol></section>' +
       '<section class="section"><p class="small muted">Free, with no sign-in and no app to install. ' + esc(PRIVACY) + ' A swap nobody touches for ' + C.LIMITS.keepDays + ' days deletes itself.</p></section>';
   }
@@ -461,7 +467,7 @@
     if (!avoid.length) return '';
     var v = C.safeFor(b, avoid);
     if (v.is === 'ask') return chip('s-wait', 'Ask the baker');
-    if (v.is === 'no') return chip('s-broken', 'Has ' + C.listOf(v.hit.map(function (k) { return C.allergenOf(k)[1].toLowerCase(); })));
+    if (v.is === 'no') return chip('s-broken', 'Has ' + C.listOf(v.hit.map(function (k) { return C.allergenOf(k)[1].toLowerCase().replace(' (gluten)', ''); }), 3));
     return chip('s-met', 'None of those');
   }
   function cardsHtml(s) {
@@ -685,7 +691,7 @@
   function voteTap(el) {
     var bid = el.dataset.bid, on = el.getAttribute('aria-pressed') !== 'true';
     quick({ t: 'vote', for: on ? bid : '' }, '', function () {
-      var msg = on ? 'Your vote is in. You can change it until it is announced.' : 'Vote taken back.';
+      var msg = on ? 'Your vote is in.' : 'Vote taken back.';
       toast(msg); say(msg);
       var again = $('.tick[data-bid="' + bid + '"]'); if (again) try { again.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
     });
