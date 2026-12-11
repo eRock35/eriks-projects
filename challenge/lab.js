@@ -1491,6 +1491,29 @@ const APPS = [
     audience: 'Anyone hosting or baking for a cookie swap - friends, neighbours, the office, the school',
     status: 'testing',
   },
+  {
+    // The 2026-12-11 drop: a business one (Dozen, the day before, was an
+    // everyday drop). No holiday in the table, an empty ideas inbox and
+    // nothing spiking in Friction; mid-December is when a small business
+    // finds out which W-9s it never collected.
+    slug: 'payee',
+    name: 'Payee',
+    // The card index (U+1F4C7), on no other card.
+    emoji: '\u{1F4C7}',
+    // Stroll's rule again: 20+ in CIE Lab from every card whose own test
+    // demands 20 of every other card, and otherwise the colours FARTHEST
+    // from every card. A form-ink blue, #00008c: 16.0 from Sniff, the
+    // nearest. A mulberry, #6c304c: 14.9 from Tipout, the nearest. White
+    // text holds 15.23:1 and 9.70:1. The app's one accent is the blue.
+    color: '#00008c',
+    color2: '#6c304c',
+    dropped: '2026-12-11',
+    tagline: '1099s, sorted before January: who needs one, who doesn\u2019t - and whose W-9 you\u2019re still missing.',
+    blurb: 'For the owner or bookkeeper of a small business who finds out every January that half the contractors never sent a W-9. Paste who you paid this year - one line a payment is fine, Payee adds them up - and each payee gets an answer with its reason: a 1099-NEC, a 1099-MISC, or no form at all because they are under $2,000 for 2026 (it was $600 for 2025), a corporation, or were paid by card. The exceptions are in: a lawyer gets one even as a corporation, and so do medical payments. Then the chase. Every payee has a link of their own and a message written for you to send; they say what kind of business they are, that the form is on its way, and whether the amount matches their own records - \u201cSam says $3,100 doesn\u2019t match\u201d shows up before you file, not after. The first screen counts down to the day the forms are due (Monday, February 1, 2027) and says how many W-9s are still to come. Your accountant gets one read-only link or a spreadsheet: every form, its box, its amount. Free, no sign-in, no AI. There is nowhere to type a tax number, an address or a bank detail, and one pasted by mistake is refused. It files nothing itself, and it is not tax advice.',
+    features: ['Paste who you paid: 1099-NEC, 1099-MISC or no form - with the reason', 'A link for each payee: their business type, \u201cW-9 sent\u201d, and whether the amount matches', 'A countdown to the due date, and whose W-9 is still to come', 'One read-only link or a spreadsheet for your accountant - never a tax number'],
+    audience: 'Owners and bookkeepers of small businesses that pay contractors, freelancers, a landlord or a lawyer',
+    status: 'testing',
+  },
 ];
 
 function slugs() { return APPS.map((a) => a.slug); }

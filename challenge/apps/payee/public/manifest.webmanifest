@@ -1,0 +1,10 @@
+{
+  "name": "Payee",
+  "short_name": "Payee",
+  "description": "Who gets a 1099 this January, and whose W-9 you are still missing.",
+  "start_url": "./", "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#00008c",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

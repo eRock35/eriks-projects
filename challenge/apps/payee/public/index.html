@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Payee - 1099s, sorted before January</title>
+  <meta name="description" content="Who gets a 1099 this January, and whose W-9 are you still missing? Paste who you paid: Payee says who needs a form and why, chases the W-9s with a link for each contractor, and counts down to the deadline. Free, no sign-in.">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Payee">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <a class="skip" href="#main" id="skip">Skip to the page</a>
+  <header class="top">
+    <div class="top-in">
+      <a class="brand" href="./" data-act="home"><span class="mark" aria-hidden="true"></span>Payee</a>
+      <nav class="topnav" id="topnav" aria-label="Payee" hidden>
+        <button type="button" data-act="tab" data-tab="today">Today</button>
+        <button type="button" data-act="tab" data-tab="payees">Payees</button>
+        <button type="button" data-act="tab" data-tab="forms">Forms</button>
+        <button type="button" data-act="tab" data-tab="more">More</button>
+      </nav>
+      <div class="top-end">
+        <a class="lablink" href="../">The Lab</a>
+        <button class="btn small ghost" id="acct" type="button" data-act="account">Sign in</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabbar" id="tabbar" aria-label="Payee" hidden>
+    <button type="button" data-act="tab" data-tab="today"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.500" width="16" height="14.500" rx="2.500"/><path d="M4 10h16M8.500 3.500v4M15.500 3.500v4"/></svg><span>Today</span></button>
+    <button type="button" data-act="tab" data-tab="payees"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3.200"/><path d="M3.500 19c.600-3 2.800-4.500 5.500-4.500s4.900 1.500 5.500 4.500M15.500 6.200a3.200 3.200 0 010 5.600M17.500 14.800c1.600.600 2.700 2 3 4.200"/></svg><span>Payees</span></button>
+    <button type="button" data-act="tab" data-tab="forms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.500h7l4 4V20.500H7z"/><path d="M14 3.500v4h4M10 12.500h5M10 16h5"/></svg><span>Forms</span></button>
+    <button type="button" data-act="tab" data-tab="more"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.500" cy="12" r="1.200"/><circle cx="12" cy="12" r="1.200"/><circle cx="18.500" cy="12" r="1.200"/></svg><span>More</span></button>
+  </nav>
+
+  <main class="wrap" id="main" tabindex="-1"></main>
+
+  <div class="sheet-back" id="sheetBack" hidden></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Dialog" hidden></div>
+  <div class="vh" id="live" aria-live="polite"></div>
+
+  <script src="payee-core.js"></script>
+  <script src="demo.js"></script>
+  <script src="payee-store.js"></script>
+  <script src="passkey-client.js"></script>
+  <script src="verify-banner.js" data-mount="api/auth" defer></script>
+  <script src="app.js"></script>
+</body>
+</html>
