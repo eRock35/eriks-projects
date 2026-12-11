@@ -136,7 +136,9 @@ clock and no dice**: `now`, today, every id and every key are handed in
   `payeeKey`: case, punctuation and accents make no difference) has their
   two amounts set to the pasted totals; anyone new is added. Pasting the
   whole year again in January doubles nothing. What is known about a payee
-  (business type, W-9, answers) is kept.
+  (business type, W-9, answers) is kept. The paste sheet says, before
+  anything is added, who is already on the list and what their amount
+  was - so a paste of one month is not mistaken for the year.
 - **`ask`** counts a nudge and its day, once a day. `answer` with `sent`
   moves the W-9 from asked to "they say sent"; only the starter's `w9: have`
   makes it "on file", and a payee's later answer never takes that away.

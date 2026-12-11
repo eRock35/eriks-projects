@@ -510,8 +510,12 @@
         if (!out.rows.length) { showError(new Error('No line there has both a name and an amount.'), $('#formErr')); return; }
         if (out.rows.length > C.LIMITS.payees) { showError(new Error('That is ' + out.rows.length + ' payees - a book holds ' + C.LIMITS.payees + '.'), $('#formErr')); return; }
         pasted = out;
-        $('#pasteOut').innerHTML = '<h3>' + plural(out.rows.length, 'payee') + ' read' + (out.skipped ? ' · ' + plural(out.skipped, 'line') + ' skipped (no name or no amount)' : '') + (out.zero ? ' · ' + out.zero + ' that came to nothing left out' : '') + '</h3><ul class="list preview">' + out.rows.map(function (r) {
-          return '<li><div class="item"><span class="grow"><span class="t">' + esc(r.name) + '</span><br><span class="s">' + plural(r.lines, 'line') + (r.kind !== 'services' ? ' · ' + esc(C.kindOf(r.kind)[1].toLowerCase()) : '') + (r.card ? ' · ' + money(r.card) + ' by card' : '') + '</span></span><span class="amt">' + money(r.direct) + '</span></div></li>';
+        // Someone already on the list has their amounts replaced: say so, with what was there.
+        var have = {}, repl = 0;
+        Object.keys(state.g.payees).forEach(function (id) { have[C.payeeKey(state.g.payees[id].name)] = state.g.payees[id]; });
+        out.rows.forEach(function (r) { var old = have[C.payeeKey(r.name)]; r.was = old && (old.direct !== r.direct || old.card !== r.card) ? old : null; if (r.was) repl++; });
+        $('#pasteOut').innerHTML = (repl ? '<p class="caution">' + plural(repl, 'payee') + ' already on your list: ' + (repl === 1 ? 'their amount is' : 'their amounts are') + ' replaced by these totals, not added to. Paste the whole year, not one month.</p>' : '') + '<h3>' + plural(out.rows.length, 'payee') + ' read' + (out.skipped ? ' · ' + plural(out.skipped, 'line') + ' skipped (no name or no amount)' : '') + (out.zero ? ' · ' + out.zero + ' that came to nothing left out' : '') + '</h3><ul class="list preview">' + out.rows.map(function (r) {
+          return '<li><div class="item"><span class="grow"><span class="t">' + esc(r.name) + '</span><br><span class="s">' + plural(r.lines, 'line') + (r.kind !== 'services' ? ' · ' + esc(C.kindOf(r.kind)[1].toLowerCase()) : '') + (r.card ? ' · ' + money(r.card) + ' by card' : '') + (r.was ? ' · replaces ' + money(r.was.direct) + (r.was.card ? ' + ' + money(r.was.card) + ' by card' : '') : '') + '</span></span><span class="amt">' + money(r.direct) + '</span></div></li>';
         }).join('') + '</ul>';
         f.text.readOnly = true;
         $('button[type=submit]', f).textContent = 'Add ' + (out.rows.length === 1 ? 'this one' : 'these ' + out.rows.length);
