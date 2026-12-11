@@ -256,6 +256,7 @@ build session had no deploy key to read the usage records on 2026-11-20).
 | Perch | one builder agent (the daily run itself, in one session) | 9.9M | 9.5M | 130K | 1 | 19 min | exact up to the commit (the agent recorded its own run, so the shipping at the end is not in it) |
 | Preflight | one builder agent (the daily run itself, in one session) | 9.6M | 9.2M | 170K | 1 | 25 min | exact up to the commit (the agent recorded its own run, so the last checks and the shipping are not in it) |
 | Dozen | one builder agent (the daily run itself, in one session) | 6.3M | 6.0M | 133K | 1 | 22 min | exact up to the first commit (the agent recorded its own run, so the full checks and the shipping are not in it) |
+| Payee | one builder agent (the daily run itself, in one session) | 7.3M | 6.9M | 156K | 1 | 24 min | exact up to the first commit (the agent recorded its own run, so the full checks and the shipping are not in it) |
 
 Rush's builder stopped twice at the account's usage limit (about 7 hours in
 all) and was resumed; the agent time leaves those hours out, so its row is
