@@ -1514,6 +1514,30 @@ const APPS = [
     audience: 'Owners and bookkeepers of small businesses that pay contractors, freelancers, a landlord or a lawyer',
     status: 'testing',
   },
+  {
+    // The 2026-12-12 drop: an everyday one (Payee, the day before, was a
+    // business drop). No holiday in the table and an empty ideas inbox;
+    // the fortnight before Christmas is when streets, choirs, offices and
+    // families go carolling.
+    slug: 'carol',
+    name: 'Carol',
+    // The musical notes (U+1F3B6), on no other card.
+    emoji: '\u{1F3B6}',
+    // Stroll's rule again: 20+ in CIE Lab from every card whose own test
+    // demands 20 of every other card, and otherwise the colours FARTHEST
+    // from every card. A midnight blue, #00184c: 14.2 from Tells, the
+    // nearest. An advent violet, #8800b8: 14.9 from Yoink, the nearest.
+    // White text holds 17.00:1 and 7.67:1. The app's one accent is the
+    // blue.
+    color: '#00184c',
+    color2: '#8800b8',
+    dropped: '2026-12-12',
+    tagline: 'Carolling without the song sheets: every phone on the leader’s verse - and a note to start on.',
+    blurb: 'For whoever is leading the carols this year - the street, the choir’s night out, the office, the family round the tree - and for everyone squinting at one photocopy between four. Pick the songs: start from the eight everyone knows or build a set from 24 carols, choose how many verses of each, and Carol says about how long it will run. Send one link. Whoever opens it has the words on their own phone - no account, no app, nothing to print - and when you tap Next, every phone moves to the next verse with you. Nobody has a piano on a doorstep, so each carol has the note it starts on: tap, and the phone sounds it, in a key most groups can manage; lower or raise it if the sopranos complain. Anyone can add a first name and ask for a carol, and you see who asked. The screen stays awake while you sing, the words come in three sizes, and the whole songbook works with no signal. Afterwards: what you sang. Free, no sign-in, no AI; first names only. Every carol in the book was in print before 1910 - nothing newer is there, on purpose.',
+    features: ['One link: the words on every phone, on the verse the leader is on', '“Hear the note”: the first note of every carol, lower or higher if you need', 'A set list from 24 carols: your order, your verses, about how long it runs', 'Anyone can ask for a carol - and the songbook works with no signal'],
+    audience: 'Anyone leading or joining carols - neighbours, choirs, schools, offices, families',
+    status: 'testing',
+  },
 ];
 
 function slugs() { return APPS.map((a) => a.slug); }
