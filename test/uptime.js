@@ -72,6 +72,8 @@ global.fetch = async () => {
   // Atlas joined the list, and state changes are now kept as a short history.
   const keys = uptime.TARGETS.map((t) => t.key);
   for (const k of ['site', 'lab', 'hoa', 'icloudmcp', 'atlas', 'spellbook']) ok(`${k} is probed`, keys.includes(k));
+  const hoa = uptime.TARGETS.find((t) => t.key === 'hoa');
+  ok('HOA Desk is probed at its home page, not /gate (which only exists with a passcode)', hoa && new URL(hoa.url).pathname === '/');
   ok('no target probes /healthz (Cloud Run swallows it)', uptime.TARGETS.every((t) => !/\/healthz$/.test(t.url)));
   ok('every target is https', uptime.TARGETS.every((t) => /^https:\/\//.test(t.url)));
   ok('keys are unique', new Set(keys).size === keys.length);
