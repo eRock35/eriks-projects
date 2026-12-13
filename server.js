@@ -993,7 +993,7 @@ app.get('/robots.txt', (req, res) => {
 // Every public page, at its canonical (apex) address. The posts come from the
 // same query /writing uses, so a post is listed exactly when it is readable.
 // The pages the admin surface and the account host serve are not listed.
-const SITEMAP_PAGES = ['/', '/challenge', '/writing', '/privacy', '/terms'];
+const SITEMAP_PAGES = ['/', '/challenge', '/writing', '/privacy', '/terms', '/sms'];
 
 function xmlEscape(s) {
   return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[c]));
