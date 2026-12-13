@@ -38,11 +38,3 @@ code { font: .9em ui-monospace, "SF Mono", Menlo, monospace; background: var(--f
 .toc a { font-size: 13.5px; text-decoration: none; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 5px 11px; }
 .callout { background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--tint); border-radius: 12px; padding: 12px 14px; }
 .foot { margin-top: 44px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
-/* The Atlas text line page (/sms): the fixed first reply, shown as the text
-   it is, and the STOP / START / HELP keywords. */
-.reply { margin: 14px 0; max-width: 30em; background: var(--fill); border-radius: 18px 18px 18px 6px; padding: 12px 15px; color: var(--text); font-size: 16px; line-height: 1.45; }
-.keys { margin: 12px 0; }
-.keys dt { font: 600 15px ui-monospace, "SF Mono", Menlo, monospace; margin-top: 14px; }
-.keys dd { margin: 2px 0 0; }
-/* Footer links are tap targets: 44px tall, without changing how they read. */
-.foot a { display: inline-flex; align-items: center; min-height: 44px; }
