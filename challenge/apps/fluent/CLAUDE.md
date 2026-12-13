@@ -8,8 +8,9 @@ Claude API and MCP.
 
 Built 2026-12-13 as drop #88. **An Erik-requested app, outside the daily
 alternation** (he approved the plan on 2026-12-12), like Inside Joke, Flight
-and As Filed. It carries the date 2026-12-13, and **the daily run also adds
-its own drop for that date on main** - that is expected. Two drops on one
+and As Filed. It carries the date 2026-12-12 (the day he approved it; shipped on the 13th),
+so **the daily run on 2026-12-13 still builds its own drop** - the job skips a
+day whose date already has an entry. Two drops on one
 date order by their place in `lab.js`. The next regular drop is the opposite
 kind of the newest *daily* drop, not of this one.
 

@@ -671,7 +671,7 @@ test('what the device keeps: two keys and nothing else; storage that refuses sti
 
 /* ================= the look and the promises ================= */
 
-test('every text colour holds 4.5:1 on its surface in both themes; the lab card’s two colours hold white text, stand 14+ in CIE Lab from every earlier card (20+ from the cards that demand it) and its emoji is on no other card - drop #88, dated 2026-12-13, an Erik-requested app outside the alternation; 44px targets; motion only when asked for; system fonts only', () => {
+test('every text colour holds 4.5:1 on its surface in both themes; the lab card’s two colours hold white text, stand 14+ in CIE Lab from every earlier card (20+ from the cards that demand it) and its emoji is on no other card - drop #88, dated 2026-12-12, an Erik-requested app outside the alternation; 44px targets; motion only when asked for; system fonts only', () => {
   const css = read('public/app.css');
   const tokens = (block) => Object.fromEntries([...block.matchAll(/--([a-z0-9-]+):\s*(#[0-9a-f]{6})/gi)].map((m) => [m[1], m[2].toLowerCase()]));
   const light = tokens(css.slice(css.indexOf(':root {'), css.indexOf('@media (prefers-color-scheme: dark)')));
@@ -692,7 +692,7 @@ test('every text colour holds 4.5:1 on its surface in both themes; the lab card�
   const LAB = require('../../../lab');
   const lab = LAB.get('fluent');
   assert.ok(lab, 'Fluent is in lab.js');
-  assert.deepStrictEqual([lab.dropped, lab.status, LAB.APPS.indexOf(lab) + 1], ['2026-12-13', 'testing', 88]);
+  assert.deepStrictEqual([lab.dropped, lab.status, LAB.APPS.indexOf(lab) + 1], ['2026-12-12', 'testing', 88]);
   assert.deepStrictEqual([lab.color, lab.color2, light.brand], ['#400048', '#585c3c', '#400048']);
   assert.ok(ratio('#ffffff', lab.color) >= 4.5 && ratio('#ffffff', lab.color2) >= 4.5, 'the lab card colours hold white text');
   const STRICT = ['snug', 'ladle', 'spotted', 'reset', 'trek', 'stars', 'punch', 'arrivals', 'baste', 'doorbuster'];

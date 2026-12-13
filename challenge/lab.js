@@ -1541,8 +1541,9 @@ const APPS = [
   {
     // Built on Erik's ask (approved 2026-12-12), OUTSIDE the daily
     // alternation, like Inside Joke, Flight and As Filed: an AI learning
-    // app. It carries the date 2026-12-13; the daily run's own drop for
-    // that date sits beside it (two drops on one date order by their place
+    // app. It carries the date 2026-12-12, the day he approved it, so the
+    // daily run on 2026-12-13 still builds its own drop; that day's daily
+    // drop sits before it (two drops on one date order by their place
     // here), and the next regular drop is still the opposite kind of the
     // newest DAILY drop, not of this one.
     slug: 'fluent',
@@ -1556,7 +1557,7 @@ const APPS = [
     // text holds 16.01:1 and 6.97:1. The app's one accent is the plum.
     color: '#400048',
     color2: '#585c3c',
-    dropped: '2026-12-13',
+    dropped: '2026-12-12',
     tagline: 'Understand AI, then use it well: short lessons from zero to advanced, with practice.',
     blurb: 'For curious professionals and builders who use AI every day and want to know what is actually going on - and for anyone who keeps hearing \u201cagents\u201d, \u201cRAG\u201d and \u201cMCP\u201d and nodding. Three paths, Beginner to Advanced: 36 lessons you can read in a few minutes each, on how models work (tokens, context windows, hallucination and how to check, embeddings, tool use, agents, evals), how to use them well (clear instructions, examples, structured output, cost, caching, human review) and the Model Context Protocol, from what it is to writing a server and keeping it safe. Every lesson ends with a quick check that explains the answer. Then make it stick: quizzes that draw a different set each time, flashcards that come back just before you forget them, a streak, and a ring for each path. Ten longer articles for the theory; a glossary of 99 terms you can tap from any lesson; a \u201cWhat\u2019s new\u201d feed of changes worth knowing. And hands-on: rewrite a weak prompt and mark it against a rubric, spot the security hole in an MCP setup, and copy working code for the Claude API and MCP servers - each guide says which documentation it was checked against, and when. Free, no sign-in, and no AI is called: your progress stays on your device, and a free account only carries it to your other ones.',
     features: ['36 short lessons in three paths, each with a quick check and its explanation', 'Quizzes, spaced flashcards, a streak and a progress ring - Continue in one tap', 'Hands-on: prompt rewrites, MCP exercises and copy-ready code, dated and sourced', 'Ten longer articles, a 99-term glossary and a \u201cWhat\u2019s new\u201d feed'],
