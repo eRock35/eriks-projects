@@ -1,0 +1,36 @@
+{
+  "name": "lab-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Remote MCP server with read-only tools over Erik's Lab apps, with its own OAuth 2.1 authorization server",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/index.js",
+    "lint": "tsc --noEmit -p tsconfig.json",
+    "test": "node --import tsx --test --test-concurrency=1 \"test/**/*.test.ts\"",
+    "inspect": "tsx scripts/inspect.ts"
+  },
+  "dependencies": {
+    "@google-cloud/firestore": "^9.4.1",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "express": "^5.3.0",
+    "jose": "^6.3.1",
+    "nodemailer": "^10.6.6",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/mailparser": "^3.9.0",
+    "@types/node": "^22.20.8",
+    "@types/nodemailer": "^8.0.2",
+    "@types/smtp-server": "^3.5.13",
+    "mailparser": "^3.15.4",
+    "smtp-server": "^3.21.11",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
+  }
+}

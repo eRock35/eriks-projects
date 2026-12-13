@@ -21,6 +21,7 @@ on:
     paths-ignore:
       - 'challenge/**'
       - 'mobile/**'
+      - 'mcp/**'
       - '.github/workflows/deploy-challenge.yml'
       - '.github/workflows/drop-guard.yml'
       - '.github/workflows/ios.yml'
