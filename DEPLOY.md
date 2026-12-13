@@ -26,6 +26,15 @@ new app (see "Creating a service"). `page` uploads `site/index.html` to the
 old landing bucket, which is a rollback copy now, not the live site — the
 live site is the `landing` entry, shipped like any other app.
 
+**From GitHub, keyless (2026-12):** a push to `main` deploys the lab
+(`.github/workflows/deploy-challenge.yml`, for `challenge/`) and the landing
+page (`deploy-landing.yml`, for everything else but `mobile/`) through
+Workload Identity Federation: tests, the same build and image-only patch as
+`gcpdeploy ship` (the workflow hands `gcpdeploy` a short-lived token as
+`GCP_ACCESS_TOKEN`), a live check and an automatic rollback.
+`docs/VM-DECOMMISSION.md` has Erik's one-time setup and the table of every
+other deploy path.
+
 The rest of this file is the reference behind the tool — read it when the
 script can't do what you need, or when you need the raw REST shapes.
 
@@ -1198,10 +1207,11 @@ trial would have put Erik on the critical path of every drop. Same reasoning
 as trip-planner's "one app, many trips": don't let "give each trial its own
 deploy" creep back.
 
-**The daily drop is a Claude Code Routine, not a Scheduler job.** "Challenge
-Lab: new app every day" fires at **07:00 UTC**, picks an idea, builds it in
-`challenge/apps/<slug>/`, adds it to `challenge/lab.js`, runs `npm test` in
-`challenge/`, commits, and ships with `gcpdeploy ship challenge` from `main`
+**The daily drop is a Claude Code cloud routine, not a Scheduler job.** It
+fires at **07:00 UTC**, follows `challenge/LAB-DROP.md`: picks an idea,
+builds it in `challenge/apps/<slug>/`, adds it to `challenge/lab.js`, runs
+`npm run drop:check` and `drop:check-all` in `challenge/`, commits, and
+fast-forwards `main`, which ships it through `deploy-challenge.yml`
 — two hours before the **09:00 UTC** countdown on the lab and on this site
 turns over. On a holiday the drop is themed for it (the table is in
 `challenge/CLAUDE.md`). **A daily run never creates infrastructure or changes

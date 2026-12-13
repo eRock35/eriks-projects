@@ -63,6 +63,14 @@ then re-run, or set GCP_VENV=<dir>."
 
 cmd_auth() {
   local key py
+  # Keyless, handed in: GitHub Actions (deploy-*.yml) signs in through
+  # Workload Identity Federation and passes the short-lived access token it
+  # got for the deploy account. Nothing is minted or stored here.
+  if [[ -n "${GCP_ACCESS_TOKEN:-}" ]]; then
+    printf '%s' "$GCP_ACCESS_TOKEN" > "$STATE/token"
+    echo "using the access token from GCP_ACCESS_TOKEN"
+    return
+  fi
   # Keyless: on a machine where gcloud is signed in and allowed to impersonate
   # a deployer service account (Erik's VM: GCP_IMPERSONATE_SA, set outside the
   # repo), mint a short-lived token as that account. No key file involved.
@@ -93,7 +101,8 @@ PY
 
 tok() {
   # Tokens last an hour. Re-mint rather than debugging a stale-token 401.
-  if [[ ! -f "$STATE/token" ]] || [[ -n "$(find "$STATE/token" -mmin +50 2>/dev/null)" ]]; then
+  if [[ ! -f "$STATE/token" ]] || [[ -n "$(find "$STATE/token" -mmin +50 2>/dev/null)" ]] \
+     || { [[ -n "${GCP_ACCESS_TOKEN:-}" ]] && [[ "$(cat "$STATE/token")" != "$GCP_ACCESS_TOKEN" ]]; }; then
     cmd_auth >/dev/null
   fi
   cat "$STATE/token"

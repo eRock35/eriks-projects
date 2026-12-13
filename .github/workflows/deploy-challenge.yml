@@ -1,0 +1,177 @@
+name: Deploy the Challenge Lab
+
+# Ships challenge.strongtechnicalconsulting.com from main, with no key and
+# no machine of Erik's: GitHub signs in to Google Cloud through Workload
+# Identity Federation as the deploy account (docs/VM-DECOMMISSION.md has the
+# one-time setup), then does exactly what `gcpdeploy ship challenge` does:
+# Cloud Build builds challenge/ (the lab's own Dockerfile; nothing outside
+# challenge/ is in the image), pushes it to the erik-projects registry, and
+# the live service is patched IMAGE ONLY, so every env var, secret, scaling
+# setting and the runtime account stay exactly as they are.
+#
+#   test      every host test and every app suite, failures retried alone
+#             (npm run drop:check-all)
+#   deploy    records the revision serving now, then ships
+#   live      the lab answers 200, /api/lab lists the newest app in lab.js,
+#             and that app's page answers 200
+#   rollback  only if deploy or live failed: all traffic back to the
+#             recorded revision, and the run fails
+#
+# Repo VARIABLES (Settings > Secrets and variables > Actions > Variables),
+# not secrets - neither is a credential:
+#   GCP_WIF_PROVIDER  projects/<project number>/locations/global/workloadIdentityPools/github/providers/github-oidc
+#   GCP_DEPLOY_SA     the deploy service account's email
+# Until both are set the deploy job stops at the sign-in step and nothing
+# changes.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'challenge/**'
+      - '!challenge/**/*.md'          # .dockerignore leaves every .md out of the image
+      - 'shared/**'                   # synced copies live under challenge/; deploy to be safe
+      - 'scripts/sync-shared.js'
+      - '.claude/skills/deploy/**'
+      - '.github/workflows/deploy-challenge.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-challenge
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  PROJECT: metal-celerity-236019
+  REGION: us-central1
+  SERVICE: challenge
+  SITE: https://challenge.strongtechnicalconsulting.com
+
+jobs:
+  test:
+    name: Lab suites
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: challenge/package-lock.json
+      - name: Install the lab host
+        working-directory: challenge
+        run: npm ci --no-audit --no-fund
+      - name: Shared files have not drifted
+        run: node scripts/sync-shared.js --check
+      - name: Every suite (failures retried once, alone)
+        working-directory: challenge
+        run: npm run drop:check-all
+
+  deploy:
+    name: Build and ship (image only)
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      id-token: write
+    outputs:
+      previous: ${{ steps.before.outputs.previous }}
+      newest: ${{ steps.newest.outputs.slug }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - id: auth
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SA }}
+          token_format: access_token
+          access_token_lifetime: 3600s
+
+      - uses: google-github-actions/setup-gcloud@v3
+
+      - name: Record the revision serving now
+        id: before
+        run: |
+          prev=$(gcloud run services describe "$SERVICE" --region "$REGION" --project "$PROJECT" \
+                   --format='value(status.latestReadyRevisionName)')
+          [ -n "$prev" ] || { echo "could not read the current revision"; exit 1; }
+          echo "previous=$prev" >> "$GITHUB_OUTPUT"
+          echo "Previous revision (rollback target): \`$prev\`" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: The newest app in lab.js
+        id: newest
+        run: |
+          slug=$(node -e "const a=require('./challenge/lab.js').APPS.filter(x=>x.status!=='retired');console.log(a[a.length-1].slug)")
+          echo "slug=$slug" >> "$GITHUB_OUTPUT"
+
+      # gcpdeploy resolves the app as $REPO_ROOT/eriks-projects/challenge, so
+      # REPO_ROOT is the checkout's parent. It refuses a dirty tree, builds
+      # in Cloud Build tagged with the short sha, swaps only the image digest
+      # on the live service and waits for the new revision to be ready AND
+      # serving that digest.
+      - name: gcpdeploy ship challenge
+        env:
+          GCP_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
+          GCPDEPLOY_STATE: ${{ runner.temp }}/gcpdeploy
+        run: REPO_ROOT="$(dirname "$GITHUB_WORKSPACE")" ./.claude/skills/deploy/gcpdeploy ship challenge
+
+      # A rollback pins traffic to one revision, and an image-only patch does
+      # not unpin it. Send traffic to the newest ready revision (a no-op when
+      # it already goes there).
+      - name: Traffic to the new revision
+        run: |
+          gcloud run services update-traffic "$SERVICE" --to-latest --region "$REGION" --project "$PROJECT" --quiet
+          now=$(gcloud run services describe "$SERVICE" --region "$REGION" --project "$PROJECT" --format='value(status.latestReadyRevisionName)')
+          echo "Now serving: \`$now\` (commit ${GITHUB_SHA::7})" >> "$GITHUB_STEP_SUMMARY"
+
+  live:
+    name: Live check
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: The lab, /api/lab and the newest app answer
+        env:
+          SLUG: ${{ needs.deploy.outputs.newest }}
+        run: |
+          set -u
+          ok=0
+          for i in $(seq 1 18); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/")
+            app=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/$SLUG/")
+            listed=$(curl -s "$SITE/api/lab" | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{try{const a=(JSON.parse(s).apps||[]).find(x=>x.slug===process.env.SLUG);console.log(a&&a.live?'yes':'no')}catch{console.log('no')}})")
+            echo "try $i: / $code, /$SLUG/ $app, listed and live in /api/lab: $listed"
+            if [ "$code" = 200 ] && [ "$app" = 200 ] && [ "$listed" = yes ]; then ok=1; break; fi
+            sleep 10
+          done
+          [ "$ok" = 1 ] || { echo "::error::the live check failed"; exit 1; }
+          echo "Live check passed: $SITE/$SLUG/" >> "$GITHUB_STEP_SUMMARY"
+
+  rollback:
+    name: Roll back
+    needs: [deploy, live]
+    if: always() && needs.deploy.outputs.previous != '' && (needs.deploy.result == 'failure' || needs.live.result == 'failure')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SA }}
+      - uses: google-github-actions/setup-gcloud@v3
+      - name: All traffic back to the recorded revision
+        env:
+          PREV: ${{ needs.deploy.outputs.previous }}
+        run: |
+          gcloud run services update-traffic "$SERVICE" --to-revisions="$PREV=100" --region "$REGION" --project "$PROJECT" --quiet
+          echo "::error::Rolled back: all traffic is on $PREV. The next successful deploy sends traffic to the newest revision again."
+          echo "Rolled back to \`$PREV\`" >> "$GITHUB_STEP_SUMMARY"
+          exit 1

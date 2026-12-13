@@ -45,11 +45,14 @@ trial its own deploy" creep back in. Graduation is when an app gets its own.
 
 ## Adding an app (what the daily routine does)
 
-A Claude Code Routine fires every day at 07:00 UTC ("Challenge Lab: new app
-every day"). Each run picks an idea, builds it, tests it, and ships it here —
-two hours before the landing page's 09:00 UTC countdown turns over. It changed
-from every other day to daily on 2026-09-24, at Erik's request; he decides
-which drops earn their own domain.
+Every day at 07:00 UTC a fresh Claude Code cloud session with only this repo
+picks an idea, builds it, tests it, and ships it here — two hours before the
+landing page's 09:00 UTC countdown turns over. **`LAB-DROP.md` (beside this
+file) is its complete procedure**; this section is the reference behind it.
+It changed from every other day to daily on 2026-09-24, at Erik's request; he
+decides which drops earn their own domain. (From 2026-11-26 the run was a cron
+job on Erik's VM; it moved to the cloud so nothing depends on that machine. The session holds no Google Cloud credential: pushing to
+`main` deploys, through `.github/workflows/deploy-challenge.yml`.)
 
 **A daily run never creates infrastructure or changes IAM.** Everything it
 needs already exists: this service, this database, `challenge-run@`. If an
@@ -69,9 +72,14 @@ from `main`.
    by the root suite and `test/lab.js`). `test/lab.js` fails if a mounted
    app does not load the banner.
 2. Add its entry to `lab.js` (name, emoji, two colours, drop date, tagline,
-   blurb, four features, audience, `status: 'testing'`).
+   blurb, four features, audience, `status: 'testing'`), appended at the end.
+   An app built on Erik's ask, outside the alternation, also carries
+   `onAsk: true` (Inside Joke, Flight, As Filed, Fluent): it never counts as
+   its date's daily drop (`npm run drop:guard`, `scripts/drop.js`).
 3. Record what it cost to build (see "Build stats" below):
-   `python3 scripts/token-ledger.py --stats <slug> <builder agent.jsonl>`
+   `python3 scripts/token-ledger.py --stats <slug> <builder transcript.jsonl>`
+   (from the repo root; the session's own transcript when it built the app
+   itself)
    (or `--workflow <dir>` for a workflow build), then add its row to
    `TOKENS.md`. Both are committed; the lab serves the JSON.
 4. Draw its link preview: `npm run og` (here, in `challenge/`; `npm install`
@@ -84,7 +92,11 @@ from `main`.
 5. `npm test` here runs the host tests, the build-stats tests, the
    engagement and link-preview tests and every app's suite. `test/og.js`
    **fails if step 4 was skipped** or `lab.js` changed after it.
-6. Commit, push, `gcpdeploy ship challenge`.
+6. Commit, push the branch, and once `npm run drop:check -- <slug>` and
+   `npm run drop:check-all` pass, fast-forward `main`. The push to `main`
+   runs `deploy-challenge.yml` (tests, image-only deploy, live check,
+   automatic rollback). `gcpdeploy ship challenge` by hand, with a deploy
+   credential, is the fallback.
 
 ### Who the drops are for: alternate business and everyday (Erik, 2026-09-29)
 
@@ -159,10 +171,13 @@ metered and recorded as `asfiled`; its burst book is asked for as
 
 Erik asked for an AI learning app (plan approved 2026-12-12). It shipped as
 **Fluent** (drop #88), outside the alternation like the ones above, on a
-branch of its own and dated 2026-12-13 - **the same date as that day's
-daily drop**, which is fine: two drops on one date order by their place in
-`lab.js`, and the next regular drop is still the opposite kind of the newest
-*daily* drop. No model is called. It is the lab's one app whose content is
+branch of its own and dated 2026-12-12, the day Erik approved it (first
+written as 2026-12-13; moved so that day's daily run still builds its own
+drop). Sharing a date with a daily drop is fine: two drops on one date order
+by their place in `lab.js`, and the next regular drop is still the opposite
+kind of the newest *daily* drop. Since 2026-12-13 every app built on Erik's
+ask carries `onAsk: true` in `lab.js`, so the guard needs no date games.
+No model is called. It is the lab's one app whose content is
 teaching material about APIs and protocols, with a hard rule that every
 model id, header, parameter and MCP detail comes from documentation, pinned
 by its test; read `apps/fluent/CLAUDE.md` ("Accuracy") before touching its
@@ -198,13 +213,33 @@ commits are what was lost.
 ### Ideas from Friction (Erik, 2026-09-25)
 
 Before picking, the daily run reads what Friction is hearing:
-`node scripts/friction-spikes.js --text` (read-only; Firestore REST with the
-deploy token, because the sandbox cannot reach Friction's web address). It
+`node scripts/friction-spikes.js --text` (read-only; Firestore REST with a
+Google token, for a machine that has one). A cloud session has no Google
+credential and reads Friction's public `GET /api/spikes` and
+`/api/public/board` instead (LAB-DROP.md step 2). It
 applies Friction's own rules from `apps/friction/lib/pulse.js` and prints the
 spiking problems (3x their usual week), the rising ones and the strongest by
 score, each with a one-line "could be an app" hint. Prefer one of those when it
 fits; a holiday still outranks it. The app's CLAUDE.md names the Friction
 problem by title only, never quoting anyone's complaint.
+
+### Lab card colours (the rule in use since 2026-11-28)
+
+Every card's two colours are its identity on the lab page, the og card and
+the landing. The first rule - **20+ in CIE Lab from every other card** - ran
+out of room at Doorbuster (2026-11-27). Since Stroll the rule each drop's
+lab.js comment states is: **"20+ in CIE Lab from every card whose own test
+demands 20 of every other card, and otherwise the colours FARTHEST from every
+card."** Both colours must hold white text at 4.5:1, and the emoji is on no
+other card. In practice (Chit, Envelope, Dozen, Carol) the new card stands
+**14+ from every earlier card and 20+ from the strict ten** (snug, ladle,
+spotted, reset, trek, stars, punch, arrivals, baste, doorbuster), distance
+being CIE76 (Euclidean in CIE Lab). Search the RGB cube against the cards of
+the day, write the nearest card and distance for each colour and both
+contrast ratios in the lab.js comment, and pin them in the app's own colour
+test (copy Carol's). A later card answers for its own distance. Room is
+getting short (about 32 free colours at Carol): if no colour clears 14,
+take the farthest and say so in the report for Erik.
 
 ### Holiday drops (Erik, 2026-09-24)
 
@@ -597,7 +632,11 @@ card each.
   `gcpdeploy create challenge --env PASSKEY_RP_ID=strongtechnicalconsulting.com --domain challenge.strongtechnicalconsulting.com`
   then DNS at the registrar: `CNAME challenge -> ghs.googlehosted.com`
   (done 2026-09-25).
-- Every deploy after: `gcpdeploy ship challenge`.
+- Every deploy after: a push to `main` that touches `challenge/` runs
+  `.github/workflows/deploy-challenge.yml` (keyless; does what
+  `gcpdeploy ship challenge` does, then a live check and rollback).
+  `gcpdeploy ship challenge` by hand still works where a deploy credential
+  exists.
 - Billed per request (`cpuIdle: true`) like everything else — never keep
   working after a response.
 - **Optional, plain (not secret) settings on the service:**

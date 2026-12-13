@@ -37,6 +37,11 @@ Erik to open it in a browser. Say plainly which of the two you did.
 
 ## Credentials
 
+**GitHub Actions** passes a short-lived Workload Identity Federation token
+as `GCP_ACCESS_TOKEN`, which `gcpdeploy` uses as is (deploy-challenge.yml,
+deploy-landing.yml; setup in `docs/VM-DECOMMISSION.md`). **Erik's VM** sets
+`GCP_IMPERSONATE_SA` and mints one through his `gcloud` login. Otherwise:
+
 `ship` and `verify` mint a token automatically. The token lasts an hour and is
 cached; re-mint rather than debugging a stale-token 401.
 
