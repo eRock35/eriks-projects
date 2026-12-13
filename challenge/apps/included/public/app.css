@@ -208,6 +208,10 @@ select.input { appearance: auto; }
 .sheet .body { clear: none; }
 .toast { position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 70; max-width: calc(100vw - 32px); padding: 12px 18px; border-radius: 999px; background: var(--text); color: var(--bg); font-size: var(--t4); font-weight: 600; box-shadow: var(--shadow-float); text-align: center; }
 
+/* ---- a page's head ---- */
+.g-head h1 { margin-bottom: 4px; }
+.g-head .sub { color: var(--muted); font-size: var(--t4); margin: 0; }
+
 /* ---- where things stand: a ring, the countdown, three numbers ---- */
 .stand { display: grid; grid-template-columns: 88px 1fr; gap: 16px; align-items: center; margin-top: 16px; padding: 16px; }
 .ring { width: 88px; height: 88px; display: block; }

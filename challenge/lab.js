@@ -1619,7 +1619,7 @@ const APPS = [
     emoji: '\u{1F50B}',
     // Stroll's rule again: 20+ in CIE Lab from every card whose own test
     // demands 20 of every other card, and otherwise the colours FARTHEST
-    // from every card. A charge blue, #006ef4: 14.9 from Rep, the
+    // from every card. A charge blue, #006ef4: 14.8 from Rep, the
     // nearest. A battery brass, #787842: 14.4 from Rush, the nearest.
     // White text holds 4.63:1 and 4.60:1. The app's one accent is the
     // blue. (A 2-step grid had 48 free colours left.)
