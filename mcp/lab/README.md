@@ -82,33 +82,54 @@ month.** No AI is called anywhere in this server; each tool is one GET to an app
 
 ## Deploy (Erik's steps, from Cloud Shell)
 
-Nothing below has been run. Replace `DB` with the Firestore database to use (the iCloud connector's is fine, thanks
-to the prefix).
+Run as the Google account that owns the project, in one Cloud Shell tab (the steps share shell variables). The
+server reuses the iCloud connector's owner address, sign-in mail password and Firestore database, so step 1 reads
+them from that service instead of asking. Nothing here prompts for input.
+
+1. Get the code and read the iCloud connector's settings:
 
 ```sh
-PROJECT=metal-celerity-236019; REGION=us-central1; SA=lab-mcp-run
-gcloud iam service-accounts create $SA --project=$PROJECT
-node scripts/gen-signing-key.mjs | gcloud secrets create lab-mcp-signing-key --data-file=- --project=$PROJECT
-# the Trip Planner token, pasted once (Account > Assistant access > Create)
-printf '%s' 'tp_ro_...' | gcloud secrets create lab-mcp-trip-token --data-file=- --project=$PROJECT
-for s in lab-mcp-signing-key lab-mcp-trip-token mcp-imap-password; do
-  gcloud secrets add-iam-policy-binding $s --project=$PROJECT \
-    --member=serviceAccount:$SA@$PROJECT.iam.gserviceaccount.com --role=roles/secretmanager.secretAccessor
-done
-gcloud projects add-iam-policy-binding $PROJECT \
-  --member=serviceAccount:$SA@$PROJECT.iam.gserviceaccount.com --role=roles/datastore.user \
-  --condition='expression=resource.name.startsWith("projects/'$PROJECT'/databases/DB"),title=lab-mcp-db'
-gcloud run deploy lab-mcp --source=mcp/lab --region=$REGION --project=$PROJECT \
-  --service-account=$SA@$PROJECT.iam.gserviceaccount.com --allow-unauthenticated \
-  --min-instances=0 --max-instances=2 --memory=256Mi --cpu=1 --concurrency=20 --timeout=60 \
-  --set-env-vars=OWNER_EMAIL=OWNER,FIRESTORE_DATABASE=DB,PUBLIC_URL=https://placeholder.invalid \
-  --set-secrets=SIGNING_KEY=lab-mcp-signing-key:latest,SMTP_PASSWORD=mcp-imap-password:latest,TRIP_TOKEN=lab-mcp-trip-token:latest
-# then set PUBLIC_URL to the URL the deploy printed
-gcloud run services update lab-mcp --region=$REGION --project=$PROJECT --update-env-vars=PUBLIC_URL=https://lab-mcp-....run.app
+gcloud config set project metal-celerity-236019
+git clone -q -b claude/project-thread-ahqt3u https://github.com/eRock35/eriks-projects.git ~/lab-mcp 2>/dev/null || git -C ~/lab-mcp pull -q
+cd ~/lab-mcp
+gcloud run services describe icloud-mail-mcp --region=us-central1 --format=json > /tmp/icloud.json
+E='.spec.template.spec.containers[0].env[]'
+OWNER=$(jq -r "$E|select(.name==\"OWNER_EMAIL\").value" /tmp/icloud.json)
+SMTPUSER=$(jq -r "$E|select(.name==\"SMTP_USER\").value // empty" /tmp/icloud.json)
+DB=$(jq -r "$E|select(.name==\"FIRESTORE_DATABASE\").value // empty" /tmp/icloud.json)
+PW=$(jq -r "$E|select(.name==\"IMAP_PASSWORD\").valueFrom.secretKeyRef.name" /tmp/icloud.json)
+echo "owner: ${OWNER:+found} | database: ${DB:-(default)} | password secret: ${PW:-MISSING}"
 ```
 
-`mcp-imap-password` is the iCloud connector's app-specific password secret; use its real name if it differs. TTL
-policies on `expiresAt` for the `labmcp_*` collections are optional (expired records are ignored on read).
+2. Make the service account, the signing key and the permissions:
+
+```sh
+SA=lab-mcp-run@metal-celerity-236019.iam.gserviceaccount.com
+gcloud iam service-accounts create lab-mcp-run --display-name="Lab apps connector"
+node mcp/lab/scripts/gen-signing-key.mjs | gcloud secrets create lab-mcp-signing-key --data-file=-
+for s in lab-mcp-signing-key "$PW"; do gcloud secrets add-iam-policy-binding "$s" --member="serviceAccount:$SA" --role=roles/secretmanager.secretAccessor --format=none; done
+gcloud projects add-iam-policy-binding metal-celerity-236019 --member="serviceAccount:$SA" --role=roles/datastore.user --condition="expression=resource.name.startsWith('projects/metal-celerity-236019/databases/${DB:-(default)}'),title=lab-mcp-db" --format=none
+```
+
+3. Deploy. Cloud Run's fixed address (`https://lab-mcp-<project number>.us-central1.run.app`) is known before the
+first deploy, so `PUBLIC_URL` is set in the same step:
+
+```sh
+URL=https://lab-mcp-$(gcloud projects describe metal-celerity-236019 --format='value(projectNumber)').us-central1.run.app
+gcloud run deploy lab-mcp --source=mcp/lab --region=us-central1 --quiet --service-account="$SA" --allow-unauthenticated --min-instances=0 --max-instances=2 --memory=256Mi --cpu=1 --concurrency=20 --timeout=60 --set-env-vars="PUBLIC_URL=$URL,OWNER_EMAIL=$OWNER${DB:+,FIRESTORE_DATABASE=$DB}${SMTPUSER:+,SMTP_USER=$SMTPUSER}" --set-secrets="SIGNING_KEY=lab-mcp-signing-key:latest,IMAP_PASSWORD=$PW:latest"
+curl -s -o /dev/null -w "server answered %{http_code}\n" "$URL/.well-known/oauth-authorization-server"; echo "$URL/mcp"
+```
+
+4. Trip Planner (optional; the other apps work without it). In Trip Planner, Account > Assistant access > Create,
+copy the `tp_ro_...` token, then put it between the quotes:
+
+```sh
+printf '%s' 'tp_ro_PASTE_HERE' | gcloud secrets create lab-mcp-trip-token --data-file=-
+gcloud secrets add-iam-policy-binding lab-mcp-trip-token --member="serviceAccount:$SA" --role=roles/secretmanager.secretAccessor --format=none
+gcloud run services update lab-mcp --region=us-central1 --update-secrets=TRIP_TOKEN=lab-mcp-trip-token:latest
+```
+
+TTL policies on `expiresAt` for the `labmcp_*` collections are optional (expired records are ignored on read).
 
 ## Adding it to Claude
 
