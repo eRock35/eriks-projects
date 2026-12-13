@@ -68,6 +68,24 @@ global.fetch = async () => {
   ok('an unconfigured target fails loudly', unconfigured.ok === false, JSON.stringify(unconfigured.ok));
   ok('...and says why', /no health URL configured/.test(unconfigured.error || ''), JSON.stringify(unconfigured.error));
 
+  // 2026-12-13: the website, the Lab, HOA Desk, the iCloud connector and
+  // Atlas joined the list, and state changes are now kept as a short history.
+  const keys = uptime.TARGETS.map((t) => t.key);
+  for (const k of ['site', 'lab', 'hoa', 'icloudmcp', 'atlas', 'spellbook']) ok(`${k} is probed`, keys.includes(k));
+  ok('no target probes /healthz (Cloud Run swallows it)', uptime.TARGETS.every((t) => !/\/healthz$/.test(t.url)));
+  ok('every target is https', uptime.TARGETS.every((t) => /^https:\/\//.test(t.url)));
+  ok('keys are unique', new Set(keys).size === keys.length);
+
+  const st = await uptime.status();
+  const kinds = st.events.map((e) => e.kind);
+  ok('history holds the outage and the recovery, newest first', kinds[0] === 'up' && kinds.includes('down'), JSON.stringify(kinds.slice(0, 3)));
+  ok('...one event per app per change, not one per probe', st.events.length === uptime.TARGETS.length * 2, String(st.events.length));
+  ok('...and the down event says why', st.events.filter((e) => e.kind === 'down').every((e) => /ECONNREFUSED/.test(e.reason)));
+  ok('status lists every app as up now', st.apps.length === uptime.TARGETS.length && st.apps.every((a) => a.up === true));
+
+  for (let i = 0; i < 40; i++) { state = i % 4 < 2 ? 'down' : 'up'; await uptime.check(); }
+  ok('history is capped', (await uptime.status()).events.length === uptime.EVENTS_KEPT);
+
   console.log(`\n${pass} passed, ${fail} failed`);
   process.exit(fail ? 1 : 0);
 })();

@@ -1863,6 +1863,19 @@ async function runUptime() {
   return { ...summary, sent: true, subject: mail.subject };
 }
 
+// Is each app answering, and what has gone down or come back lately. Read
+// from what the 15-minute probe last wrote: no probing on request, so a page
+// view never makes nine outbound calls.
+app.get('/api/admin/uptime', requireAdmin, async (req, res) => {
+  try {
+    res.set('Cache-Control', 'no-store');
+    res.json(await uptime.status());
+  } catch (err) {
+    console.error('GET /api/admin/uptime', err);
+    res.status(500).json({ error: 'Could not read uptime.' });
+  }
+});
+
 // What the notifier WOULD say right now, without sending or advancing the
 // watermark. The dashboard uses it; it is also the way to check the thing
 // works without waiting for a tick or spending a send.
