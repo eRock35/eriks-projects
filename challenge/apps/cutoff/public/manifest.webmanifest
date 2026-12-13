@@ -1,0 +1,10 @@
+{
+  "name": "Cutoff",
+  "short_name": "Cutoff",
+  "description": "The last day to order and still have it in time - worked out, and counting down.",
+  "start_url": "./", "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#3e2436",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

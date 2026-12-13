@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cutoff - the last day to order, worked out</title>
+  <meta name="description" content="When is the last day to order and still have it by Christmas? Cutoff works it out for every way a shop gets an order to someone - packing days, carrier days, weekends and holidays - and gives customers one page that counts down. Free, no sign-in.">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Cutoff">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <a class="skip" href="#main" id="skip">Skip to the page</a>
+  <header class="top">
+    <div class="top-in">
+      <a class="brand" href="./" data-act="home"><span class="mark" aria-hidden="true"></span>Cutoff</a>
+      <nav class="topnav" id="topnav" aria-label="Cutoff" hidden>
+        <button type="button" data-act="tab" data-tab="dates">Dates</button>
+        <button type="button" data-act="tab" data-tab="options">Options</button>
+        <button type="button" data-act="tab" data-tab="share">Share</button>
+        <button type="button" data-act="tab" data-tab="more">More</button>
+      </nav>
+      <div class="top-end">
+        <a class="lablink" href="../">The Lab</a>
+        <button class="btn small ghost" id="acct" type="button" data-act="account">Sign in</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabbar" id="tabbar" aria-label="Cutoff" hidden>
+    <button type="button" data-act="tab" data-tab="dates"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7.500"/><path d="M12 9v4l2.500 2M9.500 3h5"/></svg><span>Dates</span></button>
+    <button type="button" data-act="tab" data-tab="options"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 8.500l8.500-4 8.500 4v7.500l-8.500 4-8.500-4z"/><path d="M3.500 8.500l8.500 4 8.500-4M12 12.500v7.500"/></svg><span>Options</span></button>
+    <button type="button" data-act="tab" data-tab="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.500l4-4 4 4M5 12v6.500a1.500 1.500 0 001.500 1.500h11a1.500 1.500 0 001.500-1.500V12"/></svg><span>Share</span></button>
+    <button type="button" data-act="tab" data-tab="more"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.500" cy="12" r="1.200"/><circle cx="12" cy="12" r="1.200"/><circle cx="18.500" cy="12" r="1.200"/></svg><span>More</span></button>
+  </nav>
+
+  <main class="wrap" id="main" tabindex="-1"></main>
+
+  <div class="sheet-back" id="sheetBack" hidden></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Dialog" hidden></div>
+  <div class="vh" id="live" aria-live="polite"></div>
+
+  <script src="cutoff-core.js"></script>
+  <script src="demo.js"></script>
+  <script src="cutoff-store.js"></script>
+  <script src="passkey-client.js"></script>
+  <script src="verify-banner.js" data-mount="api/auth" defer></script>
+  <script src="app.js"></script>
+</body>
+</html>

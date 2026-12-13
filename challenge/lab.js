@@ -1576,6 +1576,32 @@ const APPS = [
     // never counts as its date's daily drop (scripts/drop.js guard).
     onAsk: true,
   },
+  {
+    // The 2026-12-13 drop: a business one (Carol, the newest daily drop
+    // before it, was an everyday drop; Fluent was built on Erik's ask and
+    // does not count). No holiday in the table, an empty ideas inbox and
+    // nothing spiking in Friction; mid-December is when every small shop
+    // is asked fifty times a day whether an order will arrive in time.
+    slug: 'cutoff',
+    name: 'Cutoff',
+    // The delivery truck (U+1F69A), on no other card.
+    emoji: '\u{1F69A}',
+    // Stroll's rule again: 20+ in CIE Lab from every card whose own test
+    // demands 20 of every other card, and otherwise the colours FARTHEST
+    // from every card. A parcel-paper kraft, #986e36: 14.8 from Chapter,
+    // the nearest. A postmark ink, #3e2436: 15.2 from Triage, the nearest.
+    // White text holds 4.55:1 and 13.90:1. The app's one accent is the
+    // ink. (A 4-step grid had six free colours left, all of them this
+    // ink; the kraft came from a 2-step grid.)
+    color: '#986e36',
+    color2: '#3e2436',
+    dropped: '2026-12-13',
+    tagline: 'The last day to order in time for Christmas - worked out, and counting down.',
+    blurb: 'For the small shop - candles, prints, cakes, a market stall with a website - that answers the same message fifty times every December: “if I order today, will it get here in time?” Say the day it has to arrive, the hour you stop taking the day’s orders and the days you pack, then add each way an order gets to someone: standard post, express, your own delivery round, pickup at the counter. Cutoff counts back through packing days, carrier days, weekends and the six holidays carriers take off, keeps a day to spare, and gives the last moment to order for each - “Standard shipping: order by Tue, Dec 15 at 2 PM” - with the working shown. Publish it and your customers get one page that counts down, in your time and theirs, and crosses each option off as it closes. You get the line for the top of your site, a post, a sign to print for the counter, and an answer to paste when someone asks what happens if they order right now. Shut for a day? Add it and every date moves. Free, no sign-in, no AI. It holds a shop’s name, its dates and your first name - never a customer or an order. The dates are your estimate from your carrier’s usual times, not a carrier’s guarantee.',
+    features: ['The last moment to order for each option - with the working shown', 'One page for customers that counts down, in your time and theirs', 'The banner line, a post, a sign for the counter - and a reply to paste', 'Packing days, weekends, carrier holidays, days you’re shut, a day to spare'],
+    audience: 'Small shops, makers and market stalls that post, deliver or hand over orders in December',
+    status: 'testing',
+  },
 ];
 
 function slugs() { return APPS.map((a) => a.slug); }
