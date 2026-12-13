@@ -644,8 +644,12 @@
         if (newest) setTimeout(function () { save(Core.seeFeed(state.p, newest.added, Date.now())); }, 0);
       }
     }
+    var main = $('#main'), at = document.activeElement;
+    // Someone is typing (a draft, the glossary search): a redraw that was
+    // not asked for by a tap waits until they leave the box.
+    if (!moved && state.last === key && at && main.contains(at) && (at.tagName === 'TEXTAREA' || (at.tagName === 'INPUT' && at.type !== 'checkbox')) && !state.force) { state.stale = true; return; }
+    state.stale = false;
     state.last = key;
-    var main = $('#main');
     main.innerHTML = render(r);
     var tab = TAB_OF[r.name] || '';
     Array.prototype.forEach.call(document.querySelectorAll('[data-tab]'), function (b) {
@@ -728,14 +732,17 @@
       say(isRead ? 'Marked as unread.' : 'Marked as read.');
     }
   }
+  function onFocusOut() { if (state.stale) setTimeout(function () { if (state.stale) draw(false); }, 0); }
   function onInput(e) {
     var el = e.target;
     if (el.id === 'gq') { state.gq = el.value; $('#glist').innerHTML = glossaryList(); return; }
     if (el.id === 'draft') st.putDraft(el.getAttribute('data-id'), el.value);
   }
 
-  document.addEventListener('click', onClick);
+  // A tap is always drawn at once, wherever the focus happens to be.
+  document.addEventListener('click', function (e) { state.force = true; try { onClick(e); } finally { state.force = false; } });
   document.addEventListener('input', onInput);
+  document.addEventListener('focusout', onFocusOut);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSheet(); });
   $('#sheetBack').addEventListener('click', closeSheet);
   $('#skip').addEventListener('click', function (e) { e.preventDefault(); $('#main').focus(); });

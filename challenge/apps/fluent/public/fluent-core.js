@@ -80,7 +80,12 @@
     out = out.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, function (_m, id, shown) {
       id = id.trim();
       var name = terms && own(terms, id) ? terms[id] : null;
-      var label = shown || name || id;
+      // In a sentence a term is written as a word ("a transformer"), unless
+      // its name has capitals of its own ("JSON-RPC", "Streamable HTTP").
+      // and without the bracket that tells two glossary entries apart
+      // ("Server (MCP)" reads "server").
+      var bare = name ? name.replace(/\s*\([^)]*\)$/, '') : null;
+      var label = shown || (bare && /^[A-Z][^A-Z]*$/.test(bare) ? bare.charAt(0).toLowerCase() + bare.slice(1) : bare) || id;
       if (!name) return label;
       return '<button type="button" class="term" data-act="term" data-id="' + id + '">' + label + '</button>';
     });

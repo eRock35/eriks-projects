@@ -258,6 +258,7 @@ build session had no deploy key to read the usage records on 2026-11-20).
 | Dozen | one builder agent (the daily run itself, in one session) | 6.3M | 6.0M | 133K | 1 | 22 min | exact up to the first commit (the agent recorded its own run, so the full checks and the shipping are not in it) |
 | Payee | one builder agent (the daily run itself, in one session) | 7.3M | 6.9M | 156K | 1 | 24 min | exact up to the first commit (the agent recorded its own run, so the full checks and the shipping are not in it) |
 | Carol | one builder agent (the daily run itself, in one session) | 10.9M | 10.6M | 158K | 1 | 28 min | exact up to the first commit (the agent recorded its own run, so the full checks and the shipping are not in it) |
+| Fluent | one builder agent (a session on Erik's VM, on Erik's ask; not the daily run) | 46.6M | 46.0M | 308K | 1 | 70 min | exact up to the last checks before the final commit (the agent recorded its own run, so that commit and the report are not in it); about 36,000 words of lessons and articles were written in it |
 
 Rush's builder stopped twice at the account's usage limit (about 7 hours in
 all) and was resumed; the agent time leaves those hours out, so its row is

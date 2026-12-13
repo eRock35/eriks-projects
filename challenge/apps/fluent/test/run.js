@@ -300,7 +300,8 @@ test('markup: paragraphs, headings, lists, notes, code blocks, bold, inline code
   const terms = { token: 'Token', rag: 'Retrieval-augmented generation (RAG)' };
   const html = C.render('## A heading\n\nA [[token]] and a [[rag|lookup step]], **bold**, {{max_tokens}} and {{${VAR}}}.\n\n- one\n- two\n\n1. first\n2. second\n\n> A note.\n\n~~~\n{ "a": 1 }\n\n<b>raw</b>\n~~~\n\n### Smaller\n\n[the docs](https://example.com/x) and [bad](javascript:alert(1)) and <script>alert(1)</script>', terms);
   assert.ok(html.includes('<h2>A heading</h2>') && html.includes('<h3>Smaller</h3>'));
-  assert.ok(html.includes('<button type="button" class="term" data-act="term" data-id="token">Token</button>'));
+  assert.ok(html.includes('<button type="button" class="term" data-act="term" data-id="token">token</button>'), 'a term in a sentence is written as a word');
+  assert.deepStrictEqual(['[[server]]', '[[rag]]', '[[stdio]]', '[[mcp]]', '[[json-rpc]]', '[[streamable-http]]', '[[llm]]'].map((x) => C.inline(x, C.termMap(content.glossary)).replace(/<[^>]+>/g, '')), ['server', 'retrieval-augmented generation', 'stdio', 'Model Context Protocol', 'JSON-RPC', 'Streamable HTTP', 'large language model'], 'without the bracket, and keeping capitals that are its own');
   assert.ok(html.includes('data-id="rag">lookup step</button>'));
   assert.ok(html.includes('<strong>bold</strong>') && html.includes('<code>max_tokens</code>') && html.includes('<code>${VAR}</code>'));
   assert.ok(html.includes('<ul><li>one</li><li>two</li></ul>') && html.includes('<ol><li>first</li><li>second</li></ol>'));
@@ -717,7 +718,7 @@ test('every text colour holds 4.5:1 on its surface in both themes; the lab cardâ
   assert.match(css, /\.opt \{[^}]*min-height: 52px/); assert.match(css, /\.tabbar button \{[^}]*min-height: 48px/);
   assert.match(css, /\.item \{[^}]*min-height: 56px/); assert.match(css, /\.input \{[^}]*min-height: 48px/);
   assert.match(css, /\.link-btn \{[^}]*min-height: 44px/); assert.match(css, /\.crumb \{[^}]*min-height: 44px/);
-  assert.match(css, /\.term \{[^}]*padding: 12px 0; margin: -12px 0/, 'a term inside a sentence still has a 44px touch area');
+  assert.match(css, /\.term \{[^}]*min-width: 28px;[^}]*padding: 12px 8px; margin: -12px -8px/, 'a term inside a sentence still has a 44px touch area, without moving the line');
   assert.match(css, /\.gl button \{[^}]*min-height: 44px/); assert.match(css, /\.ibtn \{[^}]*width: 44px; height: 44px/);
   assert.match(css, /\.seg button \{[^}]*min-height: 44px/); assert.match(css, /\.codebox \.bar \.btn \{[^}]*min-height: 44px/);
   // Motion only when asked for.

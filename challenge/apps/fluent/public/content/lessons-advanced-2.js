@@ -350,7 +350,7 @@ When a call fails, the model reads the error and decides what to do. Tell it wha
 
 ## Say what kind of action it is
 
-The protocol lets a tool carry annotations - hints such as whether it only reads or may be destructive. Hosts can use them to decide when to ask the user. Set them honestly. Remember that hosts are told to treat annotations from an untrusted server as untrusted, so they inform the user interface and are not a security control.
+The protocol lets a tool carry annotations: optional properties that describe how it behaves. Hosts can use them, for example, to decide when to ask the user. Set them honestly. Remember that hosts are told to treat annotations from an untrusted server as untrusted, so they inform the user interface and are not a security control.
 
 For the actions themselves:
 

@@ -155,6 +155,21 @@ The owner can also prepare a list of likely lookups ahead of time
 metered and recorded as `asfiled`; its burst book is asked for as
 `asfiledbatch`, so `LAB_AI_BURST_APP_ASFILEDBATCH` gives it its own.
 
+### Fluent, on Erik's ask (2026-12-13)
+
+Erik asked for an AI learning app (plan approved 2026-12-12). It shipped as
+**Fluent** (drop #88), outside the alternation like the ones above, on a
+branch of its own and dated 2026-12-13 - **the same date as that day's
+daily drop**, which is fine: two drops on one date order by their place in
+`lab.js`, and the next regular drop is still the opposite kind of the newest
+*daily* drop. No model is called. It is the lab's one app whose content is
+teaching material about APIs and protocols, with a hard rule that every
+model id, header, parameter and MCP detail comes from documentation, pinned
+by its test; read `apps/fluent/CLAUDE.md` ("Accuracy") before touching its
+lessons or code snippets. Two proposals for Erik sit in its folder
+(notifications; feeding its "What's new" from his daily briefing): neither
+is built.
+
 ### Rebuilding the lost drops, one a day (Erik, 2026-11-21)
 
 Eight drops built and reviewed from 2026-11-12 to 2026-11-19 were lost with
