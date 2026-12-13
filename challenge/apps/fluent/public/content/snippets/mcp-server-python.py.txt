@@ -1,0 +1,59 @@
+import logging
+
+from mcp.server import MCPServer
+from mcp.server.mcpserver.exceptions import ToolError
+
+# Over stdio, standard output carries the protocol. Never print() here:
+# the logging module writes to standard error, which is safe.
+logging.basicConfig(level=logging.INFO)
+log = logging.getLogger("notes")
+
+mcp = MCPServer("notes")
+
+NOTES: dict[str, str] = {}
+
+
+@mcp.tool()
+def add_note(title: str, text: str) -> str:
+    """Save a note under a title. Replaces any note with the same title.
+
+    Args:
+        title: Short title for the note, for example "Shopping"
+        text: The body of the note
+    """
+    title = title.strip()
+    if not title:
+        raise ToolError("A note needs a title.")
+    NOTES[title] = text
+    log.info("saved %s", title)
+    return f"Saved the note '{title}'."
+
+
+@mcp.tool()
+def find_notes(query: str) -> str:
+    """Find notes whose title or text contains the query. Returns titles.
+
+    Args:
+        query: Words to look for, for example "milk"
+    """
+    q = query.lower()
+    hits = [t for t, body in NOTES.items() if q in (t + " " + body).lower()]
+    if not hits:
+        return "No notes matched."
+    return "\n".join(hits)
+
+
+@mcp.tool()
+def read_note(title: str) -> str:
+    """Return the full text of one note, by its exact title.
+
+    Args:
+        title: The note's title, as returned by find_notes
+    """
+    if title not in NOTES:
+        raise ToolError(f"No note titled '{title}'. Use find_notes first.")
+    return NOTES[title]
+
+
+if __name__ == "__main__":
+    mcp.run(transport="stdio")

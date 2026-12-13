@@ -1,0 +1,131 @@
+{
+  "updated": "2026-12-13",
+  "entries": [
+    {
+      "id": "mcp-stateless-revision",
+      "added": "2026-12-13",
+      "kind": "protocol",
+      "title": "MCP's 2026-07-28 revision makes the protocol stateless",
+      "summary": "In this revision of the Model Context Protocol, every request carries its own protocol version and client capabilities, and a client can ask a server what it supports with a server/discover request. Earlier revisions opened each connection with an initialize handshake that both sides had to remember.",
+      "why": "Any instance of a remote server can answer any request, which makes servers easier to scale. Current SDKs speak both styles; if you wire a server by hand or use an old SDK, check which one it speaks.",
+      "source": { "label": "MCP architecture overview", "url": "https://modelcontextprotocol.io/docs/learn/architecture" }
+    },
+    {
+      "id": "mcp-deprecations",
+      "added": "2026-12-13",
+      "kind": "protocol",
+      "title": "MCP deprecates roots, sampling and protocol logging",
+      "summary": "The 2026-07-28 specification marks three features as deprecated: roots and sampling on the client side, and logging on the server side. The suggested replacements are passing folders through tool parameters or configuration, calling a model provider's API directly, and logging to standard error or OpenTelemetry.",
+      "why": "Older tutorials still teach these features. New servers and clients should not adopt them, and existing ones have a migration path.",
+      "source": { "label": "MCP specification: deprecated features", "url": "https://modelcontextprotocol.io/specification/2026-07-28/deprecated" }
+    },
+    {
+      "id": "mcp-sdk-quickstart-names",
+      "added": "2026-12-13",
+      "kind": "tool",
+      "title": "The MCP server quickstarts use new SDK names",
+      "summary": "The official quickstart now builds a Python server with the MCPServer class, and a TypeScript server with the @modelcontextprotocol/server package and a serveStdio helper that takes a function returning a fresh server. Code from earlier tutorials uses different class and package names.",
+      "why": "If you copy an older example next to a new install, the imports will not match. Follow the quickstart for the SDK version you actually installed.",
+      "source": { "label": "MCP: build a server", "url": "https://modelcontextprotocol.io/docs/develop/build-server" }
+    },
+    {
+      "id": "claude-current-models",
+      "added": "2026-12-13",
+      "kind": "model",
+      "title": "The current Claude model line-up",
+      "summary": "The Claude API reference used for this app lists Claude Opus 5.5 as the default model, Claude Sonnet 5.5 and Claude Haiku 5.5 as the current Sonnet and Haiku, and Claude Fable 5.2 as the most capable widely released model. Their ids are claude-opus-5-5, claude-sonnet-5-5, claude-haiku-5-5 and claude-fable-5-2.",
+      "why": "Model ids in tutorials go stale fast. Use an id from the current models page, and re-run your tests when you move to a new one.",
+      "source": { "label": "Claude models overview", "url": "https://platform.claude.com/docs/en/about-claude/models/overview" }
+    },
+    {
+      "id": "claude-adaptive-thinking",
+      "added": "2026-12-13",
+      "kind": "api",
+      "title": "Thinking is adaptive; fixed thinking budgets are gone on new models",
+      "summary": "On current Claude models the model decides when and how much to think. The older setting that fixed a number of thinking tokens is rejected by the newest models, and on some of them thinking cannot be switched off. Depth is steered with the effort setting inside output_config.",
+      "why": "Code written for older models that sends a thinking budget will get an error after a model upgrade. Move to adaptive thinking and tune effort instead.",
+      "source": { "label": "Claude docs: adaptive thinking", "url": "https://platform.claude.com/docs/en/build-with-claude/adaptive-thinking" }
+    },
+    {
+      "id": "claude-sampling-params",
+      "added": "2026-12-13",
+      "kind": "api",
+      "title": "Newer Claude models no longer accept temperature",
+      "summary": "The newest Claude models reject requests that set temperature, top_p or top_k, and the API reference says that under API version 2026-10-21 a Messages request sending them is refused on every model.",
+      "why": "Much prompt advice still says 'set temperature to 0'. On these models you control consistency through instructions, examples and structured output, and depth through effort.",
+      "source": { "label": "Claude API reference (cached 2026-11-03)" }
+    },
+    {
+      "id": "claude-structured-outputs",
+      "added": "2026-12-13",
+      "kind": "api",
+      "title": "Structured outputs: use output_config.format",
+      "summary": "The Claude API can guarantee that a reply is JSON matching a schema you supply, through output_config.format. Setting strict to true on a tool definition gives the same guarantee for tool arguments. An older top-level output_format parameter is deprecated.",
+      "why": "Guaranteed shape removes a whole class of parsing failures and retries. You still have to check that the values are right.",
+      "source": { "label": "Claude docs: structured outputs", "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs" }
+    },
+    {
+      "id": "claude-forced-tool-choice",
+      "added": "2026-12-13",
+      "kind": "api",
+      "title": "Forcing a specific tool is not supported on the newest Claude models",
+      "summary": "On several of the newest Claude models, a request that forces the model to call a tool (tool_choice of type any or tool) is rejected. The reference recommends leaving tool choice on auto with an instruction naming the tool, strict tool schemas, or structured outputs when the forced call only existed to get JSON back.",
+      "why": "Forcing a tool call was a common trick for getting structured data. Code that relies on it needs changing before a model upgrade.",
+      "source": { "label": "Claude API reference (cached 2026-11-03)" }
+    },
+    {
+      "id": "claude-refusal-stop-reason",
+      "added": "2026-12-13",
+      "kind": "api",
+      "title": "A refusal is a stop reason your code should handle",
+      "summary": "On current Claude models a declined request comes back as a normal response whose stop_reason is refusal, with details about the category. The API also offers an opt-in fallbacks feature, in beta, that re-runs a declined request on another model inside the same call.",
+      "why": "Code that reads the reply without checking the stop reason will treat a refusal as an answer. Check it first, and decide what the user sees.",
+      "source": { "label": "Claude docs: refusals and fallback", "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback" }
+    },
+    {
+      "id": "claude-auto-caching",
+      "added": "2026-12-13",
+      "kind": "api",
+      "title": "Prompt caching can be switched on with one field",
+      "summary": "Besides marking individual content blocks, the Claude API accepts a single cache_control at the top level of a request, and places the cache point on the last cacheable block for you. The minimum size of a cacheable prefix differs from model to model, and a prefix below it is silently not cached.",
+      "why": "Caching is usually the largest cost saving for any request with a long, repeated opening. Check the cache figures in the usage block to confirm it is working.",
+      "source": { "label": "Claude docs: prompt caching", "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching" }
+    },
+    {
+      "id": "claude-mcp-connector",
+      "added": "2026-12-13",
+      "kind": "api",
+      "title": "The Messages API can connect to remote MCP servers itself",
+      "summary": "With the MCP connector, in beta, a request names a remote MCP server in mcp_servers and adds a matching mcp_toolset entry to tools. Anthropic's side makes the connection and runs the tool calls, so no host application of your own is needed.",
+      "why": "It is the shortest route from an API call to a remote server's tools. Both parts are required, and the connected server's descriptions and results are read by the model, so trust still matters.",
+      "source": { "label": "Claude API reference (cached 2026-11-03)" }
+    },
+    {
+      "id": "claude-managed-agents",
+      "added": "2026-12-13",
+      "kind": "tool",
+      "title": "Managed Agents: Anthropic runs the agent loop for you",
+      "summary": "Managed Agents, in beta, is a hosted way to run agents on the Claude API: you define an agent once, start sessions against it, and Anthropic runs the loop and a sandbox where its tools execute. The alternative is writing or hosting the loop yourself with the Messages API.",
+      "why": "It removes the infrastructure for long-running agents. The loop itself, and the questions about tools, limits and approvals, are the same either way.",
+      "source": { "label": "Claude API reference (cached 2026-11-03)" }
+    },
+    {
+      "id": "claude-code-mcp-json",
+      "added": "2026-12-13",
+      "kind": "tool",
+      "title": "Claude Code: shared .mcp.json files need approval, and a url needs a type",
+      "summary": "Claude Code can share MCP servers with a team through a .mcp.json file at the project root, and asks each person to approve those servers before using them. In that file an entry with a url but no type is treated as a local server and skipped; remote entries need a type such as http.",
+      "why": "A repository you cloned should not be able to start programs on your machine without your say. And a missing type is a common reason a remote server silently fails to load.",
+      "source": { "label": "Claude Code docs: MCP", "url": "https://code.claude.com/docs/en/mcp" }
+    },
+    {
+      "id": "claude-batch-and-counting",
+      "added": "2026-12-13",
+      "kind": "practice",
+      "title": "Two cost basics: batch what can wait, count tokens with the API",
+      "summary": "The Claude API's Message Batches interface runs requests asynchronously at half the usual price. For counting, the API has its own token counting endpoint, and the reference warns against estimating with a tokenizer built for a different model.",
+      "why": "Batching is a discount with no quality cost for work nobody is waiting on, and accurate counts are the basis of any cost estimate.",
+      "source": { "label": "Claude docs: batch processing", "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing" }
+    }
+  ]
+}

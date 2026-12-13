@@ -1,0 +1,10 @@
+{
+  "name": "Fluent",
+  "short_name": "Fluent",
+  "description": "Learn to understand and use AI, from zero to advanced: short lessons, quizzes, flashcards and hands-on practice.",
+  "start_url": "./", "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#400048",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

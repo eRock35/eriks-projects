@@ -1,0 +1,11 @@
+# uv is the project tool the official quickstart uses.
+curl -LsSf https://astral.sh/uv/install.sh | sh
+
+uv init notes
+cd notes
+uv venv
+source .venv/bin/activate
+
+uv add "mcp[cli]"
+
+touch notes.py

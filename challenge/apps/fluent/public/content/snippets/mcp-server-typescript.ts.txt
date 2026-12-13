@@ -1,0 +1,86 @@
+import { McpServer } from "@modelcontextprotocol/server";
+import { serveStdio } from "@modelcontextprotocol/server/stdio";
+import { z } from "zod";
+
+const NOTES = new Map<string, string>();
+
+// serveStdio calls this whenever it needs a server, so every call must
+// return a fresh instance. The notes live outside it, so they are shared.
+function createServer() {
+  const server = new McpServer({
+    name: "notes",
+    version: "1.0.0",
+  });
+
+  server.registerTool(
+    "add_note",
+    {
+      description:
+        "Save a note under a title. Replaces any note with the same title.",
+      inputSchema: z.object({
+        title: z.string().min(1).describe('Short title, for example "Shopping"'),
+        text: z.string().describe("The body of the note"),
+      }),
+    },
+    async ({ title, text }) => {
+      NOTES.set(title.trim(), text);
+      return {
+        content: [{ type: "text", text: `Saved the note '${title.trim()}'.` }],
+      };
+    },
+  );
+
+  server.registerTool(
+    "find_notes",
+    {
+      description:
+        "Find notes whose title or text contains the query. Returns titles.",
+      inputSchema: z.object({
+        query: z.string().describe('Words to look for, for example "milk"'),
+      }),
+    },
+    async ({ query }) => {
+      const q = query.toLowerCase();
+      const hits = [...NOTES.entries()]
+        .filter(([title, body]) => (title + " " + body).toLowerCase().includes(q))
+        .map(([title]) => title);
+      return {
+        content: [
+          { type: "text", text: hits.length ? hits.join("\n") : "No notes matched." },
+        ],
+      };
+    },
+  );
+
+  server.registerTool(
+    "read_note",
+    {
+      description: "Return the full text of one note, by its exact title.",
+      inputSchema: z.object({
+        title: z.string().describe("The note's title, as returned by find_notes"),
+      }),
+    },
+    async ({ title }) => {
+      const body = NOTES.get(title);
+      if (body === undefined) {
+        // The tool ran and failed: say so in a way the model can act on.
+        return {
+          content: [
+            { type: "text", text: `No note titled '${title}'. Use find_notes first.` },
+          ],
+          isError: true,
+        };
+      }
+      return { content: [{ type: "text", text: body }] };
+    },
+  );
+
+  return server;
+}
+
+serveStdio(createServer, {
+  onerror: (error) => console.error("Notes MCP server error:", error),
+});
+// Over stdio, standard output carries the protocol. console.error writes to
+// standard error, which is safe; console.log would break the connection.
+console.error("Notes MCP server running on stdio");

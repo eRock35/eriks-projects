@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "tracker": {
+      "type": "http",
+      "url": "https://mcp.example.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${TRACKER_TOKEN}"
+      }
+    },
+    "notes": {
+      "command": "node",
+      "args": ["/ABSOLUTE/PATH/TO/notes/build/index.js"]
+    }
+  }
+}

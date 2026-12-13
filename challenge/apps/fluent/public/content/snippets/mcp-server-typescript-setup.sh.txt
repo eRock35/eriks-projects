@@ -1,0 +1,10 @@
+# Node.js 20 or higher.
+mkdir notes
+cd notes
+npm init -y
+
+npm install @modelcontextprotocol/server zod
+npm install -D @types/node typescript
+
+mkdir src
+touch src/index.ts

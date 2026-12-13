@@ -1,0 +1,20 @@
+# A remote server (Streamable HTTP):
+claude mcp add --transport http tracker https://mcp.example.com/mcp
+
+# A remote server that needs a token in a header:
+claude mcp add --transport http secure-api https://api.example.com/mcp \
+  --header "Authorization: Bearer your-token"
+
+# A local server (stdio). Everything after -- is the command that starts it:
+claude mcp add --transport stdio notes -- node /ABSOLUTE/PATH/TO/notes/build/index.js
+
+# The same, passing an environment variable to the server:
+claude mcp add --env NOTES_DIR=/ABSOLUTE/PATH/TO/data --transport stdio notes \
+  -- node /ABSOLUTE/PATH/TO/notes/build/index.js
+
+# Share a server with your team: writes .mcp.json at the project root.
+claude mcp add --transport http tracker --scope project https://mcp.example.com/mcp
+
+# Check what is connected:
+claude mcp list
+claude mcp get tracker

@@ -1,0 +1,43 @@
+# pip install anthropic
+import json
+
+import anthropic
+
+client = anthropic.Anthropic()
+
+response = client.messages.create(
+    model="claude-opus-5-5",
+    max_tokens=16000,
+    messages=[{
+        "role": "user",
+        "content": "Extract the details: John Smith (john@example.com) "
+                   "wants the Enterprise plan and asked for a demo.",
+    }],
+    # The reply is guaranteed to be JSON that matches this schema.
+    output_config={
+        "format": {
+            "type": "json_schema",
+            "schema": {
+                "type": "object",
+                "properties": {
+                    "name": {"type": "string"},
+                    "email": {"type": "string"},
+                    "plan": {"type": "string"},
+                    "demo_requested": {"type": "boolean"},
+                },
+                "required": ["name", "email", "plan", "demo_requested"],
+                "additionalProperties": False,
+            },
+        }
+    },
+)
+
+# A cut-off or declined reply will not be complete JSON: check first.
+if response.stop_reason in ("max_tokens", "refusal"):
+    raise RuntimeError(f"No usable output: {response.stop_reason}")
+
+text = next(b.text for b in response.content if b.type == "text")
+data = json.loads(text)
+
+# The schema guarantees the shape. Checking the meaning is still your job.
+print(data["name"], data["email"], data["plan"], data["demo_requested"])

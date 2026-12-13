@@ -1,0 +1,16 @@
+# Capture the reply, then read fields with jq (not grep or sed:
+# JSON strings can contain any character).
+response=$(curl -s https://api.anthropic.com/v1/messages \
+  -H "Content-Type: application/json" \
+  -H "x-api-key: $ANTHROPIC_API_KEY" \
+  -H "anthropic-version: 2026-10-21" \
+  -d '{"model":"claude-opus-5-5","max_tokens":16000,"messages":[{"role":"user","content":"Hello"}]}')
+
+# Why the model stopped. Check this before using the text.
+echo "$response" | jq -r '.stop_reason'
+
+# All text blocks (content is a list; keep the ones of type "text").
+echo "$response" | jq -r '.content[] | select(.type == "text") | .text'
+
+# Tokens used.
+echo "$response" | jq -r '.usage.input_tokens, .usage.output_tokens'

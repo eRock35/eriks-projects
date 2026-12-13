@@ -1,0 +1,9 @@
+# The simplest form: one top-level cache_control. The API places the cache
+# point on the last cacheable block for you.
+response = client.messages.create(
+    model="claude-opus-5-5",
+    max_tokens=16000,
+    cache_control={"type": "ephemeral"},
+    system="You are an expert on this large document...",
+    messages=[{"role": "user", "content": "Summarize the key points"}],
+)

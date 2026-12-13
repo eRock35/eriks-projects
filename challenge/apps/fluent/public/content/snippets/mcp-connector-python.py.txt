@@ -1,0 +1,23 @@
+# pip install anthropic
+# The MCP connector is in beta: note client.beta and the betas value.
+import anthropic
+
+client = anthropic.Anthropic()
+
+response = client.beta.messages.create(
+    model="claude-opus-5-5",
+    max_tokens=16000,
+    betas=["mcp-client-2025-11-20"],
+    # 1. Where the remote server is. Add "authorization_token" if it needs one.
+    mcp_servers=[
+        {"type": "url", "url": "https://mcp.example.com/mcp", "name": "tracker"}
+    ],
+    # 2. A toolset that refers to that server BY THE SAME NAME. Both halves
+    #    are required: a server with no toolset is rejected.
+    tools=[{"type": "mcp_toolset", "mcp_server_name": "tracker"}],
+    messages=[{"role": "user", "content": "Which issues are blocking the release?"}],
+)
+
+for block in response.content:
+    if block.type == "text":
+        print(block.text)

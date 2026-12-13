@@ -1,0 +1,15 @@
+# 1. Put your key in the environment (never in a file you commit).
+export ANTHROPIC_API_KEY="your-api-key"
+
+# 2. Send one message.
+curl https://api.anthropic.com/v1/messages \
+  -H "Content-Type: application/json" \
+  -H "x-api-key: $ANTHROPIC_API_KEY" \
+  -H "anthropic-version: 2026-10-21" \
+  -d '{
+    "model": "claude-opus-5-5",
+    "max_tokens": 16000,
+    "messages": [
+      {"role": "user", "content": "Explain what a token is in two sentences."}
+    ]
+  }'

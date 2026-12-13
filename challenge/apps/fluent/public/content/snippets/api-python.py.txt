@@ -1,0 +1,28 @@
+# pip install anthropic
+import anthropic
+
+# Reads ANTHROPIC_API_KEY from the environment. Do not hard-code a key.
+client = anthropic.Anthropic()
+
+response = client.messages.create(
+    model="claude-opus-5-5",
+    max_tokens=16000,
+    system="You are a patient teacher. Answer in plain language.",
+    messages=[
+        {"role": "user", "content": "Explain what a token is in two sentences."}
+    ],
+)
+
+# Check why the model stopped before using the reply.
+if response.stop_reason == "refusal":
+    print("The model declined this request.")
+elif response.stop_reason == "max_tokens":
+    print("The reply was cut off at the output limit.")
+
+# response.content is a list of blocks. Check .type before reading .text.
+for block in response.content:
+    if block.type == "text":
+        print(block.text)
+
+print(response.usage.input_tokens, "tokens in,",
+      response.usage.output_tokens, "tokens out")

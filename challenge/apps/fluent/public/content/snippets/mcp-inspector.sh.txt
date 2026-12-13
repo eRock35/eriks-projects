@@ -1,0 +1,7 @@
+# List the server's tools with the official Inspector, no model involved.
+npm run build
+npx @modelcontextprotocol/inspector --cli node build/index.js --protocol-era modern --method tools/list
+
+# The Inspector's default era only exercises the older handshake, so run it
+# once more that way. Both runs should list the same tools.
+npx @modelcontextprotocol/inspector --cli node build/index.js --protocol-era legacy --method tools/list
