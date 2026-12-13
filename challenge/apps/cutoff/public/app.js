@@ -468,7 +468,7 @@
       '<button class="btn ghost" type="button" data-act="preview">See it as a customer</button></div>' +
       '<p class="quietline small muted">' + (g.live ? 'Anyone with the link can read it; nobody but you can change it. <button class="link-btn" type="button" data-act="publish" data-on="0">Take it down</button>' : 'Until you publish, the link opens nothing.') + ' Nothing is sent to anyone - you post the link yourself.</p></section>';
     html += '<section class="section noprint"><h2>Words to paste</h2><h3 class="mt16">For the top of your site</h3><p class="copybox" id="bannerBox">' + esc(C.bannerText(g, s)) + '</p><div class="btn-row mt8"><button class="btn small ghost" type="button" data-act="copybanner">Copy</button></div>' +
-      '<h3 class="mt24">For a post or an email</h3><p class="copybox">' + esc(C.captionText(g, s, g.live ? shopLink() : '')) + '</p><div class="btn-row mt8"><button class="btn small ghost" type="button" data-act="copycaption">Copy</button></div>' +
+      '<h3 class="mt24">For a post or an email</h3><p class="copybox">' + esc(C.captionText(g, s, g.live && !state.demo ? shopLink() : '')) + '</p><div class="btn-row mt8"><button class="btn small ghost" type="button" data-act="copycaption">Copy</button></div>' +
       '<p class="small muted mt8">Copy them again after a cut-off passes: the words move on to the next one.</p></section>';
     html += '<section class="section"><div class="section-title noprint"><h2>A sign for the counter</h2><button class="btn small ghost" type="button" data-act="print">Print</button></div>' + signHtml(s) + '</section>';
     return html;

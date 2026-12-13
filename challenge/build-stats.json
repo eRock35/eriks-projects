@@ -881,16 +881,26 @@
       "wallMs": 4186702,
       "exact": true,
       "note": "One builder agent (a session on Erik's VM, not the daily run); exact up to the last checks before the final commit."
+    },
+    "cutoff": {
+      "in": 11431064,
+      "cached": 11048635,
+      "out": 143573,
+      "agents": 1,
+      "agentMs": 1393468,
+      "wallMs": 1393468,
+      "exact": true,
+      "note": "One builder session (the daily run on Erik's VM)."
     }
   },
   "totals": {
-    "in": 3491611224,
-    "cached": 3347697653,
-    "out": 21442974,
-    "agents": 217,
-    "agentMs": 247385145,
-    "wallMs": 244528849,
-    "apps": 88,
+    "in": 3503042288,
+    "cached": 3358746288,
+    "out": 21586547,
+    "agents": 218,
+    "agentMs": 248778613,
+    "wallMs": 245922317,
+    "apps": 89,
     "estimated": 35,
     "cachedShare": 0.9755
   }
