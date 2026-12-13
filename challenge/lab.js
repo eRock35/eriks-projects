@@ -1424,6 +1424,27 @@ const APPS = [
     audience: 'Small shops, caf\u00e9s, salons and market stalls that sell gift cards on paper',
     status: 'testing',
   },
+  {
+    slug: 'dozen',
+    name: 'Dozen',
+    // The cookie (U+1F36A), on no other card.
+    emoji: '\u{1F36A}',
+    // The colour space is nearly full: a search of the whole cube for
+    // colours that hold white text and stand 14+ in CIE Lab from every
+    // earlier card (20+ from the cards whose own tests demand 20) found
+    // about 150, and no browns or golds among them. A jam red, #e0002c:
+    // 14.7 from Rave, the nearest. A cocoa, #4c1820: 15.1 from Tipout,
+    // the nearest. White text holds 4.99:1 and 15.05:1. The app's one
+    // accent is the cocoa.
+    color: '#e0002c',
+    color2: '#4c1820',
+    dropped: '2026-12-07',
+    tagline: 'The cookie swap, sorted: who\u2019s baking what, how many to bake - and every recipe after.',
+    blurb: 'For whoever is hosting the cookie swap this December - and everyone who has turned up to one with the third tray of snickerdoodles. Start a swap and send one link: each baker types a first name and claims a cookie, and if it is taken Dozen says who has it. Everyone sees the same number - \u201cBake 42 - 3\u00BD dozen: 6 for each of the other 6 bakers, and 6 for the tasting plate\u201d - and it moves as people join or drop out, until the host locks it so nobody has to bake again. Each baker marks what is in theirs (nuts, peanuts, gluten, dairy, egg, soy, sesame) and adds the recipe. On the day, tick each kind into your tin, hide what you cannot eat, print a card for every plate, and vote from your own phone for the tastiest, the best looking and the most creative - never your own, and nobody sees the count until the host reveals it. Afterwards every recipe is in one place, to copy or print. Free, no sign-in, no AI; first names, cookies and recipes only - never an email, a phone number or an address. What is in a cookie is the baker\u2019s own word, not a guarantee.',
+    features: ['One link: everyone claims a cookie - and no two bakers bring the same one', 'How many to bake, worked out as people join - then locked', 'What\u2019s in every cookie, a tin checklist and a card for each plate', 'A secret vote for the best - and every recipe afterwards'],
+    audience: 'Anyone hosting or baking for a cookie swap - friends, family, the office, the street',
+    status: 'testing',
+  },
 ];
 
 function slugs() { return APPS.map((a) => a.slug); }
