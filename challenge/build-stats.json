@@ -891,16 +891,26 @@
       "wallMs": 1393468,
       "exact": true,
       "note": "One builder session (the daily run on Erik's VM)."
+    },
+    "included": {
+      "in": 9465546,
+      "cached": 9118071,
+      "out": 93275,
+      "agents": 1,
+      "agentMs": 2480640,
+      "wallMs": 2480640,
+      "exact": true,
+      "note": "One builder session, in the cloud."
     }
   },
   "totals": {
-    "in": 3503042288,
-    "cached": 3358746288,
-    "out": 21586547,
-    "agents": 218,
-    "agentMs": 248778613,
-    "wallMs": 245922317,
-    "apps": 89,
+    "in": 3512507834,
+    "cached": 3367864359,
+    "out": 21679822,
+    "agents": 219,
+    "agentMs": 251259253,
+    "wallMs": 248402957,
+    "apps": 90,
     "estimated": 35,
     "cachedShare": 0.9755
   }

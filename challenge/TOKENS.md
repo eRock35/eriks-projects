@@ -260,6 +260,7 @@ build session had no deploy key to read the usage records on 2026-11-20).
 | Carol | one builder agent (the daily run itself, in one session) | 10.9M | 10.6M | 158K | 1 | 28 min | exact up to the first commit (the agent recorded its own run, so the full checks and the shipping are not in it) |
 | Fluent | one builder agent (a session on Erik's VM, on Erik's ask; not the daily run) | 46.6M | 46.0M | 308K | 1 | 70 min | exact up to the last checks before the final commit (the agent recorded its own run, so that commit and the report are not in it); about 36,000 words of lessons and articles were written in it |
 | Cutoff | one builder agent (the daily run itself, in one session) | 11.4M | 11.0M | 144K | 1 | 23 min | exact up to the link preview (the agent recorded its own run, so the full checks and the shipping are not in it) |
+| Included | one builder agent (a cloud session, on Erik's ask; not the daily run) | 9.5M | 9.1M | 93K | 1 | 41 min | exact up to the build stats (the session recorded its own run, so the link preview, the full checks and the shipping are not in it); the time includes the session's access check and its wait for Erik's go-ahead |
 
 Rush's builder stopped twice at the account's usage limit (about 7 hours in
 all) and was resumed; the agent time leaves those hours out, so its row is

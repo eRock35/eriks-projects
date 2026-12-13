@@ -96,8 +96,8 @@ reading the source).
   twos, the rest singly). **Spares** are one more pack of AA and of AAA,
   only while some of that size are still to buy.
 - **The usual presents** (`PRESETS`) are guesses - kinds of thing, no
-  brand names (tested) - and the page says so twice: "The counts for the
-  usual presents are guesses. The box is right." If someone says a count
+  brand names (tested) - and the page says so: "Battery counts for the usual
+  presents are guesses. The box is right." If someone says a count
   is wrong, it is one number in that list.
 
 ## The data

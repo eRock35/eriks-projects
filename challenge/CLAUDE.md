@@ -74,8 +74,8 @@ from `main`.
 2. Add its entry to `lab.js` (name, emoji, two colours, drop date, tagline,
    blurb, four features, audience, `status: 'testing'`), appended at the end.
    An app built on Erik's ask, outside the alternation, also carries
-   `onAsk: true` (Inside Joke, Flight, As Filed, Fluent): it never counts as
-   its date's daily drop (`npm run drop:guard`, `scripts/drop.js`).
+   `onAsk: true` (Inside Joke, Flight, As Filed, Fluent, Included): it never
+   counts as its date's daily drop (`npm run drop:guard`, `scripts/drop.js`).
 3. Record what it cost to build (see "Build stats" below):
    `python3 scripts/token-ledger.py --stats <slug> <builder transcript.jsonl>`
    (from the repo root; the session's own transcript when it built the app
@@ -184,6 +184,22 @@ by its test; read `apps/fluent/CLAUDE.md` ("Accuracy") before touching its
 lessons or code snippets. Two proposals for Erik sit in its folder
 (notifications; feeding its "What's new" from his daily briefing): neither
 is built.
+
+### Included, on Erik's ask: the first cloud drop (2026-12-13)
+
+Erik asked for "a cloud drop right now": proof that a cloud session with
+only this repository can build, check and ship a drop with no VM. Cutoff,
+that day's daily drop, already existed, so it shipped as **Included** (drop
+#90) with `onAsk: true`, dated 2026-12-13, outside the alternation like the
+ones above. The app was picked the way the next daily drop would be (an
+everyday one, the opposite of Cutoff; no holiday; the ideas inbox not read,
+because the session had no Lab-data token): "batteries not included" -
+every battery to buy added up by size, and a checklist for the night
+before (charge, build, update, find the screwdriver). No model is called.
+A list lives on one phone until it is shared by a link; read
+`apps/included/CLAUDE.md` ("The data") before touching that. The next
+regular drop is still the opposite kind of the newest *daily* drop
+(Cutoff, business), so 2026-12-14 is an everyday day.
 
 ### Rebuilding the lost drops, one a day (Erik, 2026-11-21)
 

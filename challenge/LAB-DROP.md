@@ -41,7 +41,8 @@ Exit 3: today's daily drop exists - **build nothing**, write the report
 prints the holiday (if any), the newest daily drop and today's kind.
 
 The rule it applies: an entry with `onAsk: true` in `lab.js` was built on
-Erik's ask, outside the alternation (Inside Joke, Flight, As Filed, Fluent).
+Erik's ask, outside the alternation (Inside Joke, Flight, As Filed, Fluent,
+Included).
 It **never counts as its date's daily drop**, even when it carries today's
 date, and it is skipped when finding the newest daily drop. Every entry
 without `onAsk` is a daily drop. Nothing is read from comments.
