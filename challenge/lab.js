@@ -276,6 +276,9 @@ const APPS = [
     features: ['Questions from your own photos and group chat', 'Five a day, on your own time, with streaks', 'Live game night on everyone\u2019s phone', 'Members join with a code, no account'],
     audience: 'Families and friend groups, near or far',
     status: 'testing',
+    // Built on Erik's ask, outside the business/everyday alternation:
+    // never counts as its date's daily drop (scripts/drop.js guard).
+    onAsk: true,
   },
   {
     slug: 'flight',
@@ -291,6 +294,9 @@ const APPS = [
     features: ['Blind tastings with shuffled letters and awards', 'Guess who brought it, or a Same-Can Challenge when you\u2019re apart', 'Vote on the next one, crew leaderboard', 'Cellar & Swap: have/want matches, in-person swaps, gifts via licensed sellers'],
     audience: 'Beer crews, homebrew clubs and anyone who argues about IPAs',
     status: 'testing',
+    // Built on Erik's ask, outside the business/everyday alternation:
+    // never counts as its date's daily drop (scripts/drop.js guard).
+    onAsk: true,
   },
   {
     slug: 'shadow',
@@ -1137,6 +1143,9 @@ const APPS = [
     features: ['A dozen years of each company’s own reported figures, charted', 'Every number opens its filing: form, period, accession number', 'A map of stated relationships - tap a line for the exact quote', 'Patterns across the chain: inventory, R&D, capital spending, customers'],
     audience: 'Investors, analysts, students and anyone curious how big tech connects',
     status: 'testing',
+    // Built on Erik's ask, outside the business/everyday alternation:
+    // never counts as its date's daily drop (scripts/drop.js guard).
+    onAsk: true,
   },
   {
     slug: 'arrivals',
@@ -1563,6 +1572,9 @@ const APPS = [
     features: ['36 short lessons in three paths, each with a quick check and its explanation', 'Quizzes, spaced flashcards, a streak and a progress ring - Continue in one tap', 'Hands-on: prompt rewrites, MCP exercises and copy-ready code, dated and sourced', 'Ten longer articles, a 99-term glossary and a \u201cWhat\u2019s new\u201d feed'],
     audience: 'Professionals and builders who want to understand and use AI properly, from zero to advanced',
     status: 'testing',
+    // Built on Erik's ask, outside the business/everyday alternation:
+    // never counts as its date's daily drop (scripts/drop.js guard).
+    onAsk: true,
   },
 ];
 

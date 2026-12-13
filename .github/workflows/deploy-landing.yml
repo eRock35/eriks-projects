@@ -1,0 +1,168 @@
+name: Deploy the landing page
+
+# Ships strongtechnicalconsulting.com (Cloud Run service landing-page) from
+# main, keyless, the same shape as deploy-challenge.yml: the repo's root
+# suites the way ci.yml runs them (with Trip Planner and College Football
+# checked out beside it for test/owner.js), then exactly `gcpdeploy ship
+# landing` - Cloud Build on the root Dockerfile, image-only patch, so every
+# env var and secret on the service stays - then a live check of /, /privacy
+# and /terms, and a rollback to the recorded revision if it fails.
+#
+# Repo VARIABLES GCP_WIF_PROVIDER and GCP_DEPLOY_SA, as deploy-challenge.yml.
+#
+# The lab (challenge/) and the iPhone shells (mobile/) ship elsewhere and
+# are left out of the trigger. Everything else is in the landing image
+# (.dockerignore drops only .git, node_modules, .claude and mobile), so a
+# change anywhere else deploys - on purpose.
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'challenge/**'
+      - 'mobile/**'
+      - '.github/workflows/deploy-challenge.yml'
+      - '.github/workflows/drop-guard.yml'
+      - '.github/workflows/ios.yml'
+      - '.github/workflows/pulse.yml'
+      - '.github/workflows/testflight-public.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-landing
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  PROJECT: metal-celerity-236019
+  REGION: us-central1
+  SERVICE: landing-page
+  SITE: https://strongtechnicalconsulting.com
+
+jobs:
+  test:
+    name: Root suites
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install
+        run: npm ci || npm install
+      - name: Shared files have not drifted
+        run: node scripts/sync-shared.js --check
+      # test/owner.js boots Trip Planner and Football beside the apps here.
+      # Both repos are public. Same steps as ci.yml.
+      - name: Check out Trip Planner
+        uses: actions/checkout@v7
+        with:
+          repository: eRock35/trip-planner
+          path: siblings/trip-planner
+      - name: Check out College Football
+        uses: actions/checkout@v7
+        with:
+          repository: eRock35/college-football-app
+          path: siblings/college-football-app
+      - name: Install the sibling apps
+        run: |
+          (cd siblings/trip-planner && npm ci)
+          (cd siblings/college-football-app && npm ci)
+      - name: Suites
+        run: npm test
+        env:
+          SIBLING_REPOS: ${{ github.workspace }}/siblings
+
+  deploy:
+    name: Build and ship (image only)
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write
+    outputs:
+      previous: ${{ steps.before.outputs.previous }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - id: auth
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SA }}
+          token_format: access_token
+          access_token_lifetime: 3600s
+
+      - uses: google-github-actions/setup-gcloud@v3
+
+      - name: Record the revision serving now
+        id: before
+        run: |
+          prev=$(gcloud run services describe "$SERVICE" --region "$REGION" --project "$PROJECT" \
+                   --format='value(status.latestReadyRevisionName)')
+          [ -n "$prev" ] || { echo "could not read the current revision"; exit 1; }
+          echo "previous=$prev" >> "$GITHUB_OUTPUT"
+          echo "Previous revision (rollback target): \`$prev\`" >> "$GITHUB_STEP_SUMMARY"
+
+      # $REPO_ROOT/eriks-projects is this checkout. The tarball leaves out
+      # .git and node_modules; the Dockerfile's .dockerignore does the rest.
+      - name: gcpdeploy ship landing
+        env:
+          GCP_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
+          GCPDEPLOY_STATE: ${{ runner.temp }}/gcpdeploy
+        run: REPO_ROOT="$(dirname "$GITHUB_WORKSPACE")" ./.claude/skills/deploy/gcpdeploy ship landing
+
+      - name: Traffic to the new revision
+        run: |
+          gcloud run services update-traffic "$SERVICE" --to-latest --region "$REGION" --project "$PROJECT" --quiet
+          now=$(gcloud run services describe "$SERVICE" --region "$REGION" --project "$PROJECT" --format='value(status.latestReadyRevisionName)')
+          echo "Now serving: \`$now\` (commit ${GITHUB_SHA::7})" >> "$GITHUB_STEP_SUMMARY"
+
+  live:
+    name: Live check
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: /, /privacy and /terms answer 200
+        run: |
+          ok=0
+          for i in $(seq 1 18); do
+            a=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/")
+            b=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/privacy")
+            c=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/terms")
+            echo "try $i: / $a, /privacy $b, /terms $c"
+            if [ "$a" = 200 ] && [ "$b" = 200 ] && [ "$c" = 200 ]; then ok=1; break; fi
+            sleep 10
+          done
+          [ "$ok" = 1 ] || { echo "::error::the live check failed"; exit 1; }
+          echo "Live check passed." >> "$GITHUB_STEP_SUMMARY"
+
+  rollback:
+    name: Roll back
+    needs: [deploy, live]
+    if: always() && needs.deploy.outputs.previous != '' && (needs.deploy.result == 'failure' || needs.live.result == 'failure')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SA }}
+      - uses: google-github-actions/setup-gcloud@v3
+      - name: All traffic back to the recorded revision
+        env:
+          PREV: ${{ needs.deploy.outputs.previous }}
+        run: |
+          gcloud run services update-traffic "$SERVICE" --to-revisions="$PREV=100" --region "$REGION" --project "$PROJECT" --quiet
+          echo "::error::Rolled back: all traffic is on $PREV. The next successful deploy sends traffic to the newest revision again."
+          echo "Rolled back to \`$PREV\`" >> "$GITHUB_STEP_SUMMARY"
+          exit 1
