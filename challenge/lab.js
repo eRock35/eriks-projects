@@ -1602,6 +1602,39 @@ const APPS = [
     audience: 'Small shops, makers and market stalls that post, deliver or hand over orders in December',
     status: 'testing',
   },
+  {
+    // Built on Erik's ask (2026-12-13, "do a cloud drop right now"),
+    // OUTSIDE the daily alternation, like Inside Joke, Flight, As Filed
+    // and Fluent: the first drop built and shipped by a cloud session with
+    // no VM. Cutoff is that day's daily drop and sits before it. The app
+    // was picked as the next daily drop would be: an everyday one (Cutoff,
+    // the newest daily drop, is a business one), no holiday in the table,
+    // the ideas inbox not read (no token in the session); twelve days
+    // before Christmas is when the presents are bought and nobody has
+    // counted the batteries. The next regular drop is still the opposite
+    // kind of the newest DAILY drop, not of this one.
+    slug: 'included',
+    name: 'Included',
+    // The battery (U+1F50B), on no other card.
+    emoji: '\u{1F50B}',
+    // Stroll's rule again: 20+ in CIE Lab from every card whose own test
+    // demands 20 of every other card, and otherwise the colours FARTHEST
+    // from every card. A charge blue, #006ef4: 14.9 from Rep, the
+    // nearest. A battery brass, #787842: 14.4 from Rush, the nearest.
+    // White text holds 4.63:1 and 4.60:1. The app's one accent is the
+    // blue. (A 2-step grid had 48 free colours left.)
+    color: '#006ef4',
+    color2: '#787842',
+    dropped: '2026-12-13',
+    tagline: 'Batteries not included? Sorted before the big morning.',
+    blurb: 'For whoever is in charge of the presents - and has stood in a kitchen at 6 AM with a remote-control car, no AA batteries and a child. List what you’ve bought: tap a usual one (a remote-control car, a talking toy, a console, a bike) or type your own, and say what it takes. Included adds every battery up by size - “14 AA - 4 packs of 4” - leaves out the ones that come in the box, and adds a spare pack if you want one; tick each size off at the shop, or copy the list into a message. Then the night before, as a checklist: what to charge, what to build and about how long that will take, and what needs an update and an account before anyone can play - a new console can want an hour of downloading. It also says when to go and find the small screwdriver. A ring fills as each present is ready, with the days left beside it. Doing it with someone? One link puts the same list on both phones, and a tick on one shows on the other. It works for a birthday too: the day is yours to set. Free, no sign-in, no AI. The list stays on your phone unless you share it, and holds a present’s name and a first name - nothing else. The counts for the usual presents are guesses; the box is right.',
+    features: ['Every battery added up by size - “14 AA, 4 packs of 4” - minus what’s in the box', 'The night before: what to charge, build and update, and how long it takes', 'A ring that fills as each present is ready, and the days left', 'One link puts the list on two phones - no account for either'],
+    audience: 'Parents, grandparents and anyone giving presents that need batteries, charging or building',
+    status: 'testing',
+    // Built on Erik's ask, outside the business/everyday alternation:
+    // never counts as its date's daily drop (scripts/drop.js guard).
+    onAsk: true,
+  },
 ];
 
 function slugs() { return APPS.map((a) => a.slug); }
