@@ -69,7 +69,7 @@ What the existing `lab-deployer` holds today (read from IAM on 2026-12-13):
 |---|---|---|
 | `roles/cloudbuild.builds.editor` | project | yes: submit and read builds |
 | `roles/storage.objectCreator` + `objectViewer` | bucket `metal-celerity-236019-cb-source` | yes: upload the source tarball |
-| `roles/artifactregistry.reader` | repo `erik-projects` | no (Cloud Build's own account pushes the image); harmless |
+| `roles/artifactregistry.reader` | repo `erik-projects` | yes: Cloud Run checks the caller can read the image on every deploy and traffic change (found on the first run, 2026-12-13) |
 | `roles/run.developer` | services `challenge`, `landing-page`, `hoa-desk-demo` | yes |
 | `roles/run.developer` | `college-football-app`, `hopscotch`, `trip-planner`, `friction`, `dataviz` | not by these workflows |
 | `roles/iam.serviceAccountUser` | `challenge-run`, `landing-run`, `hoa-demo-run` | yes: a revision runs as these |
@@ -105,6 +105,9 @@ gcloud storage buckets add-iam-policy-binding gs://metal-celerity-236019-cb-sour
 gcloud storage buckets add-iam-policy-binding gs://metal-celerity-236019-cb-source \
   --member "serviceAccount:$DEPLOYER" --role roles/storage.objectViewer
 
+# 2c2. Read images in the registry (Cloud Run checks this on a deploy and on a rollback).
+gcloud artifacts repositories add-iam-policy-binding erik-projects --location us-central1 --project "$PROJECT_ID" \
+  --member "serviceAccount:$DEPLOYER" --role roles/artifactregistry.reader
 # 2d. Update these three services only, and act as their runtime accounts only.
 for s in challenge landing-page hoa-desk-demo; do
   gcloud run services add-iam-policy-binding "$s" --project "$PROJECT_ID" --region us-central1 \

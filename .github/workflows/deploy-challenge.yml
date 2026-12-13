@@ -118,7 +118,11 @@ jobs:
         env:
           GCP_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
           GCPDEPLOY_STATE: ${{ runner.temp }}/gcpdeploy
-        run: REPO_ROOT="$(dirname "$GITHUB_WORKSPACE")" ./.claude/skills/deploy/gcpdeploy ship challenge
+        # The Google sign-in step leaves its (keyless) credentials file in the checkout;
+        # hide it from git, or gcpdeploy sees a dirty tree and refuses to ship.
+        run: |
+          echo "gha-creds-*.json" >> .git/info/exclude
+          REPO_ROOT="$(dirname "$GITHUB_WORKSPACE")" ./.claude/skills/deploy/gcpdeploy ship challenge
 
       # A rollback pins traffic to one revision, and an image-only patch does
       # not unpin it. Send traffic to the newest ready revision (a no-op when
