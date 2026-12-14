@@ -1,4 +1,5 @@
 name: Deploy an app
+run-name: Deploy ${{ inputs.app }} at ${{ inputs.ref }}
 
 # Ships one of Erik's apps that live outside the lab, with no key and no
 # machine of Erik's, the same way deploy-challenge.yml ships the lab: GitHub
