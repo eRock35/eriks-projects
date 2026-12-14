@@ -254,8 +254,9 @@ being CIE76 (Euclidean in CIE Lab). Search the RGB cube against the cards of
 the day, write the nearest card and distance for each colour and both
 contrast ratios in the lab.js comment, and pin them in the app's own colour
 test (copy Carol's). A later card answers for its own distance. Room is
-getting short (about 32 free colours at Carol): if no colour clears 14,
-take the farthest and say so in the report for Erik.
+getting short (about 32 free colours at Carol, **three at Packed on
+2026-12-14**, which took two of them): if no colour clears 14, take the
+farthest and say so in the report for Erik.
 
 ### Holiday drops (Erik, 2026-09-24)
 
