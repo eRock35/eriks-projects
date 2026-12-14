@@ -1635,6 +1635,31 @@ const APPS = [
     // never counts as its date's daily drop (scripts/drop.js guard).
     onAsk: true,
   },
+  {
+    // The 2026-12-14 drop: an everyday one (Cutoff, the newest daily drop
+    // before it, was a business drop; Included was built on Erik's ask and
+    // does not count). No holiday in the table, and the ideas inbox was
+    // not read (the session had no token); the week before Christmas is
+    // when families pack the car for somebody else's house.
+    slug: 'packed',
+    name: 'Packed',
+    // The luggage (U+1F9F3), on no other card.
+    emoji: '\u{1F9F3}',
+    // Stroll's rule again: 20+ in CIE Lab from every card whose own test
+    // demands 20 of every other card, and otherwise the colours FARTHEST
+    // from every card. A luggage oxblood, #480026: 14.1 from Hike, the
+    // nearest. A dusk plum, #744678: 14.1 from Yoink, the nearest. White
+    // text holds 16.11:1 and 7.27:1. The app's one accent is the oxblood.
+    // (A 2-step grid had three free colours left; these are two of them.)
+    color: '#480026',
+    color2: '#744678',
+    dropped: '2026-12-14',
+    tagline: 'The packing list everyone can tick - and the last things to grab on the way out.',
+    blurb: 'For whoever packs for the whole family - and finds out two hours down the road that nobody brought the charger, the baby’s comforter or the presents. Say where you’re going, the day you leave, how many nights and whether it’s cold, mild or hot, then who’s coming: adults, children, a baby. Packed starts a list for each of them - five tops for four nights, a coat and gloves if it’s cold, more nappies than seems reasonable - and one for everyone: tickets, medicines, snacks, the presents. Change anything; the lists it starts with are guesses. Send one link and everybody ticks their own bag on their own phone, no account, and you can see who hasn’t started. Some things can’t go in until the morning - the toothbrush, the phone charger, the toy they sleep with - so those wait on their own short list, next to the jobs on the way out: heating down, bins out, door locked. A ring fills as the bags do, with the days left beside it. Coming home? One tap unticks it all and you pack the same list again. Free, no sign-in, no AI. The list stays on your phone unless you share it, and holds first names and what goes in each bag - nothing else.',
+    features: ['A list for each adult, child and baby - sized for your nights and the weather', 'One link: everyone ticks their own bag, and you see who hasn’t started', 'The morning list: what couldn’t go in last night, then the jobs on the way out', 'Pack for the way home: one tap and the same list starts again'],
+    audience: 'Families and anyone packing for more than one person - a holiday visit, a weekend away, a first trip with a baby',
+    status: 'testing',
+  },
 ];
 
 function slugs() { return APPS.map((a) => a.slug); }

@@ -1,0 +1,10 @@
+{
+  "name": "Packed",
+  "short_name": "Packed",
+  "description": "The packing list everyone can tick.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
