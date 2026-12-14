@@ -1,0 +1,252 @@
+name: Deploy an app
+
+# Ships one of Erik's apps that live outside the lab, with no key and no
+# machine of Erik's, the same way deploy-challenge.yml ships the lab: GitHub
+# signs in to Google Cloud through Workload Identity Federation as the deploy
+# account, then `gcpdeploy ship <app>` builds the app's own Dockerfile in
+# Cloud Build and patches the live service IMAGE ONLY, so every env var,
+# secret, scaling setting and the runtime account stay exactly as they are.
+#
+# It runs only by hand (workflow_dispatch), which is how the Google Cloud
+# connector's `deploy` tool starts it. It always runs from this repo's main
+# branch, because the federation admits main only; `ref` picks the branch or
+# tag of the APP's repo.
+#
+#   test      clones the app at `ref`, runs its own tests
+#   deploy    records the revision serving now, ships the exact commit tested
+#   live      the service answers its health page (or home page) under 500
+#   rollback  only if deploy or live failed: all traffic back to the
+#             recorded revision, and the run fails
+#
+# Repo VARIABLES (shared with deploy-challenge.yml): GCP_WIF_PROVIDER,
+# GCP_DEPLOY_SA. Repo SECRET for the two private apps (atlas, ring):
+#   APP_REPOS_READ_TOKEN  a fine-grained token with Contents: read on
+#                         eRock35/atlas-sms and eRock35/Ring-proff only.
+# The deploy account needs run.developer on the service and
+# iam.serviceAccountUser on its runtime account; until it has them the
+# deploy job stops at the patch and nothing changes.
+
+on:
+  workflow_dispatch:
+    inputs:
+      app:
+        description: Which app
+        required: true
+        type: choice
+        options: [trip, football, beer, spellbook, friction, dataviz, atlas, ring]
+      ref:
+        description: Branch or tag of the app's repo (default main)
+        required: false
+        default: main
+
+concurrency:
+  group: deploy-app-${{ inputs.app }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  PROJECT: metal-celerity-236019
+  APP: ${{ inputs.app }}
+  APP_REF: ${{ inputs.ref || 'main' }}
+
+jobs:
+  test:
+    name: Test ${{ inputs.app }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      sha: ${{ steps.src.outputs.sha }}
+      repo: ${{ steps.src.outputs.repo }}
+      dir: ${{ steps.src.outputs.dir }}
+      region: ${{ steps.src.outputs.region }}
+      service: ${{ steps.src.outputs.service }}
+      health: ${{ steps.src.outputs.health }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Get the app's source
+        id: src
+        env:
+          READ_TOKEN: ${{ secrets.APP_REPOS_READ_TOKEN }}
+        run: |
+          set -euo pipefail
+          eval "$(python3 - <<'PY'
+          import json, os, shlex
+          d = json.load(open('.claude/skills/deploy/apps.json'))
+          a = d['apps'][os.environ['APP']]
+          health = {'beer': '/api/health', 'atlas': '/health', 'ring': '/health'}.get(os.environ['APP'], '/')
+          for k, v in {'REPO': a['repo'], 'SERVICE': a['service'],
+                       'REGION': a.get('region') or d['region'], 'HEALTH': health}.items():
+              print(f'{k}={shlex.quote(v)}')
+          PY
+          )"
+          root="$(dirname "$GITHUB_WORKSPACE")"
+          case "$REPO" in
+            eriks-projects/*)
+              # The app lives in this repo: test what this run checked out.
+              dir="$GITHUB_WORKSPACE/${REPO#eriks-projects/}"
+              sha="$(git rev-parse HEAD)" ;;
+            *)
+              case "$APP" in
+                atlas|ring)
+                  [ -n "$READ_TOKEN" ] || { echo "::error::APP_REPOS_READ_TOKEN is not set, so the private repo $REPO cannot be read"; exit 1; }
+                  url="https://x-access-token:${READ_TOKEN}@github.com/eRock35/$REPO.git" ;;
+                *) url="https://github.com/eRock35/$REPO.git" ;;
+              esac
+              dir="$root/$REPO"
+              git clone --quiet --depth 1 --branch "$APP_REF" "$url" "$dir"
+              git -C "$dir" remote set-url origin "https://github.com/eRock35/$REPO.git"
+              sha="$(git -C "$dir" rev-parse HEAD)" ;;
+          esac
+          {
+            echo "sha=$sha"; echo "repo=$REPO"; echo "dir=$dir"
+            echo "region=$REGION"; echo "service=$SERVICE"; echo "health=$HEALTH"
+          } >> "$GITHUB_OUTPUT"
+          echo "Testing \`$REPO\` at \`${sha::7}\` ($APP_REF)" >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - name: Install and test
+        working-directory: ${{ steps.src.outputs.dir }}
+        env:
+          JWT_SECRET: ci-only-secret-not-used-anywhere-real
+        run: |
+          set -euo pipefail
+          if [ -f package-lock.json ]; then npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+          else npm install --no-audit --no-fund; fi
+          if node -e "process.exit(require('./package.json').scripts?.test ? 0 : 1)"; then
+            npm test
+          else
+            echo "No test script; checking every server file parses."
+            for f in $(git ls-files '*.js' | grep -v '^public/' | grep -v '/public/'); do node --check "$f"; done
+          fi
+          if node -e "process.exit(require('./package.json').scripts?.build ? 0 : 1)"; then npm run build; fi
+
+  deploy:
+    name: Build and ship (image only)
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      id-token: write
+    outputs:
+      previous: ${{ steps.before.outputs.previous }}
+      url: ${{ steps.ship.outputs.url }}
+    env:
+      REPO: ${{ needs.test.outputs.repo }}
+      SHA: ${{ needs.test.outputs.sha }}
+      REGION: ${{ needs.test.outputs.region }}
+      SERVICE: ${{ needs.test.outputs.service }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: The exact commit that was tested
+        env:
+          READ_TOKEN: ${{ secrets.APP_REPOS_READ_TOKEN }}
+        run: |
+          set -euo pipefail
+          case "$REPO" in
+            eriks-projects/*)
+              [ "$(git rev-parse HEAD)" = "$SHA" ] || { echo "::error::main moved since the tests ran; run again"; exit 1; } ;;
+            *)
+              case "$APP" in
+                atlas|ring) url="https://x-access-token:${READ_TOKEN}@github.com/eRock35/$REPO.git" ;;
+                *) url="https://github.com/eRock35/$REPO.git" ;;
+              esac
+              dir="$(dirname "$GITHUB_WORKSPACE")/$REPO"
+              git init --quiet "$dir"
+              git -C "$dir" fetch --quiet --depth 1 "$url" "$SHA"
+              git -C "$dir" checkout --quiet FETCH_HEAD ;;
+          esac
+
+      - id: auth
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SA }}
+          token_format: access_token
+          access_token_lifetime: 3600s
+
+      - uses: google-github-actions/setup-gcloud@v3
+
+      - name: Record the revision serving now
+        id: before
+        run: |
+          prev=$(gcloud run services describe "$SERVICE" --region "$REGION" --project "$PROJECT" \
+                   --format='value(status.latestReadyRevisionName)')
+          [ -n "$prev" ] || { echo "could not read the current revision"; exit 1; }
+          echo "previous=$prev" >> "$GITHUB_OUTPUT"
+          echo "Previous revision (rollback target): \`$prev\`" >> "$GITHUB_STEP_SUMMARY"
+
+      # REPO_ROOT is the checkout's parent, where the app was put above.
+      - name: gcpdeploy ship
+        id: ship
+        env:
+          GCP_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
+          GCPDEPLOY_STATE: ${{ runner.temp }}/gcpdeploy
+        # The Google sign-in step leaves its (keyless) credentials file in the checkout;
+        # hide it from git, or gcpdeploy sees a dirty tree and refuses to ship.
+        run: |
+          echo "gha-creds-*.json" >> .git/info/exclude
+          REPO_ROOT="$(dirname "$GITHUB_WORKSPACE")" ./.claude/skills/deploy/gcpdeploy ship "$APP"
+          url=$(gcloud run services describe "$SERVICE" --region "$REGION" --project "$PROJECT" --format='value(status.url)')
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+
+      # A rollback pins traffic to one revision, and an image-only patch does
+      # not unpin it. Send traffic to the newest ready revision.
+      - name: Traffic to the new revision
+        run: |
+          gcloud run services update-traffic "$SERVICE" --to-latest --region "$REGION" --project "$PROJECT" --quiet
+          now=$(gcloud run services describe "$SERVICE" --region "$REGION" --project "$PROJECT" --format='value(status.latestReadyRevisionName)')
+          echo "Now serving: \`$now\` ($REPO ${SHA::7})" >> "$GITHUB_STEP_SUMMARY"
+
+  live:
+    name: Live check
+    needs: [test, deploy]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: The service answers
+        env:
+          URL: ${{ needs.deploy.outputs.url }}${{ needs.test.outputs.health }}
+        run: |
+          ok=0
+          for i in $(seq 1 18); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$URL")
+            echo "try $i: $URL $code"
+            if [ "$code" != 000 ] && [ "$code" -lt 500 ]; then ok=1; break; fi
+            sleep 10
+          done
+          [ "$ok" = 1 ] || { echo "::error::the live check failed"; exit 1; }
+          echo "Live check passed: $URL" >> "$GITHUB_STEP_SUMMARY"
+
+  rollback:
+    name: Roll back
+    needs: [test, deploy, live]
+    if: always() && needs.deploy.outputs.previous != '' && (needs.deploy.result == 'failure' || needs.live.result == 'failure')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SA }}
+      - uses: google-github-actions/setup-gcloud@v3
+      - name: All traffic back to the recorded revision
+        env:
+          PREV: ${{ needs.deploy.outputs.previous }}
+          SERVICE: ${{ needs.test.outputs.service }}
+          REGION: ${{ needs.test.outputs.region }}
+        run: |
+          gcloud run services update-traffic "$SERVICE" --to-revisions="$PREV=100" --region "$REGION" --project "$PROJECT" --quiet
+          echo "::error::Rolled back: all traffic is on $PREV. The next successful deploy sends traffic to the newest revision again."
+          echo "Rolled back to \`$PREV\`" >> "$GITHUB_STEP_SUMMARY"
+          exit 1
