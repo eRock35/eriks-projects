@@ -115,6 +115,7 @@ const TARGETS = [
   ['eriks-projects/challenge/apps/cutoff/lib',['identity.js', 'identity-store.js', 'byok.js', 'stripe.js', 'webauthn.js']],
   ['eriks-projects/challenge/apps/included/lib',['identity.js', 'identity-store.js', 'byok.js', 'stripe.js', 'webauthn.js']],
   ['eriks-projects/challenge/apps/packed/lib',['identity.js', 'identity-store.js', 'byok.js', 'stripe.js', 'webauthn.js']],
+  ['eriks-projects/challenge/apps/odo/lib',['identity.js', 'identity-store.js', 'byok.js', 'stripe.js', 'webauthn.js']],
   // Next Move (2026-10-02): a service of its own with Cloud Run jobs on the
   // same image, like Friction but on the shared account alone.
   ['eriks-projects/apps/nextmove/lib', ['identity.js', 'identity-store.js', 'byok.js', 'stripe.js', 'webauthn.js']],
@@ -235,6 +236,7 @@ const TARGETS = [
   ['eriks-projects/challenge/apps/cutoff/public',['passkey-client.js', 'verify-banner.js']],
   ['eriks-projects/challenge/apps/included/public',['verify-banner.js']],
   ['eriks-projects/challenge/apps/packed/public',['verify-banner.js']],
+  ['eriks-projects/challenge/apps/odo/public',['verify-banner.js']],
   ['eriks-projects/apps/nextmove/public', ['desktop.css', 'passkey-client.js', 'verify-banner.js']],
   ['trip-planner/public',                 ['tour.js', 'desktop.css', 'beacon.js', 'photo-tools.js', 'verify-banner.js', 'get-app.js']],
   ['college-football-app/public',         ['tour.js', 'desktop.css', 'beacon.js', 'verify-banner.js', 'get-app.js']],

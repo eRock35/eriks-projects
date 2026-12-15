@@ -1,0 +1,10 @@
+{
+  "name": "Odo",
+  "short_name": "Odo",
+  "description": "The mileage log you’ll actually keep.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

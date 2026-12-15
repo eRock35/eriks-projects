@@ -1659,6 +1659,32 @@ const APPS = [
     features: ['A list for each adult, child and baby - sized for your nights and the weather', 'One link: everyone ticks their own bag, and you see who hasn’t started', 'The morning list: what couldn’t go in last night, then the jobs on the way out', 'Pack for the way home: one tap and the same list starts again'],
     audience: 'Families and anyone packing for more than one person - a holiday visit, a weekend away, a first trip with a baby',
     status: 'testing',
+  },  {
+    // The 2026-12-15 drop: a business one (Packed, the day before, was an
+    // everyday drop). No holiday in the table, the ideas inbox was not
+    // read (the session had no token) and nothing spiking or rising in
+    // Friction; mid-December is when the self-employed remember that the
+    // year's mileage log is a shoebox of fuel receipts.
+    slug: 'odo',
+    name: 'Odo',
+    // The motorway (U+1F6E3), on no other card.
+    emoji: '\u{1F6E3}️',
+    // Stroll's rule, RELAXED for the first time: 20+ in CIE Lab from every
+    // card whose own test demands 20 of every other card, and otherwise
+    // the colours FARTHEST from every card - but no colour that holds
+    // white text is 14 from every card any more, so these are simply the
+    // two farthest. A road-at-dusk indigo, #402c5c: 14.0 from Yoink, the
+    // nearest. A tarmac aubergine, #140018: 13.7 from Triage, the
+    // nearest. White text holds 12.12:1 and 20.14:1. The app's one accent
+    // is the indigo.
+    color: '#402c5c',
+    color2: '#140018',
+    dropped: '2026-12-15',
+    tagline: 'The mileage log you’ll actually keep - and the year added up for your accountant.',
+    blurb: 'For anyone who drives for their own business - a florist’s van, a plumber, a mobile hairdresser, a rep - and rebuilds the year’s mileage every January from fuel receipts and guesswork. Log a trip when you park: the day, where from, where to, what for and how far. Type the distance, or the odometer before and after; “there and back” counts it double. The trips you make every week - shop to the wholesaler, shop to the bank - are saved as usual trips, and one tap logs today’s. Go a week without logging and Odo says so, while you can still remember. Then the year: every month as a bar, the total by purpose, and - if you type the rate your tax authority allows - what it is worth, to the cent. Your accountant gets a spreadsheet with every trip and the total, or a summary to paste. Put the log on a link and it opens on your other phone, your computer or your bookkeeper’s. Miles or kilometres. Free, no sign-in, no AI. It never asks where you are - you type the places as you’d say them - and the log stays on your phone unless you put it on a link. It is a record, not tax advice, and it does not know this year’s rate: you do.',
+    features: ['Log a trip in a few taps - a distance, or the odometer before and after', 'Usual trips: one tap logs today’s run to the wholesaler', 'The year by month and by purpose - and what it’s worth at your rate', 'A spreadsheet of every trip for your accountant, or one link'],
+    audience: 'The self-employed and small businesses that drive for work: trades, deliveries, mobile services, reps',
+    status: 'testing',
   },
 ];
 
