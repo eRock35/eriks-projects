@@ -256,7 +256,12 @@ contrast ratios in the lab.js comment, and pin them in the app's own colour
 test (copy Carol's). A later card answers for its own distance. Room is
 getting short (about 32 free colours at Carol, **three at Packed on
 2026-12-14**, which took two of them): if no colour clears 14, take the
-farthest and say so in the report for Erik.
+farthest and say so in the report for Erik. **Odo (2026-12-15) was the
+first that could not**: it took the two farthest colours there were (13.96
+and 13.73) and its test pins 13.5. Each drop from here will land a little
+closer to its neighbours until Erik changes the rule (for example: one
+colour per card chosen for distance and the second free; or a lower
+floor, stated).
 
 ### Holiday drops (Erik, 2026-09-24)
 

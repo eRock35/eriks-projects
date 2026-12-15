@@ -262,6 +262,7 @@ build session had no deploy key to read the usage records on 2026-11-20).
 | Cutoff | one builder agent (the daily run itself, in one session) | 11.4M | 11.0M | 144K | 1 | 23 min | exact up to the link preview (the agent recorded its own run, so the full checks and the shipping are not in it) |
 | Included | one builder agent (a cloud session, on Erik's ask; not the daily run) | 9.5M | 9.1M | 93K | 1 | 41 min | exact up to the build stats (the session recorded its own run, so the link preview, the full checks and the shipping are not in it); the time includes the session's access check and its wait for Erik's go-ahead |
 | Packed | one builder agent (the daily run itself, in one cloud session) | 6.7M | 6.2M | 68K | 1 | 11 min | exact up to the build stats (the session recorded its own run, so the link preview, the full checks and the shipping are not in it); only this day's part of the session's transcript was counted, and it reused the server and tests of Included, the drop before |
+| Odo | one builder agent (the daily run itself, in one cloud session) | 10.3M | 9.7M | 72K | 1 | 11 min | exact up to the build stats (the session recorded its own run, so the link preview, the full checks and the shipping are not in it); only this day's part of the session's transcript was counted, and it reused the server and tests of the two drops before |
 
 Rush's builder stopped twice at the account's usage limit (about 7 hours in
 all) and was resumed; the agent time leaves those hours out, so its row is
