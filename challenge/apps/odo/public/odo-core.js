@@ -94,9 +94,9 @@
   ];
   const whyOf = (id) => WHY.find((w) => w.id === id) || null;
   function cleanTenths(v) {
-    const n = Number(v);
-    if (!Number.isInteger(n) || n < 1 || n > LIMITS.tenths) throw fail(400, 'How far? From 0.1 to 9,999.9.');
-    return n;
+    // A number and nothing else: '12' or [12] is not a distance.
+    if (typeof v !== 'number' || !Number.isInteger(v) || v < 1 || v > LIMITS.tenths) throw fail(400, 'How far? From 0.1 to 9,999.9.');
+    return v;
   }
   /** What someone typed ("12.4", "12,4", "12") as tenths - or null. */
   function parseDistance(s) {
@@ -122,9 +122,8 @@
   const withUnit = (tenths, unit) => `${distance(tenths)} ${tenths === 10 ? unitOf(unit).one : unitOf(unit).many}`;
   /** The rate: tenths of a cent a mile (72.5 cents is 725). 0 = none typed. */
   function cleanRate(v) {
-    const n = Number(v);
-    if (!Number.isInteger(n) || n < 0 || n > LIMITS.rate) throw fail(400, 'Type the rate in cents, like 70 or 72.5 - or leave it empty.');
-    return n;
+    if (typeof v !== 'number' || !Number.isInteger(v) || v < 0 || v > LIMITS.rate) throw fail(400, 'Type the rate in cents, like 70 or 72.5 - or leave it empty.');
+    return v;
   }
   /** "72.5" or "70" (cents) as tenths of a cent; '' is 0; anything else null. */
   function parseRate(s) {

@@ -299,7 +299,7 @@
     document.body.classList.remove('sheet-open');
   }
   function showErr(id, msg) { const el = $(id); if (el) { el.textContent = msg; el.hidden = false; } else toast(msg); }
-  const whyOptions = (cur) => Core.WHY.map((w) => `<option value="${w.id}"${cur === w.id ? ' selected' : ''}>${w.label}</option>`).join('');
+  const whyOptions = (cur) => Core.WHY.map((w) => `<option value="${w.id}"${cur === w.id ? ' selected' : ''}>${esc(w.label)}</option>`).join('');
   const whereFields = (v) => `<div class="two">
           <label class="field"><span>From</span><input class="input" name="from" maxlength="${Core.LIMITS.place}" value="${esc(v.from)}" autocomplete="off" placeholder="Shop" required></label>
           <label class="field"><span>To</span><input class="input" name="to" maxlength="${Core.LIMITS.place}" value="${esc(v.to)}" autocomplete="off" placeholder="Wholesaler" required></label>
