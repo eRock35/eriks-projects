@@ -1685,6 +1685,31 @@ const APPS = [
     features: ['Log a trip in a few taps - a distance, or the odometer before and after', 'Usual trips: one tap logs today’s run to the wholesaler', 'The year by month and by purpose - and what it’s worth at your rate', 'A spreadsheet of every trip for your accountant, or one link'],
     audience: 'The self-employed and small businesses that drive for work: trades, deliveries, mobile services, reps',
     status: 'testing',
+  },  {
+    // The 2026-12-16 drop: an everyday one (Odo, the day before, was a
+    // business drop). No holiday in the table and the ideas inbox was not
+    // read (the session had no token); the week before the last posting
+    // days is when the card list gets written - and when a card arrives
+    // from someone who is not on it.
+    slug: 'stamped',
+    name: 'Stamped',
+    // The postbox (U+1F4EE), on no other card.
+    emoji: '\u{1F4EE}',
+    // Stroll's rule, relaxed as at Odo: 20+ in CIE Lab from every card
+    // whose own test demands 20 of every other card, and otherwise the
+    // colours FARTHEST from every card - no colour that holds white text
+    // is 14 from every card any more. A sealing-wax brown, #602e18: 13.9
+    // from Tally, the nearest. An ink navy, #00004e: 14.0 (13.98) from
+    // Tells, the nearest. White text holds 11.04:1 and 18.92:1. The
+    // app's one accent is the brown.
+    color: '#602e18',
+    color2: '#00004e',
+    dropped: '2026-12-16',
+    tagline: 'The Christmas card list: who’s written, who’s posted - and who sent you one first.',
+    blurb: 'For whoever writes the cards - and has ever opened one from the Hendersons on the 20th and realised they are not on the list. Type the names, or paste them one a line: “The Hendersons”, “Auntie Bea”. Say which are going abroad and which you will hand over, and put them in groups: family, friends, neighbours, work. Then tick as you go - written, posted. Stamped counts the stamps still to buy, with the ones for abroad counted apart and the hand-delivered ones left out, and puts the cards going overseas at the top, because they have to go first. When a card arrives, tick “Got theirs”: anyone who has sent you one and not had yours jumps to the top of the list, under a heading that does not mince words. Set the last day to post and the first screen counts down to it. Two of you writing them? One link puts the same list on both phones. In January, “Next year” clears every tick and keeps every name. Free, no sign-in, no AI. It holds names and never an address - one typed by mistake is refused; your address book keeps those - and the list stays on your phone unless you share it. It does not know the post office’s last posting dates: look yours up and type it in.',
+    features: ['Written, posted, “got theirs”: three ticks for every name', '“They sent one. You haven’t.” - at the top, before it’s too late', 'The stamps still to buy, with abroad counted apart and by-hand left out', 'One link for two phones - and “Next year” keeps the names'],
+    audience: 'Anyone who sends Christmas cards - and whoever in the house ends up writing them',
+    status: 'testing',
   },
 ];
 
