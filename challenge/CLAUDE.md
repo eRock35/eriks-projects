@@ -258,7 +258,8 @@ getting short (about 32 free colours at Carol, **three at Packed on
 2026-12-14**, which took two of them): if no colour clears 14, take the
 farthest and say so in the report for Erik. **Odo (2026-12-15) was the
 first that could not**: it took the two farthest colours there were (13.96
-and 13.73) and its test pins 13.5. Each drop from here will land a little
+and 13.73) and its test pins 13.5; Stamped (2026-12-16) did the same
+(13.92 and 13.98). Each drop from here will land a little
 closer to its neighbours until Erik changes the rule (for example: one
 colour per card chosen for distance and the second free; or a lower
 floor, stated).

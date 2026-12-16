@@ -369,9 +369,13 @@
       "inputs": "f40e98ed8d1e0677",
       "v": "53e5465665"
     },
+    "stamped": {
+      "inputs": "e6a9df7c6901a84d",
+      "v": "d938ddd5a7"
+    },
     "lab": {
-      "inputs": "502a3e562ad22f21",
-      "v": "b22fdaf9bd"
+      "inputs": "4ded4b7b3b911eca",
+      "v": "1e797910c8"
     }
   }
 }
