@@ -1710,6 +1710,31 @@ const APPS = [
     features: ['Written, posted, “got theirs”: three ticks for every name', '“They sent one. You haven’t.” - at the top, before it’s too late', 'The stamps still to buy, with abroad counted apart and by-hand left out', 'One link for two phones - and “Next year” keeps the names'],
     audience: 'Anyone who sends Christmas cards - and whoever in the house ends up writing them',
     status: 'testing',
+  },  {
+    // The 2026-12-17 drop: a business one (Stamped, the day before, was an
+    // everyday drop). No holiday in the table, nothing spiking or rising
+    // in Friction, and the ideas inbox was not read (the session had no
+    // token). The week before Christmas on purpose: the returns start on
+    // the 26th, and the Saturday help will be the one asked.
+    slug: 'returnable',
+    name: 'Returnable',
+    // The repeat arrows (U+1F501), on no other card.
+    emoji: '\u{1F501}',
+    // Stroll's rule, relaxed as at Odo: 20+ in CIE Lab from every card
+    // whose own test demands 20 of every other card, and otherwise the
+    // colours FARTHEST from every card - no colour that holds white text
+    // is 14 from every card any more. A till-receipt magenta, #7a008c:
+    // 14.0 (13.996) from Inside Joke, the nearest. A returns-desk rose, #c04e68:
+    // 13.7 (13.75) from Kindly, the nearest. White text holds 9.52:1 and
+    // 4.63:1. The app's one accent is the magenta.
+    color: '#7a008c',
+    color2: '#c04e68',
+    dropped: '2026-12-17',
+    tagline: '“Can I return this?” One answer at the till, whoever is behind it.',
+    blurb: 'For a small shop where the returns policy lives in the owner’s head - and the Saturday help, on the 27th of December, is the one being asked. Set the rules once: how many days, and what a customer gets with a gift receipt, with no receipt, with an opened box, with a sale item. Add a holiday window if you give one - bought from the first of November, back until mid-January. Then, at the till, tap what is on the counter: receipt, gift receipt or none; the day it was bought; opened, on sale, faulty. Returnable gives one answer - refund, exchange or store credit, or no - with the rule behind it, the last day it could have come back, and a line to say out loud. Log the answer in one tap, with the value if you like, and the log shows the week: how many came back, how much, and why. It also writes the policy out in plain words for a sign by the till or the bottom of a receipt. Put the shop on a link and every till and phone gives the same answer and adds to one log. Free, no sign-in, no AI. The log never holds a customer’s name or what they brought back - there is nowhere to type it. It applies the rules you set: it is not legal advice and does not know consumer law where you trade, which may give customers more, above all when something is faulty.',
+    features: ['Set the policy once: days, gift receipts, no receipt, opened, sale', 'At the till: a few taps, one answer, the reason and a line to say', 'A holiday return window that knows when it closes', 'A log of what came back and why - and the policy in plain words for a sign'],
+    audience: 'Small shops and market stalls - gifts, clothes, books, toys, homeware - and whoever is on the till after Christmas',
+    status: 'testing',
   },
 ];
 

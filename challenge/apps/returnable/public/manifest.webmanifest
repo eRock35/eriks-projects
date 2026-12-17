@@ -1,0 +1,10 @@
+{
+  "name": "Returnable",
+  "short_name": "Returnable",
+  "description": "Can they return it? One answer for everyone at the till.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
