@@ -217,6 +217,7 @@ select.input { appearance: auto; }
 .stand .how { margin: 0; color: var(--muted); font-size: var(--t4); }
 
 /* ---- the till: what they have, and the answer ---- */
+.till .check:last-child { margin-bottom: 0; }
 .fs { border: 0; padding: 0; margin: 0 0 6px; min-width: 0; }
 .fs legend { padding: 0; font-size: var(--t5); font-weight: 600; color: var(--muted); margin-bottom: 6px; }
 .pick { position: relative; display: inline-flex; }
@@ -231,6 +232,7 @@ select.input { appearance: auto; }
 .answer .why { margin: 0 0 8px; }
 .answer .why li { font-weight: 600; }
 .answer .sayit { margin: 8px 0 0; padding-top: 10px; border-top: 1px solid var(--line); }
+.answer.o-wait { border-style: dashed; border-color: var(--line2); }
 .answer.o-full { border-color: var(--good); } .answer.o-full .what { color: var(--good); }
 .answer.o-credit { border-color: var(--warn); } .answer.o-credit .what { color: var(--warn); }
 .answer.o-no { border-color: var(--bad); } .answer.o-no .what { color: var(--bad); }

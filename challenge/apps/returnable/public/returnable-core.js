@@ -208,7 +208,7 @@
     if (f.bought) {
       const d = deadline(p, f.bought);
       last = d.last;
-      left = -daysTo(today, d.last);       // days still to go; negative once it has closed
+      left = daysTo(d.last, today);        // days still to go; negative once it has closed
       if (left < 0) {
         return { out: 'no', why: ['late'], last, left, say: `I’m sorry - returns closed on ${dayWords(last)}.` };
       }
