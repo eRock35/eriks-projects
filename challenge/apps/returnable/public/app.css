@@ -291,4 +291,6 @@ select.input { appearance: auto; }
   body { padding: 0; background: #fff; color: #000; }
   .wrap { max-width: none; padding: 0; }
 }
+/* a logged answer on a phone: the rules drop to a line of their own */
+@media (max-width: 479.98px) { .logrow { flex-wrap: wrap; row-gap: 4px; } .logrow .grow { order: 3; flex: 1 1 100%; } .logrow .far { margin-left: auto; } .logrow .btn { margin-left: auto; } .logrow .far + .btn { margin-left: 0; } }
 @media (max-width: 479.98px) { .seg button { font-size: var(--t5); white-space: nowrap; padding: 0 2px; } }
