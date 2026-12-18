@@ -1735,6 +1735,32 @@ const APPS = [
     features: ['Set the policy once: days, gift receipts, no receipt, opened, sale', 'At the till: a few taps, one answer, the reason and a line to say', 'A holiday return window that knows when it closes', 'A log of what came back and why - and the policy in plain words for a sign'],
     audience: 'Small shops and market stalls - gifts, clothes, books, toys, homeware - and whoever is on the till after Christmas',
     status: 'testing',
+  },  {
+    // The 2026-12-18 drop: an everyday one (Returnable, the day before,
+    // was a business drop). No holiday in the table, nothing spiking in
+    // Friction, and the ideas inbox was not read (the session had no
+    // token). A week before Christmas: the family is coming, and the
+    // sums are done on the back of an envelope the night they arrive.
+    slug: 'bunked',
+    name: 'Bunked',
+    // The bed (U+1F6CF), on no other card.
+    emoji: '\u{1F6CF}\u{FE0F}',
+    // Stroll's rule, relaxed as at Odo: 20+ in CIE Lab from every card
+    // whose own test demands 20 of every other card, and otherwise the
+    // colours FARTHEST from every card - no colour that holds white text
+    // is 14 from every card any more. A wooden-bedstead tan, #9e6a4c:
+    // 13.7 (13.71) from Cutoff, the nearest. A blanket sage, #567e74:
+    // 13.6 (13.61) from Boxed, the nearest. White text holds 4.55:1 and
+    // 4.53:1. These were the last two colours at 13.5 or more: the next
+    // card cannot reach it. The app's one accent is the tan.
+    color: '#9e6a4c',
+    color2: '#567e74',
+    dropped: '2026-12-18',
+    tagline: 'Everyone’s coming to stay. Who sleeps where - every night, sorted.',
+    blurb: 'For whoever is hosting - nine people, five places to sleep, and a plan that lives in one head until the night everyone arrives. List what there is: the spare-room double, the bunks, the sofa bed, the air mattress, and how many each sleeps. Add who is coming: a first name, the day they arrive and the day they go. Put each person in a bed, and Bunked tells you which are free for their whole stay and who they would be sharing with. Then step through the nights. Every room, every bed, who is in it. It says, plainly, what is still to sort: three in the double on the 24th, Nell with nowhere to sleep, and that on the fullest night you are one place short - while there is still time to borrow an air mattress. It also writes the list nobody remembers: which beds to make up before the first guest, and which to change when one visitor follows another. Copy the whole plan into the family chat, or put it on a link so everyone can see where they are sleeping - and argue about it before they arrive. Free, no sign-in, no AI. First names only, and the plan stays on your phone unless you share it.',
+    features: ['Every bed, bunk, sofa and air mattress - and how many each sleeps', 'Step through the nights: who is where, and how full the house is', 'Double-booked beds, people with nowhere yet, and how many places short', 'The sheets: what to make up, and what to change between guests'],
+    audience: 'Anyone with family or friends coming to stay - Christmas, a wedding weekend, a holiday let, a full house',
+    status: 'testing',
   },
 ];
 

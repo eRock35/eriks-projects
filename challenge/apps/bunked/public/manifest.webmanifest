@@ -1,0 +1,10 @@
+{
+  "name": "Bunked",
+  "short_name": "Bunked",
+  "description": "Everyone is coming to stay: who sleeps where, every night.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
