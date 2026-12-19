@@ -1,0 +1,10 @@
+{
+  "name": "Shutters",
+  "short_name": "Shutters",
+  "description": "A shop's holiday hours: a sign, the words to paste, and an open-now link.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

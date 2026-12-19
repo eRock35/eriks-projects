@@ -1761,6 +1761,32 @@ const APPS = [
     features: ['Every bed, bunk, sofa and air mattress - and how many each sleeps', 'Step through the nights: who is where, and how full the house is', 'Double-booked beds, people with nowhere yet, and how many places short', 'The sheets: what to make up, and what to change between guests'],
     audience: 'Anyone with family or friends coming to stay - Christmas, a wedding weekend, a holiday let, a full house',
     status: 'testing',
+  },  {
+    // The 2026-12-19 drop: a business one (Bunked, the day before, was an
+    // everyday drop). No holiday in the table, nothing spiking or rising
+    // in Friction, and the ideas inbox was not read (the session had no
+    // token). The Saturday before Christmas: the week every shop is asked
+    // "are you open on the 24th?" on five different channels.
+    slug: 'shutters',
+    name: 'Shutters',
+    // The placard (U+1FAA7), on no other card.
+    emoji: '\u{1FAA7}',
+    // Stroll's rule, relaxed as at Odo: 20+ in CIE Lab from every card
+    // whose own test demands 20 of every other card, and otherwise the
+    // colours FARTHEST from every card. No colour that holds white text
+    // is 13.5 from every card any more (Bunked took the last two), so
+    // this card's floor is 13.2. A painted-shutter plum, #883a84: 13.3
+    // (13.27) from Sorted, the nearest. A weathered-wood grey, #767462:
+    // 13.5 (13.47) from Stroll, the nearest. White text holds 7.03:1 and
+    // 4.72:1. The app's one accent is the plum.
+    color: '#883a84',
+    color2: '#767462',
+    dropped: '2026-12-19',
+    tagline: 'Your holiday opening hours, said once: a sign, the words to paste, and an “open now” link.',
+    blurb: 'For a small shop, cafe or salon in the week everyone asks “are you open on Christmas Eve?” - on the phone, by message, under a post, at the door. Set your usual week once. Then the days that are different: shut at two on the 24th, closed the 25th and 26th, a late night on the 23rd - the usual holidays are a tap. Shutters turns that into three things that always agree. A sign to print for the door, with the special days big enough to read from the pavement. The same hours as words, to paste on your website, your map listing, a post and your email footer. And a link for customers that answers the actual question: “Open until 2pm”, or “Closed - opens Monday at 9am”, with the next two weeks underneath. Change a day and the link changes with it. The customers’ link can only read; a second link, for you and your staff, changes the hours. Free, no sign-in, no AI. Your hours stay on your phone unless you put them on a link. It does not update your map listing or any other site for you - paste the words there - and “open now” goes by the clock of the phone that is looking.',
+    features: ['Your usual week, and the days that are different - the usual holidays are a tap', 'A sign to print for the door', 'The same hours as words, to paste everywhere', 'A customers’ link: “Open until 2pm” - and the next two weeks'],
+    audience: 'Small shops, cafes, salons, studios and market stalls - anyone whose hours change over the holidays',
+    status: 'testing',
   },
 ];
 
