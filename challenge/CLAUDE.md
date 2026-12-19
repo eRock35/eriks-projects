@@ -262,7 +262,9 @@ and 13.73) and its test pins 13.5; Stamped (2026-12-16) did the same
 (13.92 and 13.98), and Returnable (2026-12-17: 14.00 and 13.75, with its
 second colour 20.0005 from Snug). **Bunked (2026-12-18) took the last two
 colours at 13.5 or more** (13.71 and 13.61): the next card cannot reach
-13.5 and its test must pin a lower floor. Each drop from here will land a little
+13.5 and its test must pin a lower floor. Shutters (2026-12-19) is that
+card: 13.27 and 13.47, its test pins 13.2, and only ten colours were left
+at 12.9 or more. Each drop from here will land a little
 closer to its neighbours until Erik changes the rule (for example: one
 colour per card chosen for distance and the second free; or a lower
 floor, stated).
