@@ -1787,6 +1787,31 @@ const APPS = [
     features: ['Your usual week, and the days that are different - the usual holidays are a tap', 'A sign to print for the door', 'The same hours as words, to paste everywhere', 'A customers’ link: “Open until 2pm” - and the next two weeks'],
     audience: 'Small shops, cafes, salons, studios and market stalls - anyone whose hours change over the holidays',
     status: 'testing',
+  },  {
+    // The 2026-12-20 drop: an everyday one (Shutters, the day before, was
+    // a business drop). No holiday in the table and the ideas inbox was
+    // not read (the session had no token). Five days before Christmas:
+    // the presents are bought, hidden in six places, and nobody wrote
+    // down which.
+    slug: 'stashed',
+    name: 'Stashed',
+    // The old key (U+1F5DD), on no other card.
+    emoji: '\u{1F5DD}\u{FE0F}',
+    // Stroll's rule, relaxed as at Odo: 20+ in CIE Lab from every card
+    // whose own test demands 20 of every other card, and otherwise the
+    // colours FARTHEST from every card. Nothing reaches 13 any more, so
+    // this card's floor is 12.8. A ribbon crimson, #c6004a: 12.9 (12.85)
+    // from Envelope, the nearest. A midnight violet, #1e003a: 13.0
+    // (12.98) from Fluent, the nearest. White text holds 6.00:1 and
+    // 18.81:1. The app's one accent is the crimson.
+    color: '#c6004a',
+    color2: '#1e003a',
+    dropped: '2026-12-20',
+    tagline: 'Where did you hide it? Every present, every hiding place - and a list to fetch them by.',
+    blurb: 'For whoever hides the presents - and has ever found one in the wardrobe in March. Write each one down as you hide it: the scooter, for Mia, in the garage. The usual hiding places are a tap, and so is anyone already on the list. Stashed shows each person’s pile, and says plainly when one is shorter than another, while there is still a shopping day left. It lists what still needs wrapping, and then the ones that are wrapped but have no name on - because by Christmas Eve every parcel looks the same. Then, on the night, the part that matters: a list to fetch them by, one hiding place at a time. The garage: two. Top of the wardrobe: three. Tick each as you carry it down, until it says there is nothing left in a hiding place. A present with no place written down is flagged, so you can go and look now rather than at midnight. Two of you hiding things? One link puts the same list on both phones. Free, no sign-in, no AI. The list stays on your phone unless you share it, and the tab only ever says “Stashed” - but there is no lock on it, so mind who borrows your phone.',
+    features: ['Every present: what, who for, and where you hid it', 'The piles, side by side - and who is two short', 'What still needs wrapping, and what is wrapped with no name on', 'On the night: fetch them one hiding place at a time, until nothing is left'],
+    audience: 'Anyone hiding presents from the rest of the house - Christmas, birthdays, any surprise with more than one hiding place',
+    status: 'testing',
   },
 ];
 
