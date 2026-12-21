@@ -265,7 +265,7 @@ colours at 13.5 or more** (13.71 and 13.61): the next card cannot reach
 13.5 and its test must pin a lower floor. Shutters (2026-12-19) is that
 card: 13.27 and 13.47, its test pins 13.2, and only ten colours were left
 at 12.9 or more. Stashed (2026-12-20): 12.85 and 12.98, its test pins
-12.8. Each drop from here will land a little
+12.8. Nextup (2026-12-21): 12.60 and 12.84, its test pins 12.5. Each drop from here will land a little
 closer to its neighbours until Erik changes the rule (for example: one
 colour per card chosen for distance and the second free; or a lower
 floor, stated).
