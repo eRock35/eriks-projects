@@ -1812,6 +1812,31 @@ const APPS = [
     features: ['Every present: what, who for, and where you hid it', 'The piles, side by side - and who is two short', 'What still needs wrapping, and what is wrapped with no name on', 'On the night: fetch them one hiding place at a time, until nothing is left'],
     audience: 'Anyone hiding presents from the rest of the house - Christmas, birthdays, any surprise with more than one hiding place',
     status: 'testing',
+  },  {
+    // The 2026-12-21 drop: a business one (Stashed, the day before, was an
+    // everyday drop). No holiday in the table, nothing spiking or rising
+    // in Friction, and the ideas inbox was not read (the session had no
+    // token). The last shopping week: the queue at the barber, the deli
+    // counter and the gift-wrap table is out of the door.
+    slug: 'nextup',
+    name: 'Nextup',
+    // The bellhop bell (U+1F6CE), on no other card.
+    emoji: '\u{1F6CE}\u{FE0F}',
+    // Stroll's rule, relaxed as at Odo: 20+ in CIE Lab from every card
+    // whose own test demands 20 of every other card, and otherwise the
+    // colours FARTHEST from every card. This card's floor is 12.5. A
+    // counter slate, #3c444e: 12.6 (12.60) from Leash, the nearest. A
+    // dark oxblood, #321a1a: 12.8 (12.84) from As Filed, the nearest.
+    // White text holds 9.86:1 and 16.18:1. The app's one accent is the
+    // slate.
+    color: '#3c444e',
+    color2: '#321a1a',
+    dropped: '2026-12-21',
+    tagline: 'Take a number - without the machine. A walk-in queue, and a board customers can watch.',
+    blurb: 'For a counter with a line out of the door: a barber the Saturday before Christmas, a deli, a repair desk, a gift-wrap table. One tap gives the next ticket - a first name and how many, if you want them. “Call 14” calls the next; then Done, or didn’t answer. Two of you serving? Put the queue on a link and both phones run the same one, and calling the same customer twice is not possible. The same link has a second half for customers: a board that shows who is being served and the numbers waiting, to put on a sign by the door or open on a screen. A customer types the number they were given and sees their own place: “3 ahead of you”. Once three people have been served it adds how long, worked out from how long people have really been taking - or type your own minutes. So they can go and finish their shopping instead of standing in your doorway. The board can only read, and it is never sent a name: numbers only. Free, no sign-in, no AI. It sends nobody a message - people look when they like - and the wait is an estimate, not a promise.',
+    features: ['One tap gives the next number; “Call 14” calls the next', 'Two phones, one queue - and nobody is called twice', 'A board for customers: now serving, and “3 ahead of you”', 'The wait worked out from how long people have really been taking'],
+    audience: 'Barbers, delis, repair desks, clinics’ front desks, market stalls - any small counter with walk-ins and a rush',
+    status: 'testing',
   },
 ];
 

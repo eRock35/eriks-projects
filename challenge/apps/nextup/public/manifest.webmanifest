@@ -1,0 +1,10 @@
+{
+  "name": "Nextup",
+  "short_name": "Nextup",
+  "description": "Take a number: a walk-in queue, and a board customers can watch.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
