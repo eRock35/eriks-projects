@@ -162,7 +162,7 @@ app.get(['/api/health', '/healthz'], (_req, res) => res.json({ ok: true, store: 
 app.post('/api/lists', route('Could not share the list.', async (req, res) => {
   countWrite(req);
   const ip = ipKey(req);
-  if (newLists.blocked(ip)) throw httpError(429, `That’s ${L.listsPerIp} shared lists from here this hour. Try again later.`);
+  if (newLists.blocked(ip)) throw httpError(429, `That’s ${L.listsPerIp} dinners put on a link from here this hour. Try again later.`);
   const now = clock.now();
   const d = Core.cleanList(req.body, now);
   const stamp = new Date(now).toISOString();

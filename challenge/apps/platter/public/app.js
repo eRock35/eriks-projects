@@ -189,14 +189,14 @@
   const tags = (d) => Core.TAGS.filter((t) => d[t.id] && !(t.id === 'veg' && d.vgn)).map((t) => `<span class="chip ${t.id === 'nuts' ? 's-wait' : 's-met'}">${t.label}</span>`).join('');
   const dishRow = (d, withCourse) => `<li><button type="button" class="item" data-act="dish" data-id="${d.id}"><span class="grow"><span class="t">${esc(d.name)}</span><span class="s">${withCourse ? esc(Core.courseOf(d.course).label) : esc(d.who)}${d.doubled ? ' · also being brought by someone else' : ''}</span>${tags(d) ? `<span class="chips">${tags(d)}</span>` : ''}</span></button></li>`;
   function tablePage(p) {
-    const notes = [];
+    const notes = []; // each line is built from escaped names
     if (p.short) notes.push(`Still needed: ${p.gaps.map((c) => `${c.short} ${c.short === 1 ? c.one : c.label.toLowerCase().replace(/^nibbles and /, '')}`).join(', ')}.`);
     for (const g of p.doubles) notes.push(`${esc(g.name)}: ${esc([...new Set(g.who)].join(' and '))} are both bringing it.`);
     if (p.mains && !p.vegMain) notes.push('No vegetarian main yet.');
     if (p.eats.nuts.length) notes.push(`Contains nuts: ${p.eats.nuts.map(esc).join(', ')}.`);
     const stand = !p.count && !p.wanted ? ''
       : p.sorted && !p.doubles.length && (p.vegMain || !p.mains) ? `<div class="card stand ok"><p class="k">All sorted</p><p class="what">Every course is covered.</p><p class="how">${plural(p.count, 'dish', 'dishes')} from ${plural(p.people.length, 'person', 'people')}.</p></div>`
-        : `<div class="card stand"><p class="k">${plural(p.count, 'dish', 'dishes')} so far${p.wanted ? ` of ${p.wanted} hoped for` : ''}</p><ul class="fixes">${notes.map((n) => `<li>${n}</li>`).join('') || '<li>Nothing missing that you asked for.</li>'}</ul></div>`;
+        : `<div class="card stand"><p class="k">${plural(p.count, 'dish', 'dishes')} so far${p.wanted ? ` of ${p.wanted} hoped for` : ''}</p><ul class="fixes">${notes.map((line) => `<li>${line}</li>`).join('') || '<li>Nothing missing that you asked for.</li>'}</ul></div>`;
     const courses = p.courses.filter((c) => c.dishes.length || c.want).map((c) => `<section class="section"><div class="section-title"><h2>${c.label}</h2><span class="tag${c.short ? ' short' : ''}">${c.want ? `${c.have} of ${c.want}` : `${c.have}`}</span></div>
       ${c.dishes.length ? `<ul class="list">${c.dishes.map((d) => dishRow(d, false)).join('')}</ul>` : ''}
       ${c.short ? `<p class="gap">${c.short} more ${c.short === 1 ? 'needed' : 'needed'} <button type="button" class="btn small ghost" data-act="dish" data-course="${c.id}">I’ll bring one</button></p>` : ''}</section>`).join('');
