@@ -1,0 +1,10 @@
+{
+  "name": "Platter",
+  "short_name": "Platter",
+  "description": "Who is bringing what to the big dinner - the gaps and the doubles.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

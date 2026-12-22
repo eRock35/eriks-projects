@@ -1837,6 +1837,31 @@ const APPS = [
     features: ['One tap gives the next number; “Call 14” calls the next', 'Two phones, one queue - and nobody is called twice', 'A board for customers: now serving, and “3 ahead of you”', 'The wait worked out from how long people have really been taking'],
     audience: 'Barbers, delis, repair desks, clinics’ front desks, market stalls - any small counter with walk-ins and a rush',
     status: 'testing',
+  },  {
+    // The 2026-12-22 drop: an everyday one (Nextup, the day before, was a
+    // business drop). No holiday in the table and the ideas inbox was not
+    // read (the session had no token). Three days before Christmas dinner:
+    // the group chat has three people on roast potatoes and nobody on
+    // pudding.
+    slug: 'platter',
+    name: 'Platter',
+    // The plate with fork and knife (U+1F37D), on no other card.
+    emoji: '\u{1F37D}\u{FE0F}',
+    // Stroll's rule, relaxed as at Odo: 20+ in CIE Lab from every card
+    // whose own test demands 20 of every other card, and otherwise the
+    // colours FARTHEST from every card. This card's floor is 12.4. A
+    // candlelit violet, #7400e0: 12.4 (12.44) from Settle, the nearest. A
+    // midnight navy, #000e2c: 12.5 (12.51) from Tieout, the nearest.
+    // White text holds 7.45:1 and 19.11:1. The app's one accent is the
+    // violet.
+    color: '#7400e0',
+    color2: '#000e2c',
+    dropped: '2026-12-22',
+    tagline: 'Who’s bringing what? The gaps, the doubles - and what the vegetarian can eat.',
+    blurb: 'For whoever is hosting the big dinner and organising it in a group chat: three people on roast potatoes, nobody on pudding, and a vegetarian niece nobody planned for. Say how many of each course you are hoping for - three mains, five sides, three desserts, someone on drinks - and send one link. Everyone adds what they are bringing from their own phone: the dish, their first name, the course, and whether it is vegetarian, vegan, gluten-free or has nuts in. Platter keeps the table: each course with what is coming and how many are still needed, with an “I’ll bring one” button on every gap. It says plainly when two people are bringing the same thing - it knows “Mince pies” and “mince pie” are one dish - and when there is no vegetarian main yet. It counts what the vegetarian, the vegan and the coeliac can actually eat, and lists everything with nuts in. Copy the whole list back into the chat when it is settled. Free, no sign-in, no AI. First names only, and the plan stays on your phone unless you share it. The ticks are what each cook said - if an allergy is serious, ask them.',
+    features: ['Say how many of each course you’re hoping for; guests add their own dish', 'Every gap, with “I’ll bring one” on it', 'Doubles called out: two people, one dish of roast potatoes', 'What the vegetarian, the vegan and the coeliac can eat - and what has nuts in'],
+    audience: 'Anyone hosting a shared meal - Christmas dinner, a potluck, a street party, a family barbecue',
+    status: 'testing',
   },
 ];
 
