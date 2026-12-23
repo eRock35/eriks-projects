@@ -1920,6 +1920,37 @@ const APPS = [
     audience: 'Bars, pubs, cafés, gyms, venues, schools and offices - anywhere things get left behind',
     status: 'testing',
   },
+  {
+    // Built on Erik's ask on 2026-12-23, a second try after Overhead:
+    // "try again build something better the app could look a lot better
+    // tho take a look at the App Store Apple for inspo on look and feel".
+    // The idea was left to the builder: a one-minute daily game for the
+    // eye, for anyone who reads charts for a living or for fun. An
+    // everyday one. The next regular drop is still the opposite kind of
+    // the newest DAILY drop, not of this one.
+    slug: 'eyeball',
+    name: 'Eyeball',
+    // The eye (U+1F441), on no other card.
+    emoji: '\u{1F441}\u{FE0F}',
+    // Stroll's rule, relaxed as at Odo: 20+ in CIE Lab from every card
+    // whose own test demands 20 of every other card, and otherwise the
+    // colours FARTHEST from every card. This card's floor is 12.1. A
+    // violet, #7e42d9: 12.2 (12.19) from Sieve, the nearest. A sage,
+    // #3f6042: 12.3 (12.33) from Fluent, the nearest. White text holds
+    // 5.72:1 and 7.09:1. Inside, the app wears the App Store's grays and
+    // its own five chart colours; the card's two are for the lab's wall.
+    color: '#7e42d9',
+    color2: '#3f6042',
+    dropped: '2026-12-23',
+    tagline: 'Five charts a day. How good is your eye for data?',
+    blurb: 'For anyone who reads charts - analysts, managers, students, the curious. Every day Eyeball shows five charts, the same five for everyone, and asks for one number from each, read by eye: how strong is the link in this scatter (r), where is the average of this lopsided pile of dots, what share is coral, where will this trend meet the edge, and - after a four-second look - how many dots were there. Slide to your answer and it draws the truth over your guess, with a score out of 100 and one line on what the chart was hiding: the tail that drags an average past the middle, the link that looks stronger than it is. About a minute, 500 points, and a row of squares to share without spoiling the answers. It keeps your streak, lets you practise the kind you are worst at, and tells you which way your eye leans (“you read links 0.12 stronger than they are”). Start a crew with one link and your team plays the same five on one board. Add it to your Home Screen and it can tell you when the day’s five are up. Free, no sign-in, no ads and no AI: every chart is made on your phone, and your scores stay there.',
+    features: ['Five charts a day, the same for everyone: a link, an average, a share, a trend, a count', 'The truth drawn over your guess, with one line on what the chart was hiding', 'A crew board for your team, and a streak with a daily alert at the hour you pick', 'Practice by kind, and a read on which way your eye leans'],
+    audience: 'Anyone who reads charts: analysts and their teams, managers, students, people who like a one-minute daily game',
+    status: 'testing',
+    // Built on Erik's ask, outside the business/everyday alternation:
+    // never counts as its date's daily drop (scripts/drop.js guard).
+    onAsk: true,
+  },
 ];
 
 function slugs() { return APPS.map((a) => a.slug); }

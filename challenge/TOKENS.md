@@ -272,6 +272,7 @@ build session had no deploy key to read the usage records on 2026-11-20).
 | Platter | one builder agent (the daily run itself, in one cloud session) | 8.0M | 7.1M | 62K | 1 | 11 min | exact up to the build stats (the session recorded its own run, so the link preview, the full checks and the shipping are not in it); only this day's part of the session's transcript was counted, and it reused the server and tests of the nine drops before |
 | Overhead | two builder sessions in the cloud, on Erik's ask (the first was stopped after a quarter of an hour and handed its work to the second); not the daily run | ~45M | — | ~300K | 2 | ~105 min | estimate: neither session could read its own transcript |
 | Mislaid | one builder agent (the daily run itself, in one cloud session) | 8.7M | 8.3M | 79K | 1 | 13 min | exact up to the build stats (the session recorded its own run, so the link preview, the full checks and the shipping are not in it); only this day's part of the session's transcript was counted, and it reused the server and tests of the ten drops before |
+| Eyeball | one builder session in the cloud with one helper for the server, on Erik's ask the same day as Overhead; not the daily run | ~40M | — | ~250K | 2 | ~125 min | estimate: the session could not read its own transcript |
 
 Rush's builder stopped twice at the account's usage limit (about 7 hours in
 all) and was resumed; the agent time leaves those hours out, so its row is

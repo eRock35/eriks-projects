@@ -75,7 +75,7 @@ from `main`.
    blurb, four features, audience, `status: 'testing'`), appended at the end.
    An app built on Erik's ask, outside the alternation, also carries
    `onAsk: true` (Inside Joke, Flight, As Filed, Fluent, Included,
-   Overhead): it never
+   Overhead, Eyeball): it never
    counts as its date's daily drop (`npm run drop:guard`, `scripts/drop.js`).
 3. Record what it cost to build (see "Build stats" below):
    `python3 scripts/token-ledger.py --stats <slug> <builder transcript.jsonl>`
@@ -230,6 +230,35 @@ It was built and tested on sample data in a sandbox that could not reach
 those feeds, and **has not been tried on a real phone**: its notes list
 what to look at first. The next regular drop is still the opposite kind
 of the newest *daily* drop.
+
+### Eyeball, on Erik's ask (2026-12-23)
+
+The same day, on seeing Overhead, Erik asked for a second try: "try again
+build something better the app could look a lot better tho take a look at
+the App Store Apple for inspo on look and feel". It was built as
+**Eyeball** with `onAsk: true`, dated 2026-12-23, outside the alternation:
+five charts a day, the same five for everyone, each asking for one number
+read by eye (how strong the link is, where the average sits, what share is
+coral, where the trend is heading, how many dots), a score out of 500, a
+streak, a result to share, practice, a crew board and one alert a day. No
+model is called, no outside data is read and there is no key or cost. Read
+`apps/eyeball/CLAUDE.md` before touching it; three things matter most:
+
+- **One file of rules runs on the phone and on the server**
+  (`public/eyeball-core.js`), and every phone must make the same charts
+  from the day's number: only `+ - * /` and square root go into a chart or
+  a score, and changing a chart maker changes every day already played.
+- **Its look is the App Store's** (gray page, white cards, story cards,
+  pills, a frosted tab bar), not the lab's usual one-accent page. The lab
+  card's two colours are for the lab's wall only.
+- **Web push, a service worker and a schedule outside the lab**, as at
+  Overhead: `.github/workflows/eyeball-tick.yml` calls
+  `POST /eyeball/api/tick` every fifteen minutes, holds no secret, and
+  does nothing until it is on `main`.
+
+It was checked in a headless phone-size browser and **has not been tried
+on a real phone or against a real push service**. The next regular drop is
+still the opposite kind of the newest *daily* drop.
 
 ### Rebuilding the lost drops, one a day (Erik, 2026-11-21)
 

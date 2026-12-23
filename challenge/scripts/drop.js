@@ -12,7 +12,7 @@
  *
  * The one rule the guard adds (Erik's asks): an entry with `onAsk: true` in
  * lab.js was built on Erik's ask, outside the business/everyday alternation
- * (Inside Joke, Flight, As Filed, Fluent, Included, Overhead). It never counts as a date's daily
+ * (Inside Joke, Flight, As Filed, Fluent, Included, Overhead, Eyeball). It never counts as a date's daily
  * drop and is skipped when finding the newest daily drop. Every other entry
  * is a daily drop. So a date "has its drop" when some entry without
  * `onAsk` carries that date - nothing is read from comments.

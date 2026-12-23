@@ -1011,17 +1011,27 @@
       "wallMs": 787160,
       "exact": true,
       "note": "One builder session, in the cloud."
+    },
+    "eyeball": {
+      "in": 40000000,
+      "cached": null,
+      "out": 250000,
+      "agents": 2,
+      "agentMs": 7500000,
+      "wallMs": 6000000,
+      "exact": false,
+      "note": "One builder session in the cloud with one helper for the server, on Erik's ask, the same day as Overhead. It could not read its own transcript, so every figure here is an estimate."
     }
   },
   "totals": {
-    "in": 3636665766,
+    "in": 3676665766,
     "cached": 3440877109,
-    "out": 22660913,
-    "agents": 231,
-    "agentMs": 264498351,
-    "wallMs": 261642055,
-    "apps": 101,
-    "estimated": 36,
+    "out": 22910913,
+    "agents": 233,
+    "agentMs": 271998351,
+    "wallMs": 267642055,
+    "apps": 102,
+    "estimated": 37,
     "cachedShare": 0.9743
   }
 }
