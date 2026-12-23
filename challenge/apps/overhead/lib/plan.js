@@ -39,12 +39,15 @@ function timeText(d, tz) {
 const passCache = new Map();
 const PASS_HOURS = 240; // ten days
 
-async function passesFor(p) {
+/** `only`: a list of satellite numbers, when the caller wants fewer than
+ *  everything followed (alerts never ask for Hubble, which saves a third
+ *  of the sums for a place nobody has opened the page for). */
+async function passesFor(p, only) {
   const { sats, key } = await feeds.satellites();
   const now = clock.now();
   const hour = Math.floor(now / 3600000) * 3600000;
   const out = [];
-  for (const s of sats.filter((x) => x.followed)) {
+  for (const s of sats.filter((x) => x.followed && (!only || only.includes(x.id)))) {
     const ck = `${s.id}:${p.lat},${p.lon}:${key}:${hour}`;
     let list = passCache.get(ck);
     if (!list) {

@@ -27,6 +27,7 @@ const plan = require('./lib/plan');
 const push = require('./lib/push');
 const alerts = require('./lib/alerts');
 const feeds = require('./lib/feeds');
+const core = require('./public/overhead-core');
 
 const PORT = process.env.PORT || 8080;
 const clock = plan.clock;
@@ -99,7 +100,11 @@ function ipKey(req) {
   return ip;
 }
 const lim = (max, windowMs) => identityLib.createLimiter({ max, windowMs });
-const LIMITS = { readsPerIp: 120, readWindowMs: 10 * 60000, writesPerIp: 30, writeWindowMs: 10 * 60000, testsPerPhone: 3, testWindowMs: 3600000, phonesPerIp: 10, phoneWindowMs: 24 * 3600000 };
+// maxPhones: every phone with alerts on is worked through on each tick, a
+// second or so of sums for each new place each hour, inside one request. A
+// hundred is what that can carry; past it a new phone is told alerts are
+// full (everything else still works).
+const LIMITS = { readsPerIp: 120, readWindowMs: 10 * 60000, writesPerIp: 30, writeWindowMs: 10 * 60000, testsPerPhone: 3, testWindowMs: 3600000, phonesPerIp: 10, phoneWindowMs: 24 * 3600000, maxPhones: 100 };
 const reads = lim(LIMITS.readsPerIp, LIMITS.readWindowMs);
 const writes = lim(LIMITS.writesPerIp, LIMITS.writeWindowMs);
 const tests = lim(LIMITS.testsPerPhone, LIMITS.testWindowMs);
@@ -117,6 +122,8 @@ function tzFrom(src) {
   if (!plan.tzOk(tz)) throw httpError(400, 'That time zone could not be read.');
   return tz;
 }
+
+app.get(['/api/health', '/healthz'], (_req, res) => res.json({ ok: true, store: store.kind }));
 
 /* ------------------------------------------------------------------ *
  * The sky
@@ -137,6 +144,33 @@ app.get('/api/live', route('Could not work out the sky just now.', async (req, r
   const body = await plan.live(p);
   res.set('Cache-Control', 'private, max-age=30');
   res.json(body);
+}));
+
+// One pass as a calendar file. The page links here rather than building a
+// file itself: a phone's own browser knows what to do with a calendar file
+// it is served (iOS offers "Add to Calendar"), which is not true of one
+// made in the page. The pass is found again here - the caller names it by
+// satellite and start time, and gets the server's own numbers, never theirs.
+// Start times move by a second or two when new orbits are published, so the
+// nearest pass of that satellite within 90 seconds is the one meant.
+app.get('/api/pass.ics', route('Could not make that calendar entry.', async (req, res) => {
+  countRead(req);
+  const p = placeFrom(req.query);
+  const tz = tzFrom(req.query);
+  const sat = Number(req.query.sat);
+  const start = Date.parse(String(req.query.start || ''));
+  if (!Number.isInteger(sat) || !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d{1,3})?Z$/.test(String(req.query.start || '')) || !Number.isFinite(start)) throw httpError(400, 'That pass could not be read.');
+  let pass = null;
+  for (const x of await plan.passesFor(p)) {
+    if (x.sat !== sat) continue;
+    const off = Math.abs(Date.parse(x.start) - start);
+    if (off <= 90000 && (!pass || off < Math.abs(Date.parse(pass.start) - start))) pass = x;
+  }
+  if (!pass) throw httpError(404, 'That pass has gone by, or its time has moved. Open Overhead for the latest.');
+  res.set('Content-Type', 'text/calendar; charset=utf-8');
+  res.set('Content-Disposition', `inline; filename="${String(pass.short).toLowerCase().replace(/[^a-z0-9]/g, '') || 'station'}-pass.ics"`);
+  res.set('Cache-Control', 'private, max-age=300');
+  res.send(core.passIcs(pass, tz, clock.now()));
 }));
 
 /* ------------------------------------------------------------------ *
@@ -164,6 +198,12 @@ app.post('/api/push/subscribe', route('Could not turn alerts on.', async (req, r
   const id = push.subId(sub.endpoint);
   const now = new Date(clock.now()).toISOString();
   let isNew = false;
+  if (!(await store.get('subs', id))) {
+    // Counted only for a phone the server has not seen: a list of at most
+    // maxPhones + 1 documents.
+    const have = await store.list('subs', { limit: LIMITS.maxPhones + 1 });
+    if (have.length >= LIMITS.maxPhones) throw httpError(503, 'Alerts are full for now - Overhead is a trial with room for a limited number of phones. Everything else still works.');
+  }
   await store.transact('subs', id, (cur) => {
     if (!cur) {
       isNew = true;
@@ -208,7 +248,8 @@ app.post('/api/push/test', route('Could not send a test alert.', async (req, res
 }));
 
 // Called every ten minutes by .github/workflows/overhead-tick.yml. Safe for
-// anyone to call: it runs at most once a minute and never sends twice.
+// anyone to call: it runs at most once a minute and never sends twice. The
+// answer is counts only - nothing about any phone.
 app.post('/api/tick', route('Tick failed.', async (_req, res) => {
   const r = await alerts.tick();
   res.set('Cache-Control', 'no-store');

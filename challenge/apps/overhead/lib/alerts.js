@@ -5,7 +5,11 @@
 //     in sunlight, above 10 degrees) starting in `lead` minutes, and - with
 //     the phone's choices - it climbs to 30 degrees or more or is "good",
 //     the forecast hour has 60% cloud or less (unknown counts as clear),
-//     and it is not between midnight and 7 AM unless early ones are on;
+//     and it is not between midnight and 7 AM unless early ones are on.
+//     The check that sends these runs every ten minutes and can run late,
+//     so a pass is due from `lead` + 10 minutes out: the alert comes at
+//     least `lead` minutes ahead when the check is on time, never in a gap
+//     between two checks, and its title carries the clock time;
 //   - launch: a launch that is "Go" or "To Be Confirmed" lifts off within
 //     the next 35 minutes AND could be seen from the phone's place (dark
 //     there, and close enough to clear the horizon - sky.launchView);
@@ -22,8 +26,15 @@ const sky = require('./sky');
 
 const clock = plan.clock;
 let lastTick = 0;
+let cursor = 0;
 const MIN_GAP = 55 * 1000;
 const KEEP_SENT = 4 * 86400000;
+const SLACK = 10 * 60000; // the gap between two checks
+const STATIONS = [25544, 48274]; // Hubble is too faint to be worth an alert
+// One tick is one request, and a request must end. Past this it stops and
+// the next tick starts where this one left off.
+const BUDGET_MS = 40 * 1000;
+const timer = { now: () => Date.now() };
 
 function dirWords(d) { return sky.COMPASS_WORDS[d] || d; }
 
@@ -69,13 +80,13 @@ async function dueFor(sub, now) {
   const p = { lat: sub.lat, lon: sub.lon };
   const tz = sub.tz;
   if (pr.passes) {
-    const [list, cl] = await Promise.all([plan.passesFor(p), feeds.clouds(p.lat, p.lon)]);
+    const [list, cl] = await Promise.all([plan.passesFor(p, STATIONS), feeds.clouds(p.lat, p.lon)]);
     for (const x of list) {
-      if (x.sat === 20580) continue; // Hubble is too faint to be worth an alert
+      if (!STATIONS.includes(x.sat)) continue;
       const start = Date.parse(x.start);
-      const send = start - pr.lead * 60000;
-      // Due from `lead` minutes out until two minutes before it rises: a
-      // late tick still helps, a pass already up does not need a heads-up.
+      const send = start - pr.lead * 60000 - SLACK;
+      // Due from `lead` + 10 minutes out until two minutes before it rises:
+      // a late tick still helps, a pass already up does not need a heads-up.
       if (now < send || now > start - 2 * 60000) continue;
       if (pr.bright && x.maxEl < 30 && x.quality === 'faint') continue;
       if (pr.clear) {
@@ -115,10 +126,16 @@ async function tick() {
   const now = clock.now();
   if (now - lastTick < MIN_GAP) return { skipped: true };
   lastTick = now;
-  const subs = await store.list('subs', { limit: 500 });
+  const subs = (await store.list('subs', { limit: 500 })).sort((a, b) => String(a.id).localeCompare(String(b.id)));
   let sent = 0;
   let gone = 0;
-  for (const sub of subs) {
+  let done = 0;
+  const began = timer.now();
+  const from = subs.length ? cursor % subs.length : 0;
+  for (let k = 0; k < subs.length; k++) {
+    if (timer.now() - began > BUDGET_MS) { cursor = (from + k) % subs.length; break; }
+    const sub = subs[(from + k) % subs.length];
+    done++;
     let due;
     try { due = await dueFor(sub, now); } catch (e) { console.error('[overhead] tick: could not work out alerts'); continue; }
     const already = sub.sent || {};
@@ -139,12 +156,13 @@ async function tick() {
       }).catch(() => {});
     }
   }
-  return { ok: true, phones: subs.length, sent, gone };
+  if (done === subs.length) cursor = 0;
+  return { ok: true, phones: subs.length, checked: done, sent, gone };
 }
 
 // Firestore field names: no dots, no slashes.
 function safeKey(k) { return String(k).replace(/[^A-Za-z0-9_-]/g, '_').slice(0, 120); }
 
-function _reset() { lastTick = 0; }
+function _reset() { lastTick = 0; cursor = 0; }
 
-module.exports = { tick, dueFor, passMessage, launchMessage, showerMessage, safeKey, _reset };
+module.exports = { tick, dueFor, passMessage, launchMessage, showerMessage, safeKey, timer, BUDGET_MS, SLACK, _reset };

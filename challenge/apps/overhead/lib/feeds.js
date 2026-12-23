@@ -8,7 +8,10 @@
 //     to STOP on any non-200 answer rather than retry - so a failure here
 //     backs off for an hour and the last good copy is used.
 //   - Launch Library 2 (The Space Devs), upcoming launches. Its free tier is
-//     15 requests an hour per address, so it is read at most once an hour.
+//     15 requests an hour per address, so it is read once an hour - and
+//     every ten minutes (six an hour) while a launch that is "Go" or "To be
+//     confirmed" is within two hours: times slip and scrubs are called
+//     late, and an alert should not go out on an hour-old time.
 //   - Open-Meteo, hourly cloud cover for a place (rounded to ~10 km), kept
 //     for an hour per place.
 //
@@ -31,6 +34,7 @@ const METEO = 'https://api.open-meteo.com/v1/forecast';
 
 const TLE_TTL = 2 * 3600 * 1000;
 const LAUNCH_TTL = 3600 * 1000;
+const LAUNCH_TTL_SOON = 10 * 60 * 1000;
 const CLOUD_TTL = 3600 * 1000;
 const BACKOFF = 3600 * 1000;
 
@@ -54,19 +58,22 @@ async function getText(url, { timeoutMs = 8000 } = {}) {
 /**
  * One cached feed: memory first, then the store's copy, then the network -
  * but never the network inside `ttl` of the last fetch, nor within an hour
- * of a failure. A stale copy beats no copy.
+ * of a failure. A stale copy beats no copy. `ttl` is a number of
+ * milliseconds, or a function of the copy held (how long THAT copy is good
+ * for).
  */
 async function cached(key, ttl, load) {
   const now = clock.now();
+  const life = (doc) => (typeof ttl === 'function' ? ttl(doc.data) : ttl);
   const m = mem.get(key);
-  if (m && now - m.at < ttl) return m;
+  if (m && now - m.at < life(m)) return m;
   let doc = m || null;
   if (!doc) {
     try {
       const d = await store.get('cache', key);
       if (d && d.data) doc = { at: d.at, data: JSON.parse(d.data) };
     } catch (e) { /* the store being down must not take the page with it */ }
-    if (doc && now - doc.at < ttl) { mem.set(key, doc); return doc; }
+    if (doc && now - doc.at < life(doc)) { mem.set(key, doc); return doc; }
   }
   const failed = failedAt.get(key);
   if (failed && now - failed < BACKOFF) {
@@ -168,8 +175,21 @@ function slimLaunch(l) {
   };
 }
 
+/** How long a copy of the launch list is good for: ten minutes while one
+ *  that could still go is within two hours (or left within the last half
+ *  hour - a hold is announced late too), an hour otherwise. */
+function launchTtl(list) {
+  const now = clock.now();
+  const soon = (Array.isArray(list) ? list : []).some((l) => {
+    if (!l || !l.net || !['Go', 'TBC'].includes(l.status)) return false;
+    const left = Date.parse(l.net) - now;
+    return left < 2 * 3600 * 1000 && left > -30 * 60 * 1000;
+  });
+  return soon ? LAUNCH_TTL_SOON : LAUNCH_TTL;
+}
+
 async function launches() {
-  const c = await cached('launches', LAUNCH_TTL, async () => {
+  const c = await cached('launches', launchTtl, async () => {
     if (SAMPLE) return require('../data/sample').launches(clock.now());
     const text = await getText(`${LL2}?limit=15&hide_recent_previous=true`, { timeoutMs: 10000 });
     const j = JSON.parse(text);
@@ -207,4 +227,4 @@ function cloudAt(hours, t) {
 function _reset() { mem.clear(); failedAt.clear(); satCache = { at: 0, key: '', sats: [] }; }
 function _setFetch(f) { fetchImpl = f; }
 
-module.exports = { satellites, launches, clouds, cloudAt, FOLLOW, SAMPLE, clock, slimLaunch, _reset, _setFetch };
+module.exports = { satellites, launches, clouds, cloudAt, launchTtl, FOLLOW, SAMPLE, clock, slimLaunch, UA, _reset, _setFetch };
