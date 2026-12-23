@@ -139,10 +139,15 @@
     }
   }
   let liveBusy = false;
+  let liveTried = 0;
+  // Asked for from the drawing loop, so it holds itself back: one request
+  // at a time, and never two within ten seconds whatever the answer was (no
+  // signal, an empty sky) - or a failure would be asked again every frame.
   async function loadLive() {
-    if (!state.place || liveBusy) return;
+    if (!state.place || liveBusy || Date.now() - liveTried < 10000) return;
     const asked = state.place;
     liveBusy = true;
+    liveTried = Date.now();
     try {
       const data = await api('GET', `api/live?lat=${asked.lat}&lon=${asked.lon}`);
       if (state.place !== asked) return;
@@ -721,7 +726,8 @@
 
     // Satellites, moved along the track the server sent.
     if (L) {
-      let stale = true;
+      // Stale: there were satellites, and the clock has run off the end of every track.
+      let stale = L.sats.length > 0;
       for (const s of L.sats) {
         const p = C.trackAt(s.track, L.t0, L.step, t);
         if (p) stale = false;
@@ -1090,7 +1096,7 @@
     ls.set(PLACE_KEY, state.place);
     ls.del(SKY_KEY);
     state.sky = null; state.skyAt = 0; state.skyErr = '';
-    state.live = null; state.liveAt = 0;
+    state.live = null; state.liveAt = 0; liveTried = 0;
     sky.pos = null;
     if (sheetOpen()) closeSheet(); else render();
     loadSky();
