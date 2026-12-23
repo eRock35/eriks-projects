@@ -25,10 +25,10 @@ const SUBJECT = 'https://challenge.strongtechnicalconsulting.com/overhead/';
 const PUSH_HOSTS = [/^web\.push\.apple\.com$/, /^fcm\.googleapis\.com$/, /^updates\.push\.services\.mozilla\.com$/, /^[a-z0-9-]+\.notify\.windows\.com$/, /^android\.googleapis\.com$/];
 
 function endpointOk(endpoint) {
+  if (typeof endpoint !== 'string' || endpoint.length > 1000) return false;
   let u;
-  try { u = new URL(String(endpoint)); } catch (e) { return false; }
+  try { u = new URL(endpoint); } catch (e) { return false; }
   if (u.protocol !== 'https:' || u.port || u.username || u.password) return false;
-  if (String(endpoint).length > 1000) return false;
   return PUSH_HOSTS.some((re) => re.test(u.hostname));
 }
 
@@ -43,7 +43,7 @@ function cleanSubscription(s) {
   if (!endpointOk(s.endpoint)) return null;
   if (typeof keys.p256dh !== 'string' || typeof keys.auth !== 'string') return null;
   if (!B64URL.test(keys.p256dh) || !B64URL.test(keys.auth) || keys.p256dh.length > 120 || keys.auth.length > 40) return null;
-  return { endpoint: String(s.endpoint), keys: { p256dh: keys.p256dh, auth: keys.auth } };
+  return { endpoint: s.endpoint, keys: { p256dh: keys.p256dh, auth: keys.auth } };
 }
 
 const DEFAULT_PREFS = { passes: true, bright: true, clear: true, early: false, lead: 15, launches: true, showers: true };

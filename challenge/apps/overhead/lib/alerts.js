@@ -13,7 +13,7 @@
 //   - launch: a launch that is "Go" or "To Be Confirmed" lifts off within
 //     the next 35 minutes AND could be seen from the phone's place (dark
 //     there, and close enough to clear the horizon - sky.launchView);
-//   - shower: it is the evening (7 to 10 PM) of a major meteor shower's
+//   - shower: it is the evening (7 to 11 PM) of a major meteor shower's
 //     usual peak night.
 // Every alert has a key; the keys sent are kept on the phone's record for
 // four days, so a tick that runs twice sends nothing twice.

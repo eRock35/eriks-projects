@@ -10,6 +10,9 @@ const clock = feeds.clock;
  *  worked out or kept: pass times do not change over that distance, and the
  *  server never holds where someone is more exactly than that. */
 function place(lat, lon) {
+  // A number, or a number as text. Number([34]) is 34 and Number('') is 0.
+  const plain = (v) => typeof v === 'number' || (typeof v === 'string' && v.trim() !== '');
+  if (!plain(lat) || !plain(lon)) return null;
   const la = Number(lat);
   const lo = Number(lon);
   if (!Number.isFinite(la) || !Number.isFinite(lo) || la < -85 || la > 85 || lo < -180 || lo > 180) return null;

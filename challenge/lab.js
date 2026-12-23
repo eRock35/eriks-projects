@@ -1863,6 +1863,36 @@ const APPS = [
     audience: 'Anyone hosting a shared meal - Christmas dinner, a potluck, a street party, a family barbecue',
     status: 'testing',
   },
+  {
+    // Built on Erik's ask (late on 2026-12-22 his time, the 23rd by the
+    // lab's UTC dates): a phone-first app to keep on the Home Screen, with
+    // push alerts, the idea left to the builder. An everyday one: the
+    // space station flies over most towns a few evenings a month, brighter
+    // than any star, and almost nobody knows to look up. The next regular
+    // drop is still the opposite kind of the newest DAILY drop, not of
+    // this one.
+    slug: 'overhead',
+    name: 'Overhead',
+    // The satellite (U+1F6F0), on no other card.
+    emoji: '\u{1F6F0}\u{FE0F}',
+    // Stroll's rule, relaxed as at Odo: 20+ in CIE Lab from every card
+    // whose own test demands 20 of every other card, and otherwise the
+    // colours FARTHEST from every card. This card's floor is 12.7. A
+    // twilight violet, #9747ff: 12.8 (12.76) from Settle, the nearest. A
+    // night plum, #2c0023: 12.8 (12.80) from Champ, the nearest. White
+    // text holds 4.51:1 and 18.56:1. The app's one accent is the violet.
+    color: '#9747ff',
+    color2: '#2c0023',
+    dropped: '2026-12-23',
+    tagline: 'The sky over you, live: the space station, tonight’s planets and launches you can see.',
+    blurb: 'For anyone who has looked up at a bright light gliding across the sky and wondered what it was. Pick your town and Overhead works out, for your spot on Earth, every time the International Space Station and China’s Tiangong will cross your sky in the next ten days while it is dark where you are and the station is still in sunlight: the time, where it rises, how high it climbs, how bright it should be and what the cloud forecast says. It shows where the station is right now, tonight’s Moon and planets and when each is at its best, a map of the sky that turns with your phone’s compass, rocket launches you could actually see from your yard, and the next meteor shower. Put it on your Home Screen and it sends an alert about fifteen minutes before a bright pass on a clear night. Free, no sign-in, no AI: orbits from CelesTrak, launches from The Space Devs, cloud from Open-Meteo, and the sums done here. Your place is rounded to about a kilometre and stays on your phone unless you turn alerts on.',
+    features: ['Every visible pass of the space stations for ten days: when, where to look, how bright', 'An alert on your phone about 15 minutes before a bright pass on a clear night', 'Tonight’s Moon and planets, and a sky map that follows your compass', 'Rocket launches you could see from your yard, and the next meteor shower'],
+    audience: 'Anyone who looks up: parents with curious kids, backyard stargazers, people within sight of a Florida launch',
+    status: 'testing',
+    // Built on Erik's ask, outside the business/everyday alternation:
+    // never counts as its date's daily drop (scripts/drop.js guard).
+    onAsk: true,
+  },
 ];
 
 function slugs() { return APPS.map((a) => a.slug); }

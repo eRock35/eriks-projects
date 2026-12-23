@@ -13,7 +13,7 @@
 //     confirmed" is within two hours: times slip and scrubs are called
 //     late, and an alert should not go out on an hour-old time.
 //   - Open-Meteo, hourly cloud cover for a place (rounded to ~10 km), kept
-//     for an hour per place.
+//     for an hour per place - in memory only, never in the store.
 //
 // With OVERHEAD_SAMPLE_FEEDS=1 (tests, a laptop with no network) every feed
 // answers from data/sample.js instead and says so (`sample: true`), and the
@@ -37,6 +37,7 @@ const LAUNCH_TTL = 3600 * 1000;
 const LAUNCH_TTL_SOON = 10 * 60 * 1000;
 const CLOUD_TTL = 3600 * 1000;
 const BACKOFF = 3600 * 1000;
+const MEM_MAX = 400;
 
 const clock = { now: () => Date.now() };
 const mem = new Map(); // key -> { at, data }
@@ -60,39 +61,51 @@ async function getText(url, { timeoutMs = 8000 } = {}) {
  * but never the network inside `ttl` of the last fetch, nor within an hour
  * of a failure. A stale copy beats no copy. `ttl` is a number of
  * milliseconds, or a function of the copy held (how long THAT copy is good
- * for).
+ * for). `memoryOnly`: never written to the store - the cloud forecast is
+ * keyed by a place, and nothing about a place is stored unless a phone has
+ * turned alerts on.
  */
-async function cached(key, ttl, load) {
+async function cached(key, ttl, load, { memoryOnly = false, name = key } = {}) {
   const now = clock.now();
   const life = (doc) => (typeof ttl === 'function' ? ttl(doc.data) : ttl);
   const m = mem.get(key);
   if (m && now - m.at < life(m)) return m;
   let doc = m || null;
-  if (!doc) {
+  if (!doc && !memoryOnly) {
     try {
       const d = await store.get('cache', key);
       if (d && d.data) doc = { at: d.at, data: JSON.parse(d.data) };
     } catch (e) { /* the store being down must not take the page with it */ }
-    if (doc && now - doc.at < life(doc)) { mem.set(key, doc); return doc; }
+    if (doc && now - doc.at < life(doc)) { keep(key, doc); return doc; }
   }
   const failed = failedAt.get(key);
   if (failed && now - failed < BACKOFF) {
-    if (doc) mem.set(key, doc);
+    if (doc) keep(key, doc);
     return doc;
   }
   try {
     const data = await load();
     const fresh = { at: now, data };
-    mem.set(key, fresh);
+    keep(key, fresh);
     failedAt.delete(key);
-    store.set('cache', key, { at: now, data: JSON.stringify(data) }).catch(() => {});
+    if (!memoryOnly) store.set('cache', key, { at: now, data: JSON.stringify(data) }).catch(() => {});
     return fresh;
   } catch (e) {
     failedAt.set(key, now);
-    console.error(`[overhead] feed ${key} failed: ${e && e.message ? e.message : 'error'}`);
-    if (doc) mem.set(key, doc);
+    if (failedAt.size > MEM_MAX) failedAt.delete(failedAt.keys().next().value);
+    // `name`, never the key: a cloud forecast's key holds a place.
+    console.error(`[overhead] feed ${name} failed: ${e && e.message ? e.message : 'error'}`);
+    if (doc) keep(key, doc);
     return doc;
   }
+}
+
+/** Held in memory, the newest MEM_MAX of them: one per place asked about
+ *  would otherwise grow for as long as the instance lives. */
+function keep(key, doc) {
+  mem.delete(key);
+  mem.set(key, doc);
+  while (mem.size > MEM_MAX) mem.delete(mem.keys().next().value);
 }
 
 /* ------------------------------------------------------------------ *
@@ -148,8 +161,11 @@ async function satellites() {
 function slimLaunch(l) {
   const pad = l.pad || {};
   const loc = pad.location || {};
-  const lat = Number(pad.latitude !== undefined ? pad.latitude : loc.latitude);
-  const lon = Number(pad.longitude !== undefined ? pad.longitude : loc.longitude);
+  // A pad with no position has none: Number(null) is 0, which is a real place.
+  const has = (v) => v !== undefined && v !== null && String(v).trim() !== '';
+  const num = (v) => (has(v) ? Number(v) : NaN);
+  const lat = num(has(pad.latitude) ? pad.latitude : loc.latitude);
+  const lon = num(has(pad.longitude) ? pad.longitude : loc.longitude);
   const mission = l.mission || {};
   const conf = (l.rocket && l.rocket.configuration) || {};
   const vids = Array.isArray(mission.vid_urls) ? mission.vid_urls : (Array.isArray(l.vid_urls) ? l.vid_urls : []);
@@ -169,8 +185,8 @@ function slimLaunch(l) {
     orbit: (mission.orbit && (mission.orbit.name || mission.orbit.abbrev)) || null,
     pad: pad.name || null,
     place: loc.name || null,
-    lat: Number.isFinite(lat) ? lat : null,
-    lon: Number.isFinite(lon) ? lon : null,
+    lat: Number.isFinite(lat) && Number.isFinite(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180 ? lat : null,
+    lon: Number.isFinite(lat) && Number.isFinite(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180 ? lon : null,
     watch,
   };
 }
@@ -213,8 +229,9 @@ async function clouds(lat, lon) {
     const j = JSON.parse(await getText(url));
     const t = (j.hourly && j.hourly.time) || [];
     const cc = (j.hourly && j.hourly.cloud_cover) || [];
-    return t.map((s, i) => [s * 1000, Math.round(Number(cc[i]))]).filter((x) => Number.isFinite(x[1]));
-  });
+    // An hour with no figure stays unknown: Number(null) is 0, which would read as a clear sky.
+    return t.map((s, i) => [Number(s) * 1000, cc[i] === null || cc[i] === undefined || cc[i] === '' ? NaN : Math.round(Number(cc[i]))]).filter((x) => Number.isFinite(x[0]) && Number.isFinite(x[1]) && x[1] >= 0 && x[1] <= 100);
+  }, { memoryOnly: true, name: 'clouds' });
   return { at: c ? c.at : 0, hours: c ? c.data : [], sample: SAMPLE };
 }
 
@@ -227,4 +244,4 @@ function cloudAt(hours, t) {
 function _reset() { mem.clear(); failedAt.clear(); satCache = { at: 0, key: '', sats: [] }; }
 function _setFetch(f) { fetchImpl = f; }
 
-module.exports = { satellites, launches, clouds, cloudAt, launchTtl, FOLLOW, SAMPLE, clock, slimLaunch, UA, _reset, _setFetch };
+module.exports = { satellites, launches, clouds, cloudAt, launchTtl, FOLLOW, SAMPLE, clock, slimLaunch, UA, MEM_MAX, _reset, _setFetch, _held: () => mem.size };

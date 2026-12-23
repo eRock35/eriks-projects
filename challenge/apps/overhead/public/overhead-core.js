@@ -28,9 +28,11 @@
    *  anywhere - the server's own rule (lib/plan.js `place`), applied on the
    *  phone first so a finer position never leaves it. */
   function roundPlace(lat, lon) {
+    // A number, or a number as text. Number([34]) is 34 and Number('') is 0.
+    const plain = (v) => typeof v === 'number' || (typeof v === 'string' && v.trim() !== '');
+    if (!plain(lat) || !plain(lon)) return null;
     const la = Number(lat);
     const lo = Number(lon);
-    if (lat === null || lon === null || lat === '' || lon === '') return null;
     if (!Number.isFinite(la) || !Number.isFinite(lo) || la < -85 || la > 85 || lo < -180 || lo > 180) return null;
     return { lat: Math.round(la * 100) / 100, lon: Math.round(lo * 100) / 100 };
   }
@@ -374,23 +376,32 @@
    * ---------------------------------------------------------------- */
 
   /** When a launch is, as exactly as its publisher says it knows: a time
-   *  ("Tomorrow 8:12 PM"), an hour ("Tomorrow, around 8 PM"), a day, or
-   *  only a month. A date that is not set to the minute is never shown as
-   *  if it were. */
+   *  ("Tomorrow 8:12 PM"), an hour ("Tomorrow, around 8 PM"), a day, a
+   *  month or only a year. A date that is not set to the minute is never
+   *  shown as if it were. `top` and `sub` say the same in two short lines,
+   *  for a list. */
   function launchWhen(l, tz, now) {
-    if (!l || !l.net || !Number.isFinite(ms(l.net))) return { text: 'No date yet', exact: false, level: 'none' };
+    if (!l || !l.net || !Number.isFinite(ms(l.net))) return { text: 'No date yet', exact: false, level: 'none', top: 'TBD', sub: '' };
     const prec = String(l.precision || '').toLowerCase();
-    if (prec === 'second' || prec === 'minute') return { text: whenText(l.net, tz, now), exact: true, level: 'minute' };
+    const at = new Date(ms(l.net));
+    // "Tomorrow", or "Dec 26" - the day without its weekday, for a narrow column.
+    const day = dayLabel(l.net, tz, now).replace(/^[A-Z][a-z]{2}, /, '');
+    if (prec === 'second' || prec === 'minute') return { text: whenText(l.net, tz, now), exact: true, level: 'minute', top: timeText(l.net, tz), sub: day };
     if (prec === 'hour') {
-      const d = dayLabel(l.net, tz, now);
-      const hour = fmt(tz, { hour: 'numeric' }).format(new Date(ms(l.net))).replace(/\u202f/g, ' ');
-      return { text: `${d}, around ${hour}`, exact: false, level: 'hour' };
+      const hour = fmt(tz, { hour: 'numeric' }).format(at).replace(/\u202f/g, ' ');
+      return { text: `${dayLabel(l.net, tz, now)}, around ${hour}`, exact: false, level: 'hour', top: `~${hour}`, sub: day };
     }
-    if (/^(month|quarter|half|year)/.test(prec) || /quarter|half/.test(prec)) {
-      return { text: `${fmt(tz, { month: 'long', year: 'numeric' }).format(new Date(ms(l.net)))}, no day set`, exact: false, level: 'month' };
+    // A quarter, a half or a year: the date it carries is only the end of
+    // that stretch, so its month would be a guess. The year is not.
+    if (/quarter|half|year|decade/.test(prec)) {
+      const year = fmt(tz, { year: 'numeric' }).format(at);
+      return { text: `${year}, no date set`, exact: false, level: 'year', top: year, sub: 'no date yet' };
+    }
+    if (/month|week/.test(prec)) {
+      return { text: `${fmt(tz, { month: 'long', year: 'numeric' }).format(at)}, no day set`, exact: false, level: 'month', top: fmt(tz, { month: 'short' }).format(at), sub: 'no day yet' };
     }
     const d = dayLabel(l.net, tz, now);
-    return { text: `${d === 'Tonight' ? 'Today' : d}, time not set`, exact: false, level: 'day' };
+    return { text: `${d === 'Tonight' ? 'Today' : d}, time not set`, exact: false, level: 'day', top: shortDate(l.net, tz), sub: 'time not set' };
   }
 
   /** Could this launch be seen from here, and why or why not, in a line.
@@ -700,7 +711,7 @@
   function cloudHours(hours, from, to) {
     const a = ms(from);
     const b = ms(to);
-    return (hours || []).filter((h) => Array.isArray(h) && h[0] + HOUR > a && h[0] < b && Number.isFinite(Number(h[1])));
+    return (hours || []).filter((h) => Array.isArray(h) && h[0] + HOUR > a && h[0] < b && h[1] !== null && h[1] !== '' && Number.isFinite(Number(h[1])));
   }
   /** One plain line for a stretch of forecast hours, or '' with none. */
   function cloudSummary(list) {

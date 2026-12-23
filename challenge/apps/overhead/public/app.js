@@ -393,11 +393,9 @@
     const w = C.launchWhen(l, TZ, t);
     const v = C.launchViewText(l, w);
     const st = C.launchStatus(l);
-    const top = w.level === 'minute' ? C.timeText(l.net, TZ) : w.level === 'hour' ? `~${new Intl.DateTimeFormat('en-US', { timeZone: TZ, hour: 'numeric' }).format(new Date(l.net)).replace(/\u202f/g, ' ')}` : w.level === 'none' ? 'TBD' : C.shortDate(l.net, TZ);
-    const sub = w.level === 'minute' || w.level === 'hour' ? C.dayLabel(l.net, TZ, t).replace(/^(Sat|Sun|Mon|Tue|Wed|Thu|Fri), /, '') : w.level === 'day' ? 'time not set' : w.level === 'month' ? 'no day yet' : '';
     const tone = st.tone === 'good' ? 's-good' : st.tone === 'warn' ? 's-warn' : st.tone === 'bad' ? 's-bad' : 's-quiet';
     return `<li><button type="button" class="item" data-act="launch" data-id="${esc(l.id)}">
-      <span class="when num">${esc(top)}<small>${esc(sub)}</small></span>
+      <span class="when num">${esc(w.top)}<small>${esc(w.sub)}</small></span>
       <span class="grow"><span class="t">${esc(l.rocket || l.name)}</span><span class="s">${esc([l.mission, l.place || l.pad].filter(Boolean).join(' · '))}</span><span class="chips mt8">${v.see ? '<span class="chip s-acc">You could see it</span>' : ''}<span class="chip ${tone}">${esc(st.label)}</span></span></span>
       ${CHEV}</button></li>`;
   }
@@ -1281,7 +1279,7 @@
         ${err}
         <button type="button" class="btn ghost block mt24" data-act="alert-test"${a.busy ? ' disabled' : ''}>Send a test alert</button>
         <button type="button" class="btn danger block" data-act="alerts-off"${a.busy ? ' disabled' : ''}>Turn alerts off</button>
-        <p class="muted small mt16">An alert can arrive a few minutes early or late - it is sent by a check that runs every ten minutes. Each one says the clock time. This phone’s push address, your place to about a kilometre and these choices are kept so alerts can be sent; turning alerts off deletes them.</p>`;
+        <p class="muted small mt16">Alerts are sent by a check that runs every ten minutes, so one can come up to ten minutes sooner than you asked - or later, if a check runs late. Each one says the clock time. This phone’s push address, your place to about a kilometre and these choices are kept so alerts can be sent; turning alerts off deletes them.</p>`;
     } else if (st === 'install') {
       body = `<p>On an iPhone, alerts work once Overhead is on your Home Screen.</p>${installSteps()}`;
     } else if (st === 'blocked') {
@@ -1289,7 +1287,7 @@
     } else if (st === 'unsupported') {
       body = `<p>This browser can’t receive alerts. On a phone, add Overhead to your Home Screen and open it from there.</p>${installSteps()}`;
     } else {
-      body = `<p>I’ll send a notification ${a.prefs.lead} minutes before the space station makes a bright pass over ${esc(state.place.name)} on a clear night, before a rocket launch you could see from there, and on the evening of a meteor shower’s peak.</p>
+      body = `<p>I’ll send a notification about ${a.prefs.lead} minutes before the space station makes a bright pass over ${esc(state.place.name)} on a clear night, before a rocket launch you could see from there, and on the evening of a meteor shower’s peak.</p>
         ${err}
         <button type="button" class="btn block" data-act="alerts-on"${a.busy ? ' disabled' : ''}>${a.busy ? 'Turning on…' : 'Turn on alerts'}</button>
         <p class="muted small mt16">Your phone will ask whether Overhead may send notifications. You choose which alerts you get after that, and can turn them off here at any time. No account, no email.</p>`;
@@ -1314,7 +1312,7 @@
         <li>The dot map: Natural Earth. City names and positions: GeoNames (geonames.org), CC BY 4.0.</li>
       </ul>
       <h3>What is kept</h3>
-      <p class="small">Your place, your choices and the last sky this phone saw stay on this phone. Each time the page asks for your sky it sends your place rounded to about a kilometre; the server does not keep it. If you turn alerts on, it keeps this phone’s push address, that rounded place, your time zone and your alert choices until you turn them off.</p>
+      <p class="small">Your place, your choices and the last sky this phone saw stay on this phone. Each time the page asks for your sky it sends your place rounded to about a kilometre; the server works the sky out and does not store the place. For the cloud forecast the server asks Open-Meteo about an area roughly 10 km across, not your spot. If you turn alerts on, the server keeps this phone’s push address, that rounded place, your time zone and your alert choices until you turn them off.</p>
       ${standalone() ? '' : '<button type="button" class="btn ghost block" data-act="install">Add to my Home Screen</button>'}
       <a class="btn ghost block" href="../">More from The Challenge Lab</a>`);
   }

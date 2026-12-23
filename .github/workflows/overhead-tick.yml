@@ -1,0 +1,49 @@
+name: Overhead tick
+
+# Overhead (challenge/apps/overhead) sends its alerts - "the space station
+# flies over at 6:23 PM" - from one endpoint, POST /overhead/api/tick. The
+# lab keeps no timers: it is billed per request and nothing runs between
+# requests. So this calls the endpoint every ten minutes.
+#
+# It holds no secret and needs none. The endpoint is safe for anyone to
+# call: it runs at most once a minute, sends each alert once, and answers
+# with counts only. GitHub starts a schedule late when it is busy, often by
+# several minutes, and now and then skips one; Overhead allows for that (an
+# alert is due from ten minutes before the time a phone asked for, see
+# apps/overhead/CLAUDE.md), and a skipped run only means the next one sends.
+#
+# A schedule runs from the default branch only, so this does nothing until
+# it is on main. A 404 means Overhead is not deployed (not yet, or retired)
+# and is not a failure: nobody should get an email every ten minutes for
+# that. Any other answer but 200 fails the run.
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: overhead-tick
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    name: Ask Overhead to send what is due
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: POST /overhead/api/tick
+        run: |
+          code=$(curl --silent --show-error --max-time 90 --retry 2 --retry-delay 5 \
+            --output answer.json --write-out '%{http_code}' \
+            -X POST -H 'Content-Type: application/json' -d '{}' \
+            https://challenge.strongtechnicalconsulting.com/overhead/api/tick)
+          echo "HTTP $code"
+          if [ "$code" = "404" ]; then
+            echo "Overhead is not deployed here. Nothing to do."
+            exit 0
+          fi
+          head -c 300 answer.json; echo
+          [ "$code" = "200" ]

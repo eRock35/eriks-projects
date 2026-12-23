@@ -222,9 +222,11 @@ button.item { width: 100%; background: none; border: 0; text-align: left; }
 .steps b { font-weight: 600; }
 
 /* ---- the next pass: one big answer ---- */
+/* A page's own heading: its name and one line under it. */
+.g-head { margin: 0 0 4px; }
 .next { padding: 18px 18px 16px; }
 .next .k { margin: 0; font-size: var(--t5); font-weight: 600; color: var(--muted); }
-.next .what { margin: 2px 0 0; font-size: clamp(1.625rem, 7.4vw, 2.25rem); font-weight: 750; letter-spacing: -.03em; line-height: 1.1; }
+.next .what { margin: 2px 0 0; font-size: clamp(1.625rem, 7.4vw, 2.25rem); font-weight: 750; letter-spacing: -.03em; line-height: 1.1; text-wrap: balance; }
 .next .count { margin: 6px 0 0; font-size: var(--t2); font-weight: 650; letter-spacing: -.02em; color: var(--link); }
 .next .how { margin: 10px 0 0; color: var(--muted); font-size: var(--t4); }
 .next .chips { margin-top: 12px; }
@@ -298,7 +300,7 @@ button.item { width: 100%; background: none; border: 0; text-align: left; }
 .toast { position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 70; max-width: calc(100vw - 32px); padding: 12px 18px; border-radius: 999px; background: var(--text); color: var(--bg); font-size: var(--t4); font-weight: 600; box-shadow: var(--shadow-float); text-align: center; }
 .kv { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 8px 0 0; font-size: var(--t4); }
 .kv dt { color: var(--muted); }
-.kv dd { font-weight: 600; text-align: right; overflow-wrap: anywhere; }
+.kv dd { font-weight: 600; text-align: right; overflow-wrap: anywhere; text-wrap: balance; }
 .note { border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; margin-top: 14px; font-size: var(--t4); color: var(--muted); }
 .note.good { border-color: var(--good-bg); background: var(--good-bg); color: var(--good); font-weight: 600; }
 .note.warn { border-color: var(--warn-bg); background: var(--warn-bg); color: var(--warn); font-weight: 600; }

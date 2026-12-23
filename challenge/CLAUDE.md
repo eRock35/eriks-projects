@@ -74,7 +74,8 @@ from `main`.
 2. Add its entry to `lab.js` (name, emoji, two colours, drop date, tagline,
    blurb, four features, audience, `status: 'testing'`), appended at the end.
    An app built on Erik's ask, outside the alternation, also carries
-   `onAsk: true` (Inside Joke, Flight, As Filed, Fluent, Included): it never
+   `onAsk: true` (Inside Joke, Flight, As Filed, Fluent, Included,
+   Overhead): it never
    counts as its date's daily drop (`npm run drop:guard`, `scripts/drop.js`).
 3. Record what it cost to build (see "Build stats" below):
    `python3 scripts/token-ledger.py --stats <slug> <builder transcript.jsonl>`
@@ -200,6 +201,35 @@ A list lives on one phone until it is shared by a link; read
 `apps/included/CLAUDE.md` ("The data") before touching that. The next
 regular drop is still the opposite kind of the newest *daily* drop
 (Cutoff, business), so 2026-12-14 is an everyday day.
+
+### Overhead, on Erik's ask (2026-12-23)
+
+Erik asked for a phone-first app to keep on his Home Screen, with push
+notifications, and left the idea to the builder. It was built as
+**Overhead** with `onAsk: true`, dated 2026-12-23 (he asked late on the
+22nd his time, the 23rd by the lab's UTC dates), outside the alternation
+like the ones above: where the space station is right now, every pass of
+it you could see from your own spot in the next ten days, tonight's Moon
+and planets, a sky map that follows the compass, launches visible from
+where you stand, and an alert before each. No model is called and there
+is no key or cost. Three things in it are new to the lab, so read
+`apps/overhead/CLAUDE.md` before touching them:
+
+- **Web push and a service worker.** A phone that turns alerts on is kept
+  as its browser's push address, a place rounded to about a kilometre and
+  its choices (`overhead_subs`), and forgotten when it turns them off.
+- **A schedule outside the lab.** The lab keeps no timers, so alerts go
+  out from `POST /overhead/api/tick`, which
+  `.github/workflows/overhead-tick.yml` calls every ten minutes. It holds
+  no secret, and does nothing until it is on `main`.
+- **Three public feeds read by the server** (CelesTrak, Launch Library 2,
+  Open-Meteo), each on its publisher's own terms, and three pinned
+  libraries (`satellite.js`, `astronomy-engine`, `web-push`).
+
+It was built and tested on sample data in a sandbox that could not reach
+those feeds, and **has not been tried on a real phone**: its notes list
+what to look at first. The next regular drop is still the opposite kind
+of the newest *daily* drop.
 
 ### Rebuilding the lost drops, one a day (Erik, 2026-11-21)
 

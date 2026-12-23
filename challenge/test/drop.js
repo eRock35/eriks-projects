@@ -51,13 +51,13 @@ const app = (slug, dropped, extra = {}) => ({
 // --- the real registry ---
 {
   const asks = LAB.APPS.filter((a) => a.onAsk).map((a) => a.slug);
-  assert.deepStrictEqual(asks, ['insidejoke', 'flight', 'asfiled', 'fluent', 'included'], 'the apps built on Erik\'s ask, as challenge/CLAUDE.md lists them');
+  assert.deepStrictEqual(asks, ['insidejoke', 'flight', 'asfiled', 'fluent', 'included', 'overhead'], 'the apps built on Erik\'s ask, as challenge/CLAUDE.md lists them');
   assert.ok(LAB.APPS.every((a) => a.onAsk === undefined || a.onAsk === true));
   const src = read('lab.js');
   const holidays = D.parseHolidays(read('CLAUDE.md'));
   assert.strictEqual(D.guard(LAB.APPS, '2026-12-12', { source: src, holidays }).exists, true, 'Carol is 2026-12-12\'s drop');
   assert.strictEqual(D.guard(LAB.APPS, '2026-10-02', { source: src, holidays }).todays[0].slug, 'boxed');
-  ok('the real lab.js: five on-ask apps, and dates with drops have them');
+  ok('the real lab.js: six on-ask apps, and dates with drops have them');
   // Every holiday date in the table is a real date.
   assert.ok(Object.keys(holidays).length >= 28 && Object.keys(holidays).every(D.isDay));
   ok('the holiday table parses');

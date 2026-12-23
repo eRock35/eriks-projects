@@ -98,6 +98,12 @@ function fixed(x, width, places) {
 function ommToTle(r) {
   const cat = String(parseInt(r.NORAD_CAT_ID, 10));
   if (!/^\d{1,5}$/.test(cat)) throw new Error('catalog number does not fit a TLE');
+  // Six numbers make an orbit. One that is missing or not a number would be
+  // printed as "NaN" and read back as an orbit that is never anywhere.
+  for (const k of ['MEAN_MOTION', 'ECCENTRICITY', 'INCLINATION', 'RA_OF_ASC_NODE', 'ARG_OF_PERICENTER', 'MEAN_ANOMALY']) {
+    if (r[k] === null || r[k] === undefined || String(r[k]).trim() === '' || !Number.isFinite(Number(r[k]))) throw new Error('bad elements');
+  }
+  if (!(Number(r.MEAN_MOTION) > 0 && Number(r.MEAN_MOTION) < 20) || !(Number(r.ECCENTRICITY) >= 0 && Number(r.ECCENTRICITY) < 1)) throw new Error('bad elements');
   // Parsed by hand: Date would drop the microseconds CelesTrak publishes.
   const em = /^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d):(\d\d(?:\.\d+)?)Z?$/.exec(String(r.EPOCH).trim());
   if (!em) throw new Error('bad epoch');
@@ -560,7 +566,7 @@ function nextShowers(date, n, localDate) {
     for (const s of SHOWERS) {
       const iso = `${yr}-${String(s.month).padStart(2, '0')}-${String(s.day).padStart(2, '0')}`;
       if (iso < today) continue;
-      // The Moon at about 3 AM UTC after the peak evening - late evening in the Americas.
+      // The Moon at 5 AM UTC after the peak evening - around midnight in the eastern Americas.
       const at = new Date(Date.UTC(yr, s.month - 1, s.day + 1, 5, 0, 0));
       const ill = Astronomy.Illumination(Astronomy.Body.Moon, at).phase_fraction;
       all.push({ ...s, night: iso, moonIllum: Math.round(ill * 100), moonlight: ill > 0.6 ? 'bright' : ill > 0.3 ? 'some' : 'dark' });
