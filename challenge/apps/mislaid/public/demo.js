@@ -21,7 +21,7 @@
     ['bag', 'Grey tote with a gym kit in it', 'Office', true, 26 * 24, '', '', 0],
     ['wear', 'One black leather glove, left hand', 'Lost property box', true, 31 * 24, '', '', 0],
     ['phone', 'White, pink case, sticker of a cat', 'Safe', true, 64, 'back', 'unlocked', 40],
-    ['wallet', 'Brown leather, coins and a train ticket', 'Safe', false, 90, 'back', 'described', 66],
+    ['wallet', 'Brown leather, coins and a bus pass', 'Safe', false, 90, 'back', 'described', 66],
     ['coat', 'Green parka, fur hood', 'Coat rail, office', true, 34 * 24, 'gone', 'charity', 70],
   ];
   function make(now) {
