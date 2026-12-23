@@ -1001,16 +1001,26 @@
       "wallMs": 6300000,
       "exact": false,
       "note": "Two builder sessions in the cloud, on Erik's ask: the first was stopped after a quarter of an hour and handed its work to the second. Neither could read its own transcript, so every figure here is an estimate."
+    },
+    "mislaid": {
+      "in": 8684283,
+      "cached": 8280875,
+      "out": 78895,
+      "agents": 1,
+      "agentMs": 787160,
+      "wallMs": 787160,
+      "exact": true,
+      "note": "One builder session, in the cloud."
     }
   },
   "totals": {
-    "in": 3627981483,
-    "cached": 3432596234,
-    "out": 22582018,
-    "agents": 230,
-    "agentMs": 263711191,
-    "wallMs": 260854895,
-    "apps": 100,
+    "in": 3636665766,
+    "cached": 3440877109,
+    "out": 22660913,
+    "agents": 231,
+    "agentMs": 264498351,
+    "wallMs": 261642055,
+    "apps": 101,
     "estimated": 36,
     "cachedShare": 0.9743
   }
