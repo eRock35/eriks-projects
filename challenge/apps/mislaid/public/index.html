@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mislaid - the lost property book</title>
+  <meta name="description" content="A lost property book for a bar, a café or a venue: log what is handed in, show a board that gives nothing away, hand it back, and know what is past its keep-by date. Free, no sign-in, no AI.">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Mislaid">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <a class="skip" href="#main" id="skip">Skip to the page</a>
+  <header class="top">
+    <div class="top-in">
+      <a class="brand" href="./" data-act="home"><span class="mark" aria-hidden="true"></span>Mislaid</a>
+      <nav class="topnav" id="topnav" aria-label="Mislaid" hidden>
+        <button type="button" data-act="tab" data-tab="held">Held</button>
+        <button type="button" data-act="tab" data-tab="log">Gone</button>
+        <button type="button" data-act="tab" data-tab="board">Board</button>
+        <button type="button" data-act="tab" data-tab="more">More</button>
+      </nav>
+      <div class="top-end">
+        <a class="lablink" href="../">The Lab</a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabbar" id="tabbar" aria-label="Mislaid" hidden>
+    <button type="button" data-act="tab" data-tab="held"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 8.500h15v10.500h-15zM4.500 8.500l2-3.500h11l2 3.500M10 12.500h4"/></svg><span>Held</span></button>
+    <button type="button" data-act="tab" data-tab="log"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><span>Gone</span></button>
+    <button type="button" data-act="tab" data-tab="board"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 5.500h15v10h-15zM12 15.500v4M8.500 19.500h7"/></svg><span>Board</span></button>
+    <button type="button" data-act="tab" data-tab="more"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="1.200"/><circle cx="12" cy="12" r="1.200"/><circle cx="18" cy="12" r="1.200"/></svg><span>More</span></button>
+  </nav>
+
+  <main class="wrap" id="main" tabindex="-1"></main>
+
+  <div class="sheet-back" id="sheetBack" hidden></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Dialog" hidden></div>
+  <div class="vh" id="live" aria-live="polite"></div>
+
+  <script src="mislaid-core.js"></script>
+  <script src="demo.js"></script>
+  <script src="verify-banner.js" data-mount="api/auth" defer></script>
+  <script src="app.js"></script>
+</body>
+</html>

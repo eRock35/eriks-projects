@@ -1893,6 +1893,33 @@ const APPS = [
     // never counts as its date's daily drop (scripts/drop.js guard).
     onAsk: true,
   },
+  {
+    // The 2026-12-23 drop: a business one (Platter, the day before, was
+    // an everyday drop; Overhead, dated today, was built on Erik's ask
+    // and does not count). No holiday in the table, nothing spiking in
+    // Friction, and the ideas inbox was not read (the session had no
+    // token). Party season: every bar has a drawer of phones, scarves
+    // and single gloves, and a notebook nobody can read.
+    slug: 'mislaid',
+    name: 'Mislaid',
+    // The scarf (U+1F9E3), on no other card.
+    emoji: '\u{1F9E3}',
+    // Stroll's rule, relaxed as at Odo: 20+ in CIE Lab from every card
+    // whose own test demands 20 of every other card, and otherwise the
+    // colours FARTHEST from every card. This card's floor is 12.1. A
+    // mulberry, #58003e: 12.4 (12.38) from Waterfall, the nearest. A
+    // teal, #18828c: 12.2 (12.17) from Waterfall, the nearest. White
+    // text holds 14.15:1 and 4.55:1. The app's one accent is the
+    // mulberry.
+    color: '#58003e',
+    color2: '#18828c',
+    dropped: '2026-12-23',
+    tagline: 'The lost property book, sorted: log it, show a board that gives nothing away, hand it back.',
+    blurb: 'For the bar, café, gym or venue with a drawer of phones, scarves and single gloves and a notebook nobody can read - in the week of the year most of it is left behind. Log what is handed in with a few taps: what kind of thing, a description for staff, and where you put it. Put the book on a link and every staff phone keeps the same one, so the Tuesday shift can find what the Saturday shift logged. The same link has a second half for the public: a board that says “a phone, found Saturday evening” and nothing more - never the description, and nothing at all about the wallets and cards you keep off it - so whoever asks has to describe what they lost. Hand it back and note how they showed it was theirs: described it, unlocked it, showed ID. After the days you choose, what nobody came for is flagged to go to charity or the police. Free, no sign-in, no AI. It keeps no names and no phone numbers, and it contacts nobody.',
+    features: ['Log a found thing in a few taps: what, a description, where you put it', 'A public board that shows the kind and the day - never the description', 'Hand it back with how they proved it was theirs', 'What is past your keep-by days, flagged to move on'],
+    audience: 'Bars, pubs, cafés, gyms, venues, schools and offices - anywhere things get left behind',
+    status: 'testing',
+  },
 ];
 
 function slugs() { return APPS.map((a) => a.slug); }

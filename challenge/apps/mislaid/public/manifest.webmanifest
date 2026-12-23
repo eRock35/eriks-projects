@@ -1,0 +1,10 @@
+{
+  "name": "Mislaid",
+  "short_name": "Mislaid",
+  "description": "The lost property book: log it, show a board that gives nothing away, hand it back.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
