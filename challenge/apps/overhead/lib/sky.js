@@ -134,6 +134,27 @@ function satFromOmm(r) {
   return { id: Number(r.NORAD_CAT_ID), name: String(r.OBJECT_NAME || '').trim(), epoch: r.EPOCH, rec, tle: [l1, l2] };
 }
 
+/** satrec from the two printed lines, as a second source hands them over.
+ *  They must be the named satellite's own lines, whole, with good checksums:
+ *  what comes back from someone else's service is checked before SGP4 sees it. */
+function satFromTle(id, name, line1, line2) {
+  if (typeof line1 !== 'string' || typeof line2 !== 'string') throw new Error('bad elements');
+  const a = line1.trimEnd();
+  const b = line2.trimEnd();
+  if (a.length !== 69 || b.length !== 69 || !/^1 [\x20-\x7e]+$/.test(a) || !/^2 [\x20-\x7e]+$/.test(b)) throw new Error('bad elements');
+  const cat = String(id).padStart(5, '0');
+  if (a.slice(2, 7) !== cat || b.slice(2, 7) !== cat) throw new Error('elements for another satellite');
+  if (checksum(a.slice(0, 68)) !== a[68] || checksum(b.slice(0, 68)) !== b[68]) throw new Error('bad checksum');
+  const yy = Number(a.slice(18, 20));
+  const days = Number(a.slice(20, 32));
+  if (!/^\d\d$/.test(a.slice(18, 20)) || !Number.isFinite(days) || days < 1 || days >= 367) throw new Error('bad epoch');
+  const rec = satellite.twoline2satrec(a, b);
+  if (rec.error) throw new Error(`SGP4 refused the elements (${rec.error})`);
+  // Two-digit years: 57 to 99 are the 1900s, as everyone who prints these lines agrees.
+  const epoch = new Date(Date.UTC(yy < 57 ? 2000 + yy : 1900 + yy, 0, 1) + (days - 1) * 86400000).toISOString();
+  return { id: Number(id), name: String(name || '').trim(), epoch, rec, tle: [a, b] };
+}
+
 /* ------------------------------------------------------------------ *
  * The Sun, from astronomy-engine
  * ------------------------------------------------------------------ */
@@ -576,7 +597,7 @@ function nextShowers(date, n, localDate) {
 }
 
 module.exports = {
-  parseOmmCsv, ommToTle, satFromOmm, checksum, expField, ndotField,
+  parseOmmCsv, ommToTle, satFromOmm, satFromTle, checksum, expField, ndotField,
   look, sunlit, magnitude, passes, track, groundTrack, quality,
   moon, planets, night, bodiesNow, sunAlt, sunVectorKm,
   launchView, distanceKm, bearing, compass, COMPASS_WORDS,

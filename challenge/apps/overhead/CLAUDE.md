@@ -132,8 +132,8 @@ star atlas prints them. If that ever changes, `project` is the one place.
 
 ## The feeds: `lib/feeds.js`
 
-Three public feeds, fetched by the server only, each asked the way its
-publisher asks to be asked:
+Three public feeds (and a second source for one of them, below), fetched
+by the server only, each asked the way its publisher asks to be asked:
 
 | Feed | What | How often |
 | --- | --- | --- |
@@ -149,11 +149,39 @@ place and a clear sky (both were bugs the tests found).
 
 `OVERHEAD_SAMPLE_FEEDS=1` answers all three from `data/sample.js` and the
 page shows "Sample data". It **throws on Cloud Run**. The build sandbox
-could not reach any of the three hosts, so every screenshot and test here
-ran on sample data: **the live feeds have not been read by this code from
-a real network.** Their shapes were taken from the publishers' documents.
-First thing to check after a deploy: open the page and see no "Sample
-data" ribbon, passes listed, and "Orbits from CelesTrak, read N min ago".
+could not reach any of the hosts, so every screenshot and test here ran on
+sample data.
+
+### What the first deploy found (2026-12-23)
+
+Launch Library 2 and Open-Meteo answered Cloud Run and read correctly.
+**CelesTrak did not answer at all**: both requests hung until they were
+given up on. CelesTrak firewalls addresses it has had too many bad requests
+from, and Cloud Run calls out from addresses shared with every other Google
+customer. With no orbits there were no passes, and the page said "None in
+the next 10 days" - a claim nobody had checked. Two fixes, the same day:
+
+- **A second source for the stations.** While CelesTrak has given no copy
+  under a day old, `feeds.satellites()` asks for the two printed lines of
+  the three followed satellites: the TLE API (`tle.ivanstanojevic.me`, all
+  three) and Where the ISS at? (`api.wheretheiss.at`, the ISS only), each
+  satellite from the first that has good lines for it, kept six hours
+  (`cache/tle-backup`). Both republish CelesTrak's sets. `sky.satFromTle`
+  checks what comes back before SGP4 sees it: both lines whole, the right
+  catalog number, good checksums, an epoch no more than fourteen days old.
+  The bright satellites of the sky map (group VISUAL) have no second source;
+  with CelesTrak silent the map shows the stations, the Moon and planets.
+  `feeds.elementsFrom` in the answer is `celestrak` or `backup`, and the
+  page's credit says which.
+- **No orbits is said as no orbits.** When nothing could be read
+  (`feeds.elementsAt` is null) the first card and the Passes screen say
+  "Can't reach the orbit data right now", never that no pass is coming.
+
+**Neither second source has been read from Cloud Run by this code yet**:
+the same check applies after the next deploy - open the page, pick a
+place, and see passes listed and "Orbits from CelesTrak, by way of a second
+service that republishes them". If both are silent too, the page says so.
+A feed asked for twice inside one answer is now asked once (`flying`).
 
 ## Alerts
 

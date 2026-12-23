@@ -108,7 +108,7 @@ async function tonight(p, tz) {
     clouds: cloudsAhead,
     launches,
     showers: sky.nextShowers(now, 3, (d) => localDate(d, tz)),
-    feeds: { elementsAt: sat.at ? new Date(sat.at).toISOString() : null, launchesAt: ln.at ? new Date(ln.at).toISOString() : null, cloudsAt: cl.at ? new Date(cl.at).toISOString() : null },
+    feeds: { elementsAt: sat.at ? new Date(sat.at).toISOString() : null, elementsFrom: sat.at ? sat.from || 'celestrak' : null, launchesAt: ln.at ? new Date(ln.at).toISOString() : null, cloudsAt: cl.at ? new Date(cl.at).toISOString() : null },
   };
 }
 

@@ -305,8 +305,20 @@
     return `<button type="button" class="btn" data-act="alerts">${BELL}Alert me</button>`;
   }
 
+  /** Were any orbits read? With none there is nothing to say about passes -
+   *  and "none coming" would be a claim nobody checked. */
+  function orbitsRead(s) { return Boolean(s && s.feeds && s.feeds.elementsAt); }
+  const NO_ORBITS = 'Passes are worked out from the stations’ published orbits, and the services that publish them aren’t answering right now. I’ll keep trying - look again in a little while.';
+
   function nextCard(s, t) {
     const up = C.nextUp(s.passes, t);
+    if (!orbitsRead(s)) {
+      return `<section class="card next">
+        <p class="k">Next visible pass</p>
+        <h1 class="what">Can’t reach the orbit data right now</h1>
+        <p class="how">${NO_ORBITS} The Moon, the planets and the launches below are current.</p>
+      </section>`;
+    }
     if (!up) {
       return `<section class="card next">
         <p class="k">Next visible pass</p>
@@ -435,7 +447,7 @@
     const f = (s && s.feeds) || {};
     const t = now();
     const bits = [];
-    if (f.elementsAt) bits.push(`Orbits from CelesTrak, read ${C.ago(t - Date.parse(f.elementsAt))}.`);
+    if (f.elementsAt) bits.push(`Orbits from CelesTrak${f.elementsFrom === 'backup' ? ', by way of a second service that republishes them' : ''}, read ${C.ago(t - Date.parse(f.elementsAt))}.`);
     if (f.launchesAt) bits.push('Launches from The Space Devs.');
     if (f.cloudsAt) bits.push('Cloud forecast from Open-Meteo.');
     return `<footer class="foot">
@@ -485,7 +497,7 @@
         <button type="button" data-act="pass-mode" data-mode="best" aria-pressed="${ui.passMode === 'best'}">Worth a look</button>
         <button type="button" data-act="pass-mode" data-mode="all" aria-pressed="${ui.passMode === 'all'}">All ${all.length ? `(${all.length})` : ''}</button>
       </div>
-      ${body || `<p class="empty">${none}</p>`}
+      ${body || `<p class="empty">${orbitsRead(s) ? none : NO_ORBITS}</p>`}
       <p class="muted small mt24">ISS, China’s Tiangong and the Hubble telescope. “Very bright” and “bright” are estimates from how far away it is and how the Sun lights it; cloud is the forecast for the hour it starts, where the forecast reaches.</p>
       ${foot(s)}`;
   }
@@ -1310,7 +1322,7 @@
       <p class="small">A pass is listed when three things are true at once: the station is more than 10° above your horizon, the Sun is at least 6° below it (your sky is dark), and the station itself is still in sunlight. That is why passes come just after dusk and just before dawn - and why one can fade out in mid-sky, as the station slips into Earth’s shadow.</p>
       <h3>Where the numbers come from</h3>
       <ul class="credits">
-        <li>Orbits: CelesTrak (celestrak.org), refreshed every two hours. Positions by SGP4.</li>
+        <li>Orbits: CelesTrak (celestrak.org), refreshed every two hours. When it does not answer, the stations’ orbits come by way of the TLE API (tle.ivanstanojevic.me) or Where the ISS at? (wheretheiss.at), which republish CelesTrak’s. Positions by SGP4.</li>
         <li>Launches: The Space Devs’ Launch Library 2 (thespacedevs.com).</li>
         <li>Cloud forecast: Open-Meteo (open-meteo.com), CC BY 4.0.</li>
         <li>Sun, Moon and planets: the astronomy-engine library.</li>
