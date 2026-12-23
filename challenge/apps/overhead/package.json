@@ -1,0 +1,20 @@
+{
+  "name": "overhead",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "OVERHEAD_DEV_MOUNT=/overhead OVERHEAD_MEMORY=1 OVERHEAD_SAMPLE_FEEDS=1 PORT=8201 node server.js",
+    "test": "REQUIRE_VERIFIED_FOR_FREE_AI=0 OVERHEAD_MEMORY=1 OVERHEAD_SAMPLE_FEEDS=1 node test/run.js"
+  },
+  "dependencies": {
+    "@google-cloud/firestore": "^7.10.0",
+    "@simplewebauthn/server": "^14.0.2",
+    "astronomy-engine": "2.1.19",
+    "express": "^4.19.2",
+    "satellite.js": "5.0.0",
+    "web-push": "3.6.7"
+  }
+}
