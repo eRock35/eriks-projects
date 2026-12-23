@@ -65,7 +65,8 @@ phone and server must agree to the last digit.
 100 lost per 0.5 of r; average within 1, then over 20; share within 1, then
 over 24; trend within 1.5, then over 25; count within max(1, 3%), then by
 how many times over or under, measured from the band's edge, zero at 80%
-out. Grades: Bullseye 97+, Sharp 85+, Near 65+, Wide 35+, Miss. Day titles:
+out. Grades: Bullseye 97+, Sharp 85+, Near 65+, Wide 35+, Miss; a result's
+squares follow them (green for Sharp or better, yellow, orange, white). Day titles:
 Eagle eye 470+, Sharp eye 420+, Good eye 350+, Fair eye 250+, Squinting.
 
 ## What is kept, and where

@@ -365,7 +365,9 @@
 
   function grade(s) { return s >= 97 ? 'Bullseye' : s >= 85 ? 'Sharp' : s >= 65 ? 'Near' : s >= 35 ? 'Wide' : 'Miss'; }
   function title(total) { return total >= 470 ? 'Eagle eye' : total >= 420 ? 'Sharp eye' : total >= 350 ? 'Good eye' : total >= 250 ? 'Fair eye' : 'Squinting'; }
-  function square(s) { return s >= 90 ? '\u{1F7E9}' : s >= 70 ? '\u{1F7E8}' : s >= 40 ? '\u{1F7E7}' : '\u2B1C'; }
+  // A square says the same as the grade: green for Sharp or better, yellow
+  // for Near, orange for Wide, white for a Miss.
+  function square(s) { return s >= 85 ? '\u{1F7E9}' : s >= 65 ? '\u{1F7E8}' : s >= 35 ? '\u{1F7E7}' : '\u2B1C'; }
 
   const signed = (v, d) => `${v > 0 ? '+' : v < 0 ? '\u2212' : ''}${Math.abs(v).toFixed(d)}`;
   const tidy = (v) => (Number.isInteger(v) ? String(v) : v.toFixed(1));

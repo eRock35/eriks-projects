@@ -252,7 +252,9 @@ test('a day’s answers are scored round by round, in the day’s order - five n
 test('the words: a grade for a chart, a title for a day, a square for each score, a value said the chart’s way, and one true line about what the chart showed', () => {
   assert.deepStrictEqual([100, 97, 96, 85, 84, 65, 64, 35, 34, 0].map(C.grade), ['Bullseye', 'Bullseye', 'Sharp', 'Sharp', 'Near', 'Near', 'Wide', 'Wide', 'Miss', 'Miss']);
   assert.deepStrictEqual([500, 470, 469, 420, 419, 350, 349, 250, 249, 0].map(C.title), ['Eagle eye', 'Eagle eye', 'Sharp eye', 'Sharp eye', 'Good eye', 'Good eye', 'Fair eye', 'Fair eye', 'Squinting', 'Squinting']);
-  assert.deepStrictEqual([100, 90, 89, 70, 69, 40, 39, 0].map(C.square).join(''), '\u{1F7E9}\u{1F7E9}\u{1F7E8}\u{1F7E8}\u{1F7E7}\u{1F7E7}\u2B1C\u2B1C');
+  assert.deepStrictEqual([100, 85, 84, 65, 64, 35, 34, 0].map(C.square).join(''), '\u{1F7E9}\u{1F7E9}\u{1F7E8}\u{1F7E8}\u{1F7E7}\u{1F7E7}\u2B1C\u2B1C');
+  // A square is green exactly when the grade is Sharp or better, and so on down.
+  for (let v = 0; v <= 100; v++) assert.strictEqual(C.square(v), { Bullseye: '\u{1F7E9}', Sharp: '\u{1F7E9}', Near: '\u{1F7E8}', Wide: '\u{1F7E7}', Miss: '\u2B1C' }[C.grade(v)], String(v));
   assert.deepStrictEqual([C.say({ type: 'link' }, 0.62), C.say({ type: 'link' }, -0.8), C.say({ type: 'link' }, 0), C.say({ type: 'link' }, -0.83, true), C.say({ type: 'share' }, 41), C.say({ type: 'share' }, 58.2), C.say({ type: 'count' }, 137), C.say({ type: 'mean' }, 36.5), C.say({ type: 'trend' }, 60)], ['r = +0.62', 'r = \u22120.80', 'r = 0.00', '\u22120.83', '41%', '58.2%', '137', '36.5', '60']);
   assert.deepStrictEqual([0.05, 0.2, -0.45, 0.7, -0.9].map(C.linkWords), ['no real link', 'weak, rising', 'moderate, falling', 'strong, rising', 'very strong, falling']);
   const [mean, count, trend, link, share] = C.daily(1);
