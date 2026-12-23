@@ -605,6 +605,104 @@ test('CelesTrak is asked the way it asks to be: two small groups, compressed, wi
   } finally { await new Promise((r) => setTimeout(r, 20)); for (const k of ['tle-stations', 'tle-visual']) await store.remove('cache', k); }
 });
 
+test('when CelesTrak does not answer, the stations’ orbits come from a second source - each satellite’s own lines, whole and checked - and CelesTrak takes over again when it is back; with no source at all the page says it cannot reach the orbits, never that no pass is coming', async () => {
+  const KEYS = ['tle-stations', 'tle-visual', 'tle-backup'];
+  // What the rest of the run left in the store is put back at the end.
+  const before = {};
+  for (const k of KEYS) { before[k] = await store.get('cache', k); await store.remove('cache', k); }
+  const putBack = async () => {
+    await new Promise((r) => setTimeout(r, 20));
+    for (const k of KEYS) { await store.remove('cache', k); if (before[k]) { const { id: _id, ...doc } = before[k]; await store.set('cache', k, doc); } }
+  };
+  const lines = (id) => sky.ommToTle(sample.omm.STATIONS.concat(sample.omm.VISUAL).find((r) => Number(r.NORAD_CAT_ID) === id));
+  const iss = lines(25544), css = lines(48274), hst = lines(20580);
+  // The lines as a second source hands them over, read back the same.
+  const back = sky.satFromTle(25544, 'International Space Station', iss[0], iss[1]);
+  assert.deepStrictEqual([back.id, back.tle, back.epoch.slice(0, 13)], [25544, iss, '2026-12-22T12']);
+  near(sky.look(back, new Date(T0), HOME).altKm, sky.look(sky.satFromOmm(sample.omm.STATIONS[0]), new Date(T0), HOME).altKm, 0.001, 'the same orbit either way');
+  // Lines for another satellite, a line cut short, a changed digit, something that is not a line at all.
+  const flip = (l) => `${l.slice(0, 30)}${l[30] === '5' ? '6' : '5'}${l.slice(31)}`;
+  for (const [a, b] of [[css[0], css[1]], [iss[0], css[1]], [iss[0].slice(0, 60), iss[1]], [flip(iss[0]), iss[1]], [iss[0], flip(iss[1])], [null, iss[1]], [iss[0], 42], ['<html>', '<html>'], [iss[1], iss[0]]]) {
+    assert.throws(() => sky.satFromTle(25544, 'ISS', a, b), /elements|checksum|epoch|SGP4/);
+  }
+
+  const { f, net, tick } = liveFeeds();
+  f.clock.now = () => base0;
+  let base0 = T0 + 2 * HOUR;
+  const move = (ms) => { base0 += ms; };
+  try {
+  assert.deepStrictEqual(f.BACKUPS.map((b) => [b.name, b.ids, b.url(25544)]), [
+    ['tle-api', [25544, 48274, 20580], 'https://tle.ivanstanojevic.me/api/tle/25544'],
+    ['wheretheiss', [25544], 'https://api.wheretheiss.at/v1/satellites/25544/tles'],
+  ]);
+  // CelesTrak hangs. The first source has Tiangong, hands over someone else's lines for the ISS and nothing for Hubble; the second has the ISS.
+  net.answer = (url) => {
+    if (url.includes('celestrak.org')) return Object.assign(new Error('This operation was aborted'), { name: 'AbortError' });
+    if (url === 'https://tle.ivanstanojevic.me/api/tle/48274') return { status: 200, body: JSON.stringify({ satelliteId: 48274, name: 'CSS (TIANHE)', line1: css[0], line2: css[1] }) };
+    if (url === 'https://tle.ivanstanojevic.me/api/tle/25544') return { status: 200, body: JSON.stringify({ satelliteId: 25544, name: 'ISS (ZARYA)', line1: css[0], line2: css[1] }) };
+    if (url === 'https://api.wheretheiss.at/v1/satellites/25544/tles') return { status: 200, body: JSON.stringify({ id: '25544', name: 'iss', line1: iss[0], line2: `${iss[1]}\r` }) };
+    return { status: 404, body: '{"response":{"message":"Unable to find record"}}' };
+  };
+  let got;
+  const logged = await quiet(async () => { got = await f.satellites(); });
+  assert.deepStrictEqual(logged, ['[overhead] feed tle-stations failed: This operation was aborted', '[overhead] feed tle-visual failed: This operation was aborted']);
+  assert.deepStrictEqual(got.sats.map((s) => [s.id, s.short, s.followed]).sort(), [[25544, 'ISS', true], [48274, 'Tiangong', true]]);
+  assert.deepStrictEqual([got.from, got.at, got.sample], ['backup', base0, false]);
+  assert.deepStrictEqual(got.sats.find((s) => s.id === 25544).tle, iss, 'the ISS flies on its own lines, not the ones handed over for it');
+  assert.deepStrictEqual(net.calls.map((c) => c.url).sort(), [
+    'https://api.wheretheiss.at/v1/satellites/25544/tles',
+    'https://celestrak.org/NORAD/elements/gp.php?GROUP=STATIONS&FORMAT=CSV',
+    'https://celestrak.org/NORAD/elements/gp.php?GROUP=VISUAL&FORMAT=CSV',
+    'https://tle.ivanstanojevic.me/api/tle/20580',
+    'https://tle.ivanstanojevic.me/api/tle/25544',
+    'https://tle.ivanstanojevic.me/api/tle/48274',
+  ]);
+  for (const c of net.calls) assert.ok(c.signal && c.headers['User-Agent'] === f.UA);
+  // Passes can be worked out from them.
+  assert.ok(sky.passes(got.sats.find((s) => s.id === 25544), HOME, new Date(T0), 48, { stdMag: -1.8 }).length >= 1);
+  // Nobody is asked again inside the hour (CelesTrak) or six hours (the second source).
+  move(50 * MIN);
+  await f.satellites();
+  assert.strictEqual(net.calls.length, 6);
+  // CelesTrak is back: its copy is the one used, and the second source is left alone.
+  move(15 * MIN);
+  net.answer = (url) => (url.includes('celestrak.org') ? { status: 200, body: csvOf(/GROUP=STATIONS/.test(url) ? sample.omm.STATIONS : sample.omm.VISUAL) } : { status: 500, body: '' });
+  const live = await f.satellites();
+  assert.deepStrictEqual([live.from, live.at, live.sats.length], ['celestrak', base0, sample.omm.VISUAL.length + 2]);
+  assert.strictEqual(net.calls.length, 8);
+  assert.ok(net.calls.slice(6).every((c) => c.url.includes('celestrak.org')));
+  // A day on with CelesTrak silent again, its copy has gone old: the second source is asked for the stations once more.
+  move(25 * HOUR);
+  net.answer = (url) => (url.includes('celestrak.org') ? { status: 403, body: '' } : url.endsWith('/api/tle/25544') ? { status: 200, body: JSON.stringify({ line1: iss[0], line2: iss[1] }) } : { status: 404, body: '' });
+  let old;
+  await quiet(async () => { old = await f.satellites(); });
+  assert.deepStrictEqual([old.from, old.at], ['backup', base0]);
+  assert.strictEqual(old.sats.filter((s) => s.id === 25544).length, 1, 'one ISS, not two');
+  assert.strictEqual(old.sats.length, sample.omm.VISUAL.length + 2, 'the rest of the sky carries on from the last copy');
+  } finally { await new Promise((r) => setTimeout(r, 20)); for (const k of KEYS) await store.remove('cache', k); }
+
+  // Elements more than two weeks old are not flown on: the lines are from December 22.
+  const late = liveFeeds();
+  late.f.clock.now = () => T0 + 20 * DAY;
+  late.net.answer = (url) => (url.includes('celestrak.org') ? { status: 403, body: '' } : { status: 200, body: JSON.stringify({ line1: iss[0], line2: iss[1] }) });
+  let none;
+  const said = await quiet(async () => { none = await late.f.satellites(); });
+  assert.deepStrictEqual([none.sats, none.at], [[], 0]);
+  assert.deepStrictEqual(said, ['[overhead] feed tle-stations failed: HTTP 403', '[overhead] feed tle-visual failed: HTTP 403', '[overhead] feed tle-backup failed: no second source answered']);
+  await putBack();
+
+  // What a phone is told. With orbits: where they came from. Without: that they could not be reached.
+  const c = client();
+  const sky1 = (await c('GET', '/api/tonight?lat=33.95&lon=-84.55&tz=America%2FNew_York')).data;
+  assert.deepStrictEqual([typeof sky1.feeds.elementsAt, sky1.feeds.elementsFrom], ['string', 'celestrak']);
+  const page = read('public/app.js');
+  const card = page.slice(page.indexOf('function nextCard('), page.indexOf('function nextCard(') + 900);
+  assert.ok(card.indexOf('if (!orbitsRead(s))') > 0 && card.indexOf('if (!orbitsRead(s))') < card.indexOf('if (!up)'), 'no orbits is said before "none coming" can be');
+  assert.ok(card.includes('Can’t reach the orbit data right now') && !/None in the next 10 days[\s\S]*orbitsRead/.test(card));
+  assert.ok(/orbitsRead\(s\) \? none : NO_ORBITS/.test(page), 'the passes screen says the same');
+  assert.ok(/function orbitsRead\(s\) \{ return Boolean\(s && s\.feeds && s\.feeds\.elementsAt\); \}/.test(page));
+});
+
 test('launches: read once an hour, and every ten minutes while one that could go is within two hours; only what the page shows is kept, and a "watch" link only from a short list of sites', async () => {
   await store.remove('cache', 'launches');
   const { f, net, tick, now } = liveFeeds();
@@ -1434,7 +1532,10 @@ test('the shared account is mounted like every lab app’s - and nothing in Over
   const server = read('server.js');
   assert.ok(server.includes("mountPath: '/api/auth'") && !/requireUser|requireAuth|req\.user\b/.test(server));
   for (const d of await store.list('subs', { limit: 500 })) await store.remove('subs', d.id);
-  // A busy evening of looking: three places, every read the page makes.
+  // A busy evening of looking: three places, every read the page makes -
+  // from a cold start, so the feeds are read and their copies kept.
+  feeds._reset();
+  plan._reset();
   for (const q of [Q, 'lat=40.7128&lon=-74.006&tz=America%2FNew_York', 'lat=51.5074&lon=-0.1278&tz=Europe%2FLondon']) {
     const v = client();
     for (const p of ['/api/tonight', '/api/live']) assert.strictEqual((await v('GET', `${p}?${q}`, undefined, { 'User-Agent': 'TestPhone/1.0', Cookie: 'who=me' })).status, 200);

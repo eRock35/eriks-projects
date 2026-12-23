@@ -37,11 +37,26 @@ const LAUNCH_TTL = 3600 * 1000;
 const LAUNCH_TTL_SOON = 10 * 60 * 1000;
 const CLOUD_TTL = 3600 * 1000;
 const BACKOFF = 3600 * 1000;
+// A second way to the same orbits. CelesTrak turns some addresses away
+// without an answer - the shared ones Cloud Run calls out from among them,
+// the day Overhead shipped - and with no orbits there are no passes and no
+// alerts. Two free services republish CelesTrak's element sets as the two
+// printed lines: the TLE API (all three satellites followed here) and Where
+// the ISS at? (the ISS alone). They are asked only while CelesTrak has given
+// no copy under a day old, and only for the satellites followed by name.
+const BACKUPS = [
+  { name: 'tle-api', ids: [25544, 48274, 20580], url: (id) => `https://tle.ivanstanojevic.me/api/tle/${id}` },
+  { name: 'wheretheiss', ids: [25544], url: (id) => `https://api.wheretheiss.at/v1/satellites/${id}/tles` },
+];
+const BACKUP_TTL = 6 * 3600 * 1000;
+const CELESTRAK_GOOD_FOR = 24 * 3600 * 1000;
+const ELEMENTS_MAX_AGE = 14 * 86400000; // older than this and SGP4 is guessing
 const MEM_MAX = 400;
 
 const clock = { now: () => Date.now() };
 const mem = new Map(); // key -> { at, data }
 const failedAt = new Map(); // feed -> when it last failed
+const flying = new Map(); // feed -> the request for it that is out right now
 let fetchImpl = (...a) => fetch(...a);
 
 async function getText(url, { timeoutMs = 8000 } = {}) {
@@ -83,21 +98,30 @@ async function cached(key, ttl, load, { memoryOnly = false, name = key } = {}) {
     if (doc) keep(key, doc);
     return doc;
   }
-  try {
-    const data = await load();
-    const fresh = { at: now, data };
-    keep(key, fresh);
-    failedAt.delete(key);
-    if (!memoryOnly) store.set('cache', key, { at: now, data: JSON.stringify(data) }).catch(() => {});
-    return fresh;
-  } catch (e) {
-    failedAt.set(key, now);
-    if (failedAt.size > MEM_MAX) failedAt.delete(failedAt.keys().next().value);
-    // `name`, never the key: a cloud forecast's key holds a place.
-    console.error(`[overhead] feed ${name} failed: ${e && e.message ? e.message : 'error'}`);
-    if (doc) keep(key, doc);
-    return doc;
-  }
+  // One request at a time for a feed: a page that needs the same feed twice
+  // in one answer waits for the first asking, and does not ask again.
+  if (flying.has(key)) return flying.get(key);
+  const going = (async () => {
+    try {
+      const data = await load();
+      const fresh = { at: now, data };
+      keep(key, fresh);
+      failedAt.delete(key);
+      if (!memoryOnly) store.set('cache', key, { at: now, data: JSON.stringify(data) }).catch(() => {});
+      return fresh;
+    } catch (e) {
+      failedAt.set(key, now);
+      if (failedAt.size > MEM_MAX) failedAt.delete(failedAt.keys().next().value);
+      // `name`, never the key: a cloud forecast's key holds a place.
+      console.error(`[overhead] feed ${name} failed: ${e && e.message ? e.message : 'error'}`);
+      if (doc) keep(key, doc);
+      return doc;
+    } finally {
+      flying.delete(key);
+    }
+  })();
+  flying.set(key, going);
+  return going;
 }
 
 /** Held in memory, the newest MEM_MAX of them: one per place asked about
@@ -124,17 +148,44 @@ let satCache = { at: 0, key: '', sats: [] };
 
 async function loadGroup(group) {
   if (SAMPLE) return require('../data/sample').omm[group] || [];
-  const text = await getText(`${CELESTRAK}?GROUP=${group}&FORMAT=CSV`);
+  const text = await getText(`${CELESTRAK}?GROUP=${group}&FORMAT=CSV`, { timeoutMs: 6000 });
   const rows = sky.parseOmmCsv(text);
   if (!rows.length) throw new Error('empty element set');
   return rows;
 }
 
-/** Every satellite Overhead knows, as SGP4 records, newest elements. */
+/** The followed satellites' printed lines from the second sources: each
+ *  satellite from the first source that has good lines for it. */
+async function loadBackup() {
+  if (SAMPLE) return [];
+  const got = await Promise.all(Object.keys(FOLLOW).map(Number).map(async (id) => {
+    for (const src of BACKUPS) {
+      if (!src.ids.includes(id)) continue;
+      try {
+        const j = JSON.parse(await getText(src.url(id), { timeoutMs: 6000 }));
+        const s = sky.satFromTle(id, FOLLOW[id].name, j && j.line1, j && j.line2);
+        if (clock.now() - Date.parse(s.epoch) > ELEMENTS_MAX_AGE) throw new Error('old elements');
+        return { id, line1: s.tle[0], line2: s.tle[1], from: src.name };
+      } catch (e) { /* the next source */ }
+    }
+    return null;
+  }));
+  const rows = got.filter(Boolean);
+  if (!rows.length) throw new Error('no second source answered');
+  return rows;
+}
+
+/** Every satellite Overhead knows, as SGP4 records, newest elements.
+ *  `at` is when the stations' elements were read (0: there are none);
+ *  `from` is 'celestrak' or 'backup'. */
 async function satellites() {
-  const st = await cached('tle-stations', TLE_TTL, () => loadGroup('STATIONS'));
-  const vi = await cached('tle-visual', TLE_TTL, () => loadGroup('VISUAL'));
-  const key = `${st ? st.at : 0}/${vi ? vi.at : 0}`;
+  const [st, vi] = await Promise.all([
+    cached('tle-stations', TLE_TTL, () => loadGroup('STATIONS')),
+    cached('tle-visual', TLE_TTL, () => loadGroup('VISUAL')),
+  ]);
+  const good = st && clock.now() - st.at < CELESTRAK_GOOD_FOR;
+  const bk = good ? null : await cached('tle-backup', BACKUP_TTL, loadBackup);
+  const key = `${st ? st.at : 0}/${vi ? vi.at : 0}/${bk ? bk.at : 0}`;
   if (satCache.key === key && satCache.sats.length) return satCache;
   // Of the stations group, keep only the stations themselves: the rest are
   // docked modules, cargo ships and debris riding along.
@@ -150,7 +201,18 @@ async function satellites() {
       sats.push(s);
     } catch (e) { /* an element set SGP4 will not take is skipped */ }
   }
-  satCache = { at: Math.min(st ? st.at : 0, vi ? vi.at : 0), key, sats, sample: SAMPLE };
+  // The second source's lines take the place of an old or missing copy.
+  let backed = false;
+  for (const r of (bk ? bk.data : [])) {
+    if (!FOLLOW[r.id]) continue;
+    try {
+      const s = Object.assign(sky.satFromTle(r.id, FOLLOW[r.id].name, r.line1, r.line2), FOLLOW[r.id], { followed: true });
+      const i = sats.findIndex((x) => x.id === r.id);
+      if (i >= 0) sats[i] = s; else sats.push(s);
+      backed = true;
+    } catch (e) { /* lines SGP4 will not take are skipped */ }
+  }
+  satCache = { at: backed ? bk.at : (st ? st.at : 0), from: backed ? 'backup' : 'celestrak', key, sats, sample: SAMPLE };
   return satCache;
 }
 
@@ -241,7 +303,7 @@ function cloudAt(hours, t) {
   return null;
 }
 
-function _reset() { mem.clear(); failedAt.clear(); satCache = { at: 0, key: '', sats: [] }; }
+function _reset() { mem.clear(); failedAt.clear(); flying.clear(); satCache = { at: 0, key: '', sats: [] }; }
 function _setFetch(f) { fetchImpl = f; }
 
-module.exports = { satellites, launches, clouds, cloudAt, launchTtl, FOLLOW, SAMPLE, clock, slimLaunch, UA, MEM_MAX, _reset, _setFetch, _held: () => mem.size };
+module.exports = { satellites, launches, clouds, cloudAt, launchTtl, FOLLOW, BACKUPS, SAMPLE, clock, slimLaunch, UA, MEM_MAX, _reset, _setFetch, _held: () => mem.size };

@@ -9,7 +9,7 @@
 // It lives at <mount>/sw.js, so its scope is this app alone - never the lab
 // or a sibling app. Every address below is relative to that.
 
-const VERSION = 'v1';
+const VERSION = 'v2';
 const SHELL = `overhead-shell-${VERSION}`;
 const FILES = ['./', 'app.css', 'app.js', 'overhead-core.js', 'land.js', 'stars.js', 'cities.js', 'verify-banner.js', 'icon.svg', 'icon-192.png', 'manifest.webmanifest'];
 const TABS = ['tonight', 'sky', 'passes', 'launches'];
