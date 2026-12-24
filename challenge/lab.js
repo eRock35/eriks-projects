@@ -1920,6 +1920,31 @@ const APPS = [
     audience: 'Bars, pubs, cafés, gyms, venues, schools and offices - anywhere things get left behind',
     status: 'testing',
   },
+  {
+    // The 2026-12-24 drop: an everyday one (Mislaid, the day before, was
+    // a business drop). Christmas Eve is not a holiday in the table and
+    // the ideas inbox was not read (the session had no token). Built the
+    // day before it is needed: tomorrow morning the paper flies, the tags
+    // go in the bin, and by lunchtime nobody knows who gave what.
+    slug: 'whofrom',
+    name: 'Whofrom',
+    // The love letter (U+1F48C), on no other card.
+    emoji: '\u{1F48C}',
+    // Stroll's rule, relaxed as at Odo: 20+ in CIE Lab from every card
+    // whose own test demands 20 of every other card, and otherwise the
+    // colours FARTHEST from every card. This card's floor is 12.1. A fir
+    // green, #3e5e42: 12.1 (12.14) from Fluent, the nearest. A gingerbread
+    // brown, #b0622c: 12.1 (12.13) from Leash, the nearest. White text
+    // holds 7.28:1 and 4.54:1. The app's one accent is the green.
+    color: '#3e5e42',
+    color2: '#b0622c',
+    dropped: '2026-12-24',
+    tagline: '“Who was that one from?” Note each present as it’s opened - and tick off the thank-yous after.',
+    blurb: 'For Christmas morning, when the paper flies, the tags go in the bin and by lunchtime nobody can say who gave the walkie-talkies. Note each present as it is opened: who opened it, what it was, who it was from. Names you have used come back as buttons, so most presents are three taps and a few letters - quick enough to keep up with a six-year-old. Put the list on a link and two of you can note at once, one by the tree and one on the sofa. Afterwards the Thank-yous tab has done the sorting: one note for each person who gave, listing everything they gave - “Mia to Grandma Jo: the scooter and the dinosaur book” - with a start for the note to copy and make your own, and a tick for when it is sent. It counts what is left, so the last three do not wait until February. Works for a birthday, a wedding or a baby shower. Free, no sign-in, no AI: the note starter is a fixed sentence with your words in it. First names only.',
+    features: ['Note a present in seconds: who opened it, what, who from', 'Two phones noting at once on one link', 'One thank-you per giver, listing everything they gave', 'A start for each note to copy - and a tick when it’s sent'],
+    audience: 'Parents on Christmas morning - and anyone opening a pile of presents: birthdays, weddings, baby showers',
+    status: 'testing',
+  },
 ];
 
 function slugs() { return APPS.map((a) => a.slug); }
