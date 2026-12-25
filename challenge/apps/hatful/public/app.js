@@ -486,7 +486,7 @@
     closeSheet();
     unshared('Links switched off. This phone kept the game.');
   }
-  /** The staff link was opened: #l=<id>.<key>. The key is read, taken out
+  /** The host link was opened: #l=<id>.<key>. The key is read, taken out
    *  of the address bar at once, and sent only in a header from here on. */
   let pending = null;
   async function openLink(link) {
