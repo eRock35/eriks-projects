@@ -546,12 +546,16 @@ test('a plan’s life over HTTP: the key, three links, ticks from each, the mete
   }
 });
 
+// A sample holiday for the leak check. Far in the future on purpose: when
+// it was 2026-12-25, the suite failed on that day alone, because today's
+// date is rightly in every answer and was read as the holiday leaking.
+const LEAK_DAY = '2031-07-04';
 test('what a link reveals: first names and tasks - never a key, a hash, a tag, another link, the holidays, the meter or someone else’s tasks; hostile names are cleaned', async () => {
   const mgrC = client();
-  const p = await openPlan(mgrC, { hire: HOSTILE[0], manager: HOSTILE[1], buddy: HOSTILE[2], business: HOSTILE[3], holidays: ['2026-12-25'] });
+  const p = await openPlan(mgrC, { hire: HOSTILE[0], manager: HOSTILE[1], buddy: HOSTILE[2], business: HOSTILE[3], holidays: [LEAK_DAY] });
   const stored = await store.get('plans', p.code);
   assert.deepStrictEqual([stored.plan.hire, stored.plan.manager, stored.plan.buddy, stored.plan.business], ['Ana', 'Bo', 'Cal', 'Dee x']);
-  const leaks = [p.key, stored.ownerHash, stored.creator, p.code, mgrC.cookies.firstday_k, '2026-12-25', 'readiness', 'createdAt', 'expiresAt'];
+  const leaks = [p.key, stored.ownerHash, stored.creator, p.code, mgrC.cookies.firstday_k, LEAK_DAY, 'readiness', 'createdAt', 'expiresAt'];
   for (const role of C.ROLES) {
     const r = await client()('GET', `/api/l/${p.links[role]}`);
     assert.ok(!/[<>\u202e]/.test(r.text), 'no markup or bidi in what a link is sent');
