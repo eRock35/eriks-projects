@@ -1,0 +1,10 @@
+{
+  "name": "Hatful",
+  "short_name": "Hatful",
+  "description": "Names in a hat: everyone adds slips from their own phone, then three rounds against the clock.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

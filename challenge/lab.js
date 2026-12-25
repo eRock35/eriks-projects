@@ -1945,6 +1945,33 @@ const APPS = [
     audience: 'Parents on Christmas morning - and anyone opening a pile of presents: birthdays, weddings, baby showers',
     status: 'testing',
   },
+  {
+    // The 2026-12-25 drop: Christmas, a holiday in the table, so the drop
+    // is themed for it. An everyday one (the table's seeds - a gift
+    // budget, a secret Santa - are for the weeks before, and thank-you
+    // notes went out the day before as Whofrom): what a full house does
+    // after Christmas dinner. The ideas inbox was not read (the session
+    // had no token). The names-in-a-hat game is a traditional parlour
+    // game, not anyone's product.
+    slug: 'hatful',
+    name: 'Hatful',
+    // The top hat (U+1F3A9), on no other card.
+    emoji: '\u{1F3A9}',
+    // Stroll's rule, relaxed as at Odo: 20+ in CIE Lab from every card
+    // whose own test demands 20 of every other card, and otherwise the
+    // colours FARTHEST from every card. This card's floor is 12.1. A
+    // top-hat purple, #540078: 12.1 (12.12) from Tada, the nearest. A
+    // violet, #7e42d8: 12.1 (12.12) from Sieve, the nearest. White text
+    // holds 12.74:1 and 5.74:1. The app's one accent is the purple.
+    color: '#540078',
+    color2: '#7e42d8',
+    dropped: '2026-12-25',
+    tagline: 'Names in a hat - no pen, no paper, no peeking. The after-dinner game, on your phones.',
+    blurb: 'For a full house after Christmas dinner - or any night with enough people for two teams. Everyone puts a few names in the hat: a person, a character, anything the room will know. Send one link round and each person adds from their own phone; nobody, the host included, sees what anyone else wrote, and the same thing cannot go in twice. Then one phone runs the game. Round one: describe it any way you like. Round two: the same slips, one word only. Round three: the same slips again, no words at all - act it out. The phone shows the slip, runs the clock, takes “Got it” or “Pass”, puts a passed slip back in the hat, and hands over to the next team when time is up. It keeps the score round by round and says who won. No scraps of paper, nobody recognising Grandma’s handwriting, and no arguing about the time. Free, no sign-in, no AI. First names only.',
+    features: ['Everyone adds slips from their own phone - and nobody can read the hat', 'Three rounds, same slips: describe it, one word, act it out', 'The clock, “Got it” and “Pass” on one phone you hand round', 'The score kept round by round, for two to four teams'],
+    audience: 'Families and friends with a full room: Christmas afternoon, New Year’s Eve, birthdays, a rainy holiday let',
+    status: 'testing',
+  },
 ];
 
 function slugs() { return APPS.map((a) => a.slug); }
