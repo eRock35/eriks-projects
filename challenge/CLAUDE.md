@@ -299,7 +299,8 @@ at 12.9 or more. Stashed (2026-12-20): 12.85 and 12.98, its test pins
 (2026-12-22): 12.44 and 12.51, its test pins 12.4. Mislaid
 (2026-12-23): 12.38 and 12.17, its test pins 12.1. Whofrom
 (2026-12-24): 12.14 and 12.13, its test pins 12.1 too. Hatful
-(2026-12-25): 12.12 and 12.12, the same floor. Each drop from here will land a little
+(2026-12-25): 12.12 and 12.12, the same floor. Chilled
+(2026-12-26): 12.08 and 12.08, its test pins 12.0. Each drop from here will land a little
 closer to its neighbours until Erik changes the rule (for example: one
 colour per card chosen for distance and the second free; or a lower
 floor, stated).
