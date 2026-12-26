@@ -12,7 +12,7 @@
   const DAY = 86400000;
   const HOUR = 3600000;
   const MIN = 60000;
-  const LIMITS = { units: 20, reads: 3000, title: 60, name: 30, who: 24, note: 80, undoMins: 15, keepReadDays: 120, keepDays: 400 };
+  const LIMITS = { units: 20, reads: 2000, title: 60, name: 30, who: 24, note: 80, undoMins: 15, keepReadDays: 120, keepDays: 400 };
   const EVERY = [4, 6, 8, 12, 24];
 
   /** An error the app means: its words may be shown. */
