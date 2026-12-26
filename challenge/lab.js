@@ -1972,6 +1972,32 @@ const APPS = [
     audience: 'Families and friends with a full room: Christmas afternoon, New Year’s Eve, birthdays, a rainy holiday let',
     status: 'testing',
   },
+  {
+    // The 2026-12-26 drop: a business one (Hatful, the day before, was an
+    // everyday drop). No holiday in the table, nothing spiking in
+    // Friction, and the ideas inbox was not read (the session had no
+    // token). The first idea - January price rises - is Hike's already.
+    // The week kitchens are fullest and the clipboard by the fridge is
+    // emptiest.
+    slug: 'chilled',
+    name: 'Chilled',
+    // The thermometer (U+1F321), on no other card.
+    emoji: '\u{1F321}\u{FE0F}',
+    // Stroll's rule, relaxed as at Odo: 20+ in CIE Lab from every card
+    // whose own test demands 20 of every other card, and otherwise the
+    // colours FARTHEST from every card. This card's floor is 12.0. A deep
+    // leaf green, #145a00: 12.1 (12.08) from Feedfix, the nearest. A sage,
+    // #488260: 12.1 (12.08) from Sprout, the nearest. White text holds
+    // 8.43:1 and 4.53:1. The app's one accent is the leaf green.
+    color: '#145a00',
+    color2: '#488260',
+    dropped: '2026-12-26',
+    tagline: 'The fridge temperature log, off the clipboard: a reading in seconds - and a record to hand over.',
+    blurb: 'For the café, deli, food stall or kitchen that writes fridge and freezer temperatures on a sheet by the door - when someone remembers, in a pen that has stopped working. Name each unit with the limit you work to. Logging a check takes a few seconds: tap the unit, type what it reads, your initials are remembered. A unit that is out of range, or has gone too long without a check, is the first thing on the screen - and an out-of-range reading asks what you did about it. Put the log on a link and every staff phone logs to the same record, with the time filled in by the server, not by whoever is holding the pen. The record shows every reading by day with the bad ones marked; hand the owner or an inspector a link that can only read, or download it as a spreadsheet. A reading can be undone for fifteen minutes and then it is part of the record. Free, no sign-in, no AI. It records what you type: it does not read a thermometer, and the limits are yours - it does not know your food-safety rules.',
+    features: ['Log a reading in seconds; the time is filled in for you', 'Out of range, or overdue a check: first thing on the screen', 'Every staff phone on one record', 'A read-only link and a spreadsheet for the owner or inspector'],
+    audience: 'Cafés, delis, bakeries, food stalls, pubs with a kitchen, school and community kitchens',
+    status: 'testing',
+  },
 ];
 
 function slugs() { return APPS.map((a) => a.slug); }

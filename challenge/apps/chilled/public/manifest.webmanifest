@@ -1,0 +1,10 @@
+{
+  "name": "Chilled",
+  "short_name": "Chilled",
+  "description": "The fridge and freezer temperature log: readings in seconds, what is out of range, and a record to hand over.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
