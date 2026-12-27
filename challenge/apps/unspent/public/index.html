@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Unspent - what’s left on your gift cards</title>
+  <meta name="description" content="The gift cards you were given: what is left on each, which run out soon, and which to use first. Free, no sign-in, no AI - and never a card number.">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Unspent">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="app.css">
+  <!-- lab:og (written by scripts/og.js from lab.js; npm run og, never by hand) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="The Challenge Lab">
+  <meta property="og:title" content="Unspent — The gift cards you were given: what’s left on each - and which to spend before it runs out.">
+  <meta property="og:description" content="For the week after Christmas, when there are five gift cards on the kitchen counter and by March two are in a drawer and one has quietly run out. Add each card: the shop, how much is on it, who it was from and the date on the back. Take off what you spend in two taps at the till,">
+  <meta property="og:url" content="https://challenge.strongtechnicalconsulting.com/unspent/">
+  <meta property="og:image" content="https://challenge.strongtechnicalconsulting.com/og/unspent.png?v=1a447eb02f">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Unspent, drop #105 in the Challenge Lab: The gift cards you were given: what’s left on each - and which to spend before it runs out.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Unspent — The gift cards you were given: what’s left on each - and which to spend before it runs out.">
+  <meta name="twitter:description" content="For the week after Christmas, when there are five gift cards on the kitchen counter and by March two are in a drawer and one has quietly run out. Add each card: the shop, how much is on it, who it was from and the date on the back. Take off what you spend in two taps at the till,">
+  <meta name="twitter:image" content="https://challenge.strongtechnicalconsulting.com/og/unspent.png?v=1a447eb02f">
+  <meta name="twitter:image:alt" content="Unspent, drop #105 in the Challenge Lab: The gift cards you were given: what’s left on each - and which to spend before it runs out.">
+  <!-- /lab:og -->
+</head>
+<body>
+  <a class="skip" href="#main" id="skip">Skip to the page</a>
+  <header class="top">
+    <div class="top-in">
+      <a class="brand" href="./" data-act="home"><span class="mark" aria-hidden="true"></span>Unspent</a>
+      <nav class="topnav" id="topnav" aria-label="Unspent" hidden>
+        <button type="button" data-act="tab" data-tab="cards">Cards</button>
+        <button type="button" data-act="tab" data-tab="spent">Spent</button>
+        <button type="button" data-act="tab" data-tab="more">More</button>
+      </nav>
+      <div class="top-end">
+        <a class="lablink" href="../">The Lab</a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabbar" id="tabbar" aria-label="Unspent" hidden>
+    <button type="button" data-act="tab" data-tab="cards"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="6" width="17" height="12" rx="2.500"/><path d="M3.500 10.500h17"/></svg><span>Cards</span></button>
+    <button type="button" data-act="tab" data-tab="spent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9"/></svg><span>Spent</span></button>
+    <button type="button" data-act="tab" data-tab="more"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="1.200"/><circle cx="12" cy="12" r="1.200"/><circle cx="18" cy="12" r="1.200"/></svg><span>More</span></button>
+  </nav>
+
+  <main class="wrap" id="main" tabindex="-1"></main>
+
+  <div class="sheet-back" id="sheetBack" hidden></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Dialog" hidden></div>
+  <div class="vh" id="live" aria-live="polite"></div>
+
+  <script src="unspent-core.js"></script>
+  <script src="demo.js"></script>
+  <script src="verify-banner.js" data-mount="api/auth" defer></script>
+  <script src="app.js"></script>
+</body>
+</html>

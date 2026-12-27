@@ -1998,6 +1998,31 @@ const APPS = [
     audience: 'Cafés, delis, bakeries, food stalls, pubs with a kitchen, school and community kitchens',
     status: 'testing',
   },
+  {
+    // Drop #105, 2026-12-27: an EVERYDAY one (Chilled, the day before, was
+    // a business drop). No holiday in the table, nothing spiking in
+    // Friction, and the ideas inbox was not read (the session had no
+    // token). Two days after Christmas: the week a household holds the
+    // most gift cards it will all year, and has spent none of them.
+    slug: 'unspent',
+    name: 'Unspent',
+    // The purse (U+1F45B), on no other card.
+    emoji: '\u{1F45B}',
+    // Stroll's rule, relaxed as at Odo: 20+ in CIE Lab from every card
+    // whose own test demands 20 of every other card, and otherwise the
+    // colours FARTHEST from every card. This card's floor is 11.8. An ink
+    // slate-blue, #424866: 11.8 (11.83) from Yoink, the nearest. An
+    // orchid, #ae48d0: 12.1 (12.06) from Inside Joke, the nearest. White
+    // text holds 8.93:1 and 4.53:1. The app's one accent is the slate-blue.
+    color: '#424866',
+    color2: '#ae48d0',
+    dropped: '2026-12-27',
+    tagline: 'The gift cards you were given: what’s left on each - and which to spend before it runs out.',
+    blurb: 'For the week after Christmas, when there are five gift cards on the kitchen counter and by March two are in a drawer and one has quietly run out. Add each card: the shop, how much is on it, who it was from and the date on the back. Take off what you spend in two taps at the till, and what is left is worked out for you. The first screen says what you have to spend in all, which card runs out soonest, which shop you hold two cards for, and which have no date written down. Put the list on a link and a partner sees the same cards and can take a spend off from their own phone. Free, no sign-in, no AI. It never asks for a card’s number or PIN - there is no box for one, and a long number typed anywhere is refused - so it cannot spend a card or look one up: what is left is your own sums, and the shop’s till has the last word.',
+    features: ['What’s left on every card, and in all', 'The card that runs out soonest is always first', 'Take a spend off in two taps; undo it if you slip', 'Never a card number or PIN - there is nowhere to put one'],
+    audience: 'Anyone who was given gift cards or vouchers and means to actually use them; couples and families who share them',
+    status: 'testing',
+  },
 ];
 
 function slugs() { return APPS.map((a) => a.slug); }
