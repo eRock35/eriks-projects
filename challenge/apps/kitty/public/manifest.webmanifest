@@ -1,0 +1,10 @@
+{
+  "name": "Kitty",
+  "short_name": "Kitty",
+  "description": "The petty cash tin: every in and out, what should be in it, and whether it is.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

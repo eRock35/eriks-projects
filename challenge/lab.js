@@ -2023,6 +2023,31 @@ const APPS = [
     audience: 'Anyone who was given gift cards or vouchers and means to actually use them; couples and families who share them',
     status: 'testing',
   },
+  {
+    // Drop #106, 2026-12-28: a BUSINESS one (Unspent, the day before, was
+    // an everyday drop). No holiday in the table, nothing spiking in
+    // Friction, and the ideas inbox was not read (the session had no
+    // token). The last week of the year: the tin gets counted, the book
+    // gets closed, and a new one starts in January.
+    slug: 'kitty',
+    name: 'Kitty',
+    // The coin (U+1FA99), on no other card.
+    emoji: '\u{1FA99}',
+    // Stroll's rule, relaxed as at Odo: 20+ in CIE Lab from every card
+    // whose own test demands 20 of every other card, and otherwise the
+    // colours FARTHEST from every card. This card's floor is 11.6. A
+    // cash-tin plum, #2e1e3e: 11.6 (11.61) from Cutoff, the nearest. A
+    // vermilion, #da3c26: 11.7 (11.74) from Rep, the nearest. White text
+    // holds 15.31:1 and 4.51:1. The app's one accent is the plum.
+    color: '#2e1e3e',
+    color2: '#da3c26',
+    dropped: '2026-12-28',
+    tagline: 'The petty cash tin, off the notebook: every in and out - and whether what’s in the tin is what should be.',
+    blurb: 'For the office, studio, shop or club with a cash tin in a drawer and a notebook nobody keeps up. Put the float in. Each time money comes out, write down how much, what for and who - a few seconds on any phone, with the time filled in for you. Kitty always shows what should be in the tin, and warns you when it drops under the mark you set. Count the tin and type what is really there: “to the cent”, or “$2.50 short” on the record, and the book carries on from what you counted. Put the book on a link and everyone who uses the tin writes in the same one. An entry can be undone for fifteen minutes and then it is part of the book, like ink. Download the whole thing as a spreadsheet for your bookkeeper, then start a new book with the balance brought forward. Free, no sign-in, no AI. It is a cash book, not accounts software: it keeps what you type, holds no receipts and works out no tax.',
+    features: ['What should be in the tin, always on the first screen', 'Count it: to the cent, or short - on the record', 'Every phone writes in one book; entries set like ink after 15 minutes', 'A spreadsheet for the bookkeeper, and the balance brought forward'],
+    audience: 'Small offices, studios, shops, cafés, salons, clubs, PTAs and charities with a cash tin or a float',
+    status: 'testing',
+  },
 ];
 
 function slugs() { return APPS.map((a) => a.slug); }
