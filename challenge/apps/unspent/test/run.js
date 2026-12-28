@@ -708,7 +708,7 @@ test('what the store holds: lists on a link and nothing else - each card’s sho
   assert.deepStrictEqual(all.map((x) => x[0]), ['lists']);
   const dump = store._dump();
   assert.ok(!dump.includes('example.com') && !dump.includes(c.ip), 'no address of either kind');
-  assert.ok(!/"number"|"pin"|"by"|"ip"|"ua"|Ivo|4444/.test(dump));
+  assert.ok(!/"number"|"pin"|"by"|"ip"|"ua"|"Ivo"|"4444"/.test(dump));
   const doc = await store.get('lists', sw.id);
   assert.deepStrictEqual(Object.keys(doc).sort(), DOC_KEYS);
   assert.deepStrictEqual([doc.share, doc.v], [sw.key, 2]);

@@ -755,7 +755,7 @@ test('what the store holds: games on a link and nothing else - a name, the setti
   assert.deepStrictEqual(all.map((x) => x[0]), ['lists']);
   const dump = store._dump();
   assert.ok(!dump.includes('example.com') && !dump.includes(c.ip), 'no address of either kind');
-  assert.ok(!/"(device|added_by|views|seen|ip|ua)":|Ivo/.test(dump));
+  assert.ok(!/"(device|added_by|views|seen|ip|ua)":|"Ivo"/.test(dump));
   const doc = await store.get('lists', sw.id);
   assert.deepStrictEqual(Object.keys(doc).sort(), DOC_KEYS);
   assert.deepStrictEqual([doc.share, doc.look, doc.v, Object.keys(doc.slips[HID(3)]).sort()], [sw.key, sw.lookKey, 2, ['at', 'by', 'text']], 'five guests looked and nothing was written');

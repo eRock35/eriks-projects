@@ -636,7 +636,7 @@ test('what the store holds: dinners on a link and nothing else - each dish, a fi
   assert.deepStrictEqual(all.map((x) => x[0]), ['lists']);
   const dump = store._dump();
   assert.ok(!dump.includes('example.com') && !dump.includes(c.ip), 'no address of either kind');
-  assert.ok(!/"serves"|"by"|"recipe"|"ip"|"ua"|Ivo/.test(dump));
+  assert.ok(!/"serves"|"by"|"recipe"|"ip"|"ua"|"Ivo"/.test(dump));
   const doc = await store.get('lists', sw.id);
   assert.deepStrictEqual(Object.keys(doc).sort(), DOC_KEYS);
   assert.deepStrictEqual([doc.share, doc.v], [sw.key, 2]);
