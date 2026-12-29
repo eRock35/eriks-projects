@@ -1,0 +1,10 @@
+{
+  "name": "Dial",
+  "short_name": "Dial",
+  "description": "Your meter readings: what you used, how much a day, and about what it cost.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

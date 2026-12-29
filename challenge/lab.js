@@ -2048,6 +2048,31 @@ const APPS = [
     audience: 'Small offices, studios, shops, cafés, salons, clubs, PTAs and charities with a cash tin or a float',
     status: 'testing',
   },
+  {
+    // Drop #107, 2026-12-29: an EVERYDAY one (Kitty, the day before, was a
+    // business drop). No holiday in the table, nothing spiking in
+    // Friction, and the ideas inbox was not read (the session had no
+    // token). The coldest bills of the year are being run up this week,
+    // and the year-end reading is the one people mean to take.
+    slug: 'dial',
+    name: 'Dial',
+    // The electric plug (U+1F50C), on no other card.
+    emoji: '\u{1F50C}',
+    // Stroll's rule, relaxed as at Odo: 20+ in CIE Lab from every card
+    // whose own test demands 20 of every other card, and otherwise the
+    // colours FARTHEST from every card. This card's floor is 11.6. A deep
+    // meter navy, #001a76: 11.6 (11.61) from Shred, the nearest. A
+    // raspberry, #cc427a: 11.6 (11.64) from Takeback, the nearest. White
+    // text holds 14.90:1 and 4.54:1. The app's one accent is the navy.
+    color: '#001a76',
+    color2: '#cc427a',
+    dropped: '2026-12-29',
+    tagline: 'Read the meter, see what you’re really using: units, a rate a day - and about what it cost.',
+    blurb: 'For anyone who gets an estimated bill and no idea whether it is right. Add your electricity, gas and water meters, with the price of a unit if you know it. Whenever you pass one, type the number on it - ten seconds. Dial works out what you used since last time, how much a day, about what that cost, and whether you are using more or less a day than the time before. A reading lower than the last one is turned away, because a meter only goes up: the mistyped digit is caught at the meter, not on the bill. A meter nobody has read for five weeks says so. Put the list on a link and whoever is passing the meter adds the reading from their own phone. Download every reading as a spreadsheet. Free, no sign-in, no AI. It keeps the numbers you type: it does not read your meter, send anything to your supplier or know your tariff, and the cost leaves out standing charges and tax.',
+    features: ['What you used, how much a day, and about what it cost', 'A mistyped digit is caught: a meter only goes up', 'More or less a day than the time before', 'One link for the household, and a spreadsheet of every reading'],
+    audience: 'Households on estimated bills, renters and house-shares splitting utilities, anyone trying to use less',
+    status: 'testing',
+  },
 ];
 
 function slugs() { return APPS.map((a) => a.slug); }
