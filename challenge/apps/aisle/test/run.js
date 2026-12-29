@@ -829,7 +829,9 @@ test('a counter is never sent a cost, a key hash or any phone’s tag - and in a
   const doc = await store.get('counts', s.id);
   const all = sam.log.join('\n');
   assert.ok(sam.log.length >= 9);
-  for (const secret of [doc.host.keyHash, ...Object.keys(doc.members), '657', '529', '6.57', '5.29', '"c":', '"b":', '"tg"', '"full"', '"ok"', '"members"', '"keyHash"']) assert.ok(!all.includes(secret), `a counter was sent ${secret}`);
+  for (const secret of [doc.host.keyHash, ...Object.keys(doc.members), '6.57', '5.29', '"c":', '"b":', '"tg"', '"full"', '"ok"', '"members"', '"keyHash"']) assert.ok(!all.includes(secret), `a counter was sent ${secret}`);
+  // The two costs, as numbers of their own: the same digits inside a time or an id are not a cost.
+  for (const cost of ['657', '529']) assert.ok(!new RegExp(`(?<![\\w.-])${cost}(?![\\w.-])`).test(all), `a counter was sent ${cost}`);
   assert.ok(!/"q":23\b/.test(all), 'a counter was sent somebody else’s number');
   assert.ok(!/"q":24\b/.test(all), 'a counter was sent the number the organizer settled on');
   // The organizer of an open count lets counters see the books - still never a cost.
