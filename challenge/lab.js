@@ -2073,6 +2073,32 @@ const APPS = [
     audience: 'Households on estimated bills, renters and house-shares splitting utilities, anyone trying to use less',
     status: 'testing',
   },
+  {
+    // Drop #108, 2026-12-30: a BUSINESS one (Dial, the day before, was an
+    // everyday drop). No holiday in the table, nothing spiking in
+    // Friction, and the ideas inbox was not read (the session had no
+    // token). Two days before the new leave year: the week every small
+    // team starts asking who has booked August.
+    slug: 'dayoff',
+    name: 'Dayoff',
+    // The beach with umbrella (U+1F3D6 U+FE0F), on no other card.
+    emoji: '\u{1F3D6}\u{FE0F}',
+    // Stroll's rule, relaxed as at Odo: 20+ in CIE Lab from every card
+    // whose own test demands 20 of every other card, and otherwise the
+    // colours FARTHEST from every card. This card's floor is 11.5. A sea
+    // blue, #107eac: 11.6 (11.56) from Inside Joke, the nearest. A
+    // periwinkle, #5a64fa: 11.6 (11.59) from Chaser, the nearest. White
+    // text holds 4.56:1 and 4.53:1. The app's accent is the sea blue,
+    // deepened to #0b5d80 for links and buttons.
+    color: '#107eac',
+    color2: '#5a64fa',
+    dropped: '2026-12-30',
+    tagline: 'Who’s off when: the team’s holiday chart, the days each has left - and where too many are off at once.',
+    blurb: 'For the small team whose holiday chart is a spreadsheet one person keeps, or a wall planner nobody can see from home. Add the team and how many days off a year they get - one number for everyone, or their own. Everyone books their own time off from one link: a first day, a last day, a note if they like. Dayoff counts the working days, leaves out weekends, and shows how many each person has left this year, how many are still to come, and who has booked more than they have. Say how many of you can be off at once and it lists every stretch where more are: “9-13 Aug: 3 off (Ana, Ben, Cy).” Nobody can be booked off twice on the same day. Download a year as a spreadsheet for payroll. Free, no sign-in, no AI. It is a shared chart, not an approval system: nobody is asked to say yes, it counts Monday to Friday, and it does not know your public holidays or your contracts.',
+    features: ['Everyone books their own time off from one link', 'Working days counted, and what each person has left', 'Too many off at once is listed before it happens', 'A year as a spreadsheet for payroll'],
+    audience: 'Small teams without HR software: studios, shops, practices, trades, cafés, charities',
+    status: 'testing',
+  },
 ];
 
 function slugs() { return APPS.map((a) => a.slug); }
