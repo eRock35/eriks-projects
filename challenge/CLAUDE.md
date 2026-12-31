@@ -304,7 +304,8 @@ at 12.9 or more. Stashed (2026-12-20): 12.85 and 12.98, its test pins
 (2026-12-27): 11.83 and 12.06, its test pins 11.8. Kitty
 (2026-12-28): 11.61 and 11.74, its test pins 11.6. Dial
 (2026-12-29): 11.61 and 11.64, the same floor. Dayoff
-(2026-12-30): 11.56 and 11.59, its test pins 11.5. Each drop from here will land a little
+(2026-12-30): 11.56 and 11.59, its test pins 11.5. Sealed
+(2026-12-31): 11.50 and 11.54, the same floor, with one colour left at it. Each drop from here will land a little
 closer to its neighbours until Erik changes the rule (for example: one
 colour per card chosen for distance and the second free; or a lower
 floor, stated).

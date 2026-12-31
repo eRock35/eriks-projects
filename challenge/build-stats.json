@@ -1,6 +1,6 @@
 {
   "_about": "Written by scripts/token-ledger.py --stats. Apps only; totals are the sum of the apps. See challenge/TOKENS.md.",
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "apps": {
     "spar": {
       "in": 30000000,
@@ -1081,17 +1081,27 @@
       "wallMs": 742206,
       "exact": true,
       "note": "One builder session, in the cloud."
+    },
+    "sealed": {
+      "in": 9526627,
+      "cached": 8780243,
+      "out": 57864,
+      "agents": 1,
+      "agentMs": 587974,
+      "wallMs": 587974,
+      "exact": true,
+      "note": "One builder session, in the cloud."
     }
   },
   "totals": {
-    "in": 3704752305,
-    "cached": 3504931097,
-    "out": 23169779,
-    "agents": 238,
-    "agentMs": 270804655,
-    "wallMs": 267948359,
-    "apps": 108,
+    "in": 3714278932,
+    "cached": 3513711340,
+    "out": 23227643,
+    "agents": 239,
+    "agentMs": 271392629,
+    "wallMs": 268536333,
+    "apps": 109,
     "estimated": 36,
-    "cachedShare": 0.9737
+    "cachedShare": 0.9735
   }
 }
