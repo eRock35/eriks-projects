@@ -2099,6 +2099,32 @@ const APPS = [
     audience: 'Small teams without HR software: studios, shops, practices, trades, cafés, charities',
     status: 'testing',
   },
+  {
+    // Drop #109, 2026-12-31: New Year's Eve, the holiday drop, and an
+    // EVERYDAY one (Dayoff, the day before, was a business drop). The
+    // table's seeds were a resolution tracker and a year in review; this
+    // is the thing a room full of people can do at eleven tonight, and
+    // come back to in a year. Nothing spiking in Friction, and the ideas
+    // inbox was not read (the session had no token).
+    slug: 'sealed',
+    name: 'Sealed',
+    // The crystal ball (U+1F52E), on no other card.
+    emoji: '\u{1F52E}',
+    // Stroll's rule, relaxed as at Odo: 20+ in CIE Lab from every card
+    // whose own test demands 20 of every other card, and otherwise the
+    // colours FARTHEST from every card. This card's floor is 11.5. A
+    // bottle green, #2a4e18: 11.5 (11.50) from Shred, the nearest. A
+    // signal red, #da383c: 11.5 (11.54) from Rep, the nearest. White text
+    // holds 9.54:1 and 4.55:1. The app's one accent is the bottle green.
+    color: '#2a4e18',
+    color2: '#da383c',
+    dropped: '2026-12-31',
+    tagline: 'What will next year bring? Everyone’s predictions, sealed until New Year’s Eve - then see who called it.',
+    blurb: 'For tonight, around eleven, when the conversation turns to next year. Pass round one link. Everyone writes a few predictions from their own phone - who moves house, who gets a dog, what we will all be arguing about - and they go into the capsule unread. You can see who has put something in and how many; nobody can read a word, not even their own. On a link the words stay on the server and are not sent to any phone until the day it opens, and that day cannot be moved once the first prediction is in. Next New Year’s Eve, open it: read them out, mark each one “came true” or “didn’t”, and see who called the year best. It works for a birthday or a wedding too - any day up to two years off. Free, no sign-in, no AI. It is a party game, not a vault: do not seal anything that matters, and keep the link, because that is the only way back in.',
+    features: ['Everyone adds predictions from one link, on their own phone', 'Sealed: no phone is sent the words before the day', 'The opening day is fixed once something is in', 'Next year: mark what came true, and see who called it'],
+    audience: 'Families and friends on New Year’s Eve; any group marking a birthday, a wedding or the start of something',
+    status: 'testing',
+  },
 ];
 
 function slugs() { return APPS.map((a) => a.slug); }
