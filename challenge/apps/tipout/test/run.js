@@ -444,7 +444,7 @@ test('a shift is saved as inputs and recomputed on every read; strangers get 404
   const s = SHIFT.setup;
   const body = { date: '2026-09-26', part: 'dinner', card: '812.40', cash: '188.00', sales: '3100', crew: crewOf(s, { Maya: 6.5, Jordan: 6, Luis: 7, Marco: 8 }), rules: rulesOf(s), drawer: { 2000: 6, 1000: 3, 500: 4, 100: 18 } };
   assert.strictEqual((await maya('POST', '/api/shifts', { ...body, crew: crewOf(s, { Maya: 0 }) })).status, 400, 'nobody with hours');
-  assert.strictEqual((await maya('POST', '/api/shifts', { ...body, date: '2027-01-01' })).status, 400);
+  assert.strictEqual((await maya('POST', '/api/shifts', { ...body, date: '2099-01-01' })).status, 400);
   // What the page sends: the dollars as typed and hours as quarter-hours -
   // saved and read back as exactly the split the page drew.
   const page = { ...body, crew: body.crew.map((p) => ({ pid: p.pid, name: p.name, role: p.role, q: R.toQuarters(p.hours) })) };
