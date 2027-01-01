@@ -2125,6 +2125,32 @@ const APPS = [
     audience: 'Families and friends on New Year’s Eve; any group marking a birthday, a wedding or the start of something',
     status: 'testing',
   },
+  {
+    // Drop #110, 2027-01-01: New Year's Day, the holiday drop, and a
+    // BUSINESS one (Sealed, the day before, was an everyday drop). The
+    // table's seed was a year in review for a business; this is the
+    // review and the resolution together - last year's shape, and this
+    // year's number shared out by it. Nothing spiking in Friction, and
+    // the ideas inbox was not read (the session had no token).
+    slug: 'pace',
+    name: 'Pace',
+    // The direct hit (U+1F3AF), on no other card.
+    emoji: '\u{1F3AF}',
+    // Stroll's rule, relaxed as at Odo: 20+ in CIE Lab from every card
+    // whose own test demands 20 of every other card, and otherwise the
+    // colours FARTHEST from every card. This card's floor is 11.4. A
+    // deep magenta, #600c5e: 11.5 (11.49) from Envelope, the nearest. A
+    // brick red, #cc4c32: 11.5 (11.51) from Preflight, the nearest. White
+    // text holds 12.27:1 and 4.53:1. The app's one accent is the magenta.
+    color: '#600c5e',
+    color2: '#cc4c32',
+    dropped: '2027-01-01',
+    tagline: 'This year’s number, month by month: last year’s shape, each month’s share - and whether you’re on pace.',
+    blurb: 'For the owner who says “I want to do 10% more this year” on the first of January and by March has no idea whether it is happening. Type in what each month of last year brought, or paste the column from a spreadsheet, and you have the year in review: the total, the best month, the quiet ones, how much of the year the best three months carried. Set this year’s target - last year plus 10%, or any number - and Pace shares it out by last year’s shape, so a shop with a big December gets a big December and a quiet February is not a failure. Then one number a month: “Behind plan by $2,898. $138,200 to go over 4 months. At this pace the year ends at about $314,979.” Put it on a link for a partner or a bookkeeper, download it as a spreadsheet, and when the year turns, this year becomes last year in one tap. Free, no sign-in, no AI. It is arithmetic on the numbers you type - a target and a pace, not a forecast and not your accounts.',
+    features: ['Last year in review: the total, the best month, the quiet ones', 'This year’s target shared out by last year’s shape', 'One number a month: ahead or behind, and what is still needed', 'One link for a partner or bookkeeper; a spreadsheet to keep'],
+    audience: 'Owners of small shops, cafés, studios, practices and trades who set themselves a number for the year',
+    status: 'testing',
+  },
 ];
 
 function slugs() { return APPS.map((a) => a.slug); }
