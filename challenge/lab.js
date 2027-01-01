@@ -2141,7 +2141,7 @@ const APPS = [
     // colours FARTHEST from every card. This card's floor is 11.4. A
     // deep magenta, #600c5e: 11.5 (11.49) from Envelope, the nearest. A
     // brick red, #cc4c32: 11.5 (11.51) from Preflight, the nearest. White
-    // text holds 12.27:1 and 4.53:1. The app's one accent is the magenta.
+    // text holds 12.27:1 and 4.52:1. The app's one accent is the magenta.
     color: '#600c5e',
     color2: '#cc4c32',
     dropped: '2027-01-01',

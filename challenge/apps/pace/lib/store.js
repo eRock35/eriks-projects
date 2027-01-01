@@ -11,9 +11,9 @@
 // One kind of document, and nothing else:
 //
 //   lists/<id> - one year of numbers on a link, ONE versioned document:
-//     its name, the key in its link, a money sign, a low mark and the
-//     entries (money in, money out or a count: an amount, what it was
-//     for, a first name or initials, a time). Changed through `transactKeys`.
+//     its name, the key in its link, what is counted, a money sign, the
+//     year, the goal and two sets of twelve months (last year's and this
+//     year's, a whole amount each). Changed through `transactKeys`.
 //     Deleted by the read that finds it 500 days after it last changed.
 //
 // A list is only here once someone shares it; until then it lives on one

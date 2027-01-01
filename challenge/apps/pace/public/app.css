@@ -272,21 +272,6 @@ button.item .chips { display: flex; margin-top: 6px; }
   .toast { bottom: 32px; }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .btn, .chip, .gbtn, .ibtn, .tabbar button, .seg button, .topnav button { transition: background-color .15s ease, border-color .15s ease, color .15s ease, opacity .15s ease; }
-  .btn:active { opacity: .8; }
-  .sheet { animation: sheet-in .22s ease both; }
-  .toast { animation: toast-in .2s ease both; }
-  @keyframes sheet-in { from { opacity: 0; } to { opacity: 1; } }
-  @keyframes toast-in { from { opacity: 0; } to { opacity: 1; } }
-}
-@media print {
-  .top, .tabbar, .sheet, .sheet-back, .toast, .ribbon, .noprint, .vh, .verify-banner { display: none !important; }
-  body { padding: 0; background: #fff; color: #000; }
-  .wrap { max-width: none; padding: 0; }
-}
-@media (max-width: 479.98px) { .seg button { font-size: var(--t5); white-space: nowrap; padding: 0 2px; } }
-
 /* ---- Pace: a month is one tappable row ---- */
 .rowbtn { width: 100%; margin: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: var(--r-ctl); }
 .rowbtn:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
@@ -306,5 +291,20 @@ progress.bar.thin { height: 6px; margin: 6px 0 0; max-width: 14em; }
 .chipbtn:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 .sheet .chipbtn { background: var(--sheet); }
 .input.area { min-height: 9em; padding-top: 10px; padding-bottom: 10px; resize: vertical; font-variant-numeric: tabular-nums; }
-@media (prefers-reduced-motion: no-preference) { .rowbtn, .chipbtn { transition: background-color .15s ease; } }
 @media (hover: hover) { .rowbtn:hover { background: var(--card2); } .chipbtn:hover { background: var(--card2); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .rowbtn, .chipbtn { transition: background-color .15s ease; }
+  .btn, .chip, .gbtn, .ibtn, .tabbar button, .seg button, .topnav button { transition: background-color .15s ease, border-color .15s ease, color .15s ease, opacity .15s ease; }
+  .btn:active { opacity: .8; }
+  .sheet { animation: sheet-in .22s ease both; }
+  .toast { animation: toast-in .2s ease both; }
+  @keyframes sheet-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes toast-in { from { opacity: 0; } to { opacity: 1; } }
+}
+@media print {
+  .top, .tabbar, .sheet, .sheet-back, .toast, .ribbon, .noprint, .vh, .verify-banner { display: none !important; }
+  body { padding: 0; background: #fff; color: #000; }
+  .wrap { max-width: none; padding: 0; }
+}
+@media (max-width: 479.98px) { .seg button { font-size: var(--t5); white-space: nowrap; padding: 0 2px; } }
