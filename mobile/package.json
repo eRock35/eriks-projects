@@ -13,7 +13,7 @@
   ],
   "scripts": {
     "generate": "node scripts/generate.mjs",
-    "check": "python3 scripts/check.py && python3 scripts/test_pulse.py"
+    "check": "python3 scripts/check.py && python3 scripts/test_pulse.py && python3 scripts/test_ios_retry.py"
   },
   "devDependencies": {
     "@resvg/resvg-js": "^2.6.2"

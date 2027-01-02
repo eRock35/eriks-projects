@@ -177,6 +177,11 @@ invites, no adding people by hand, up to 10,000 testers an app.
   Apple approves, so no button ever opens a beta that is not taking testers.
 - **Builds expire after 90 days.** The build workflow runs on the 1st of
   every month, so the public links always have a live build behind them.
+- **No Mac free?** GitHub sometimes drops a build before it starts ("The job
+  was not acquired by Runner", trip and hoadesk on 2027-01-01). The "iPhone
+  build retry" workflow re-runs just those jobs after 30 minutes, again after
+  two hours, then starts the public links. If it still fails, use **Re-run
+  failed jobs** on the build, then run "TestFlight public links".
 
 ## When a build fails before it starts: the agreement check (2026-11-08)
 
