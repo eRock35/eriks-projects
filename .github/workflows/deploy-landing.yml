@@ -24,6 +24,7 @@ on:
       - '.github/workflows/deploy-challenge.yml'
       - '.github/workflows/drop-guard.yml'
       - '.github/workflows/ios.yml'
+      - '.github/workflows/ios-retry.yml'
       - '.github/workflows/pulse.yml'
       - '.github/workflows/testflight-public.yml'
   workflow_dispatch:
